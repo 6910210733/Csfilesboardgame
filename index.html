@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>แฟ้มคดีอาชญากรรม — CS Files (ฮ่องกง)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wood-light: #5a371c;
+      --wood-mid: #432814;
+      --wood-dark: #2c190c;
+      --felt-hi: #28644c;
+      --felt-mid: #184231;
+      --felt-edge: #102a20;
+      --gold: #d4af37;
+      --gold-bright: #f5d76e;
+      --clue-hdr: #a81d2c;
+      --clue-lbl: #8c1824;
+      --clue-sub: #ffe2e6;
+      --means-hdr: #164f98;
+      --means-lbl: #123e78;
+      --means-sub: #d8ebff;
+      --cardstock: #f7f4ec;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, sans-serif;
+      color: #f8fafc;
+      background-color: #162a21;
+      background-image:
+        radial-gradient(ellipse 85% 50% at 50% 0%, rgba(255, 224, 150, 0.12) 0%, transparent 65%),
+        linear-gradient(180deg, #1f332a 0%, #14221c 60%, #0e1814 100%);
+      overflow-x: hidden;
+    }
+
+    .font-mono-num { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+    /* ===== LIGHTWEIGHT 60FPS HIGH-CONTRAST SURFACES ===== */
+    .panel {
+      background: linear-gradient(180deg, #1d2c26 0%, #121c18 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.38);
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 250, 235, 0.08);
+    }
+
+    .wood-rim {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,220,170,0.03) 0px, rgba(255,220,170,0.03) 1px, transparent 1px, transparent 7px),
+        linear-gradient(160deg, var(--wood-light) 0%, var(--wood-mid) 50%, var(--wood-dark) 100%);
+      border: 2px solid #7d5230;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.65), inset 0 2px 0 rgba(255,230,190,0.22), inset 0 -3px 8px rgba(0,0,0,0.55);
+      position: relative;
+    }
+
+    .felt-surface {
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 38%, rgba(255, 240, 195, 0.14) 0%, transparent 65%),
+        radial-gradient(circle at 50% 45%, var(--felt-hi) 0%, var(--felt-mid) 58%, var(--felt-edge) 100%);
+      border: 1.5px dashed rgba(245, 215, 110, 0.38);
+      box-shadow: inset 0 0 34px rgba(0,0,0,0.45), inset 0 2px 8px rgba(0,0,0,0.35);
+    }
+
+    .brass-stud {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff3b0 0%, #d4af37 55%, #7a5710 100%);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.7);
+      pointer-events: none;
+    }
+
+    /* ===== FULL VIEWPORT 3-COLUMN TABLETOP LAYOUT ===== */
+    .tabletop-shell {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr) 248px;
+      gap: 10px;
+      height: calc(100vh - 50px);
+      padding: 8px 10px;
+      overflow: hidden;
+    }
+
+    .clue-wing {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 2px;
+      height: 100%;
+    }
+
+    .center-table-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    @media (max-width: 1149px) {
+      .tabletop-shell {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: calc(100vh - 50px);
+        overflow: visible;
+        padding-bottom: 66px;
+      }
+      .clue-wing { height: auto; overflow-y: visible; }
+      .center-table-col { height: auto; overflow: visible; }
+    }
+
+    /* ===== FLANKING WALNUT SCENE TILES (3 LEFT + 3 RIGHT) ===== */
+    .scene-tile {
+      background: linear-gradient(180deg, #3a2415 0%, #24160d 100%);
+      border: 1.5px solid rgba(212,175,55,0.48);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.48);
+      flex-shrink: 0;
+    }
+    .scene-tile.is-new { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,0.55), 0 8px 18px rgba(0,0,0,0.6); }
+    .hdr-cod { background: linear-gradient(90deg, #9f1b2d, #6e121f); border-bottom: 1.5px solid #f5d76e; }
+    .hdr-loc { background: linear-gradient(90deg, #0f6b56, #0a4638); border-bottom: 1.5px solid #f5d76e; }
+    .hdr-gen { background: linear-gradient(90deg, #8a4b14, #5c310c); border-bottom: 1.5px solid #f5d76e; }
+
+    .bullet-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 24px;
+      border-radius: 50% 50% 34% 34% / 64% 64% 20% 20%;
+      background: linear-gradient(90deg, #6e450a 0%, #fce397 35%, #d49a2a 68%, #4d2e05 100%);
+      border: 1px solid #fff8dc;
+      color: #261602;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 11px;
+      box-shadow: 1px 2px 5px rgba(0,0,0,0.68);
+      flex-shrink: 0;
+    }
+
+    /* ===== OVAL WAITING LOBBY TABLE ===== */
+    .oval-table-outer {
+      border-radius: 999px;
+      padding: 16px;
+      min-height: 430px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .oval-felt {
+      width: 100%;
+      height: 100%;
+      min-height: 396px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 28px;
+    }
+    .seat-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 114px;
+      text-align: center;
+      z-index: 5;
+    }
+    @media (max-width: 767px) {
+      .oval-table-outer { border-radius: 24px; min-height: auto; padding: 10px; }
+      .oval-felt { border-radius: 18px; min-height: auto; padding: 14px; flex-direction: column; gap: 12px; }
+      .seat-node { position: static; transform: none; width: auto; }
+    }
+
+    /* ===== STITCHED LEATHER SEAT PLACEMATS ===== */
+    .seat-mat {
+      background: rgba(15, 29, 25, 0.84);
+      border: 1.5px dashed rgba(212, 175, 55, 0.34);
+      border-radius: 12px;
+      padding: 7px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .seat-mat.is-speaking {
+      border: 2px solid #f5d76e;
+      box-shadow: 0 0 0 2px rgba(245,215,110,0.45), 0 0 18px rgba(245,215,110,0.28);
+    }
+    .seat-mat.is-solve-target {
+      border: 2px solid #fb7185;
+      box-shadow: 0 0 0 2px rgba(251,113,133,0.45);
+    }
+
+    /* ===== BALANCED OPPONENT GRID (NO EMPTY BOTTOM-RIGHT HOLE FOR 5 PLAYERS) ===== */
+    .opponents-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .opponents-wrap > .seat-mat {
+      flex: 0 0 calc(33.333% - 6px);
+      max-width: calc(33.333% - 6px);
+      min-width: 220px;
+    }
+    @media (max-width: 900px) {
+      .opponents-wrap > .seat-mat {
+        flex: 0 0 calc(50% - 4px);
+        max-width: calc(50% - 4px);
+      }
+    }
+    @media (max-width: 639px) {
+      .opponents-wrap > .seat-mat {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+    }
+
+    /* ===== CRISP PRINTED 5:7 PLAYING CARDS ===== */
+    .pcard {
+      aspect-ratio: 5 / 7;
+      border-radius: 7px;
+      background: var(--cardstock);
+      padding: 2.5px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 1px 0 #d6cec0, 0 3px 8px rgba(0,0,0,0.38);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      overflow: hidden;
+    }
+    .pcard:hover {
+      transform: translateY(-3px) scale(1.05) !important;
+      z-index: 20;
+      box-shadow: 0 0 0 2px #f5d76e, 0 10px 18px rgba(0,0,0,0.55);
+    }
+    .pcard-inner {
+      flex: 1;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      background: #fff;
+    }
+    .pcard-clue .pcard-inner { border: 1.5px solid var(--clue-hdr); }
+    .pcard-means .pcard-inner { border: 1.5px solid var(--means-hdr); }
+
+    .pcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 2px 4px;
+    }
+    .pcard-clue .pcard-top { background: var(--clue-hdr); color: #ffffff; }
+    .pcard-means .pcard-top { background: var(--means-hdr); color: #ffffff; }
+    .pcard-code { font-family: 'IBM Plex Mono', monospace; font-size: 7.5px; font-weight: 600; }
+    .pcard-clue .pcard-code { color: #ffe9ec; }
+    .pcard-means .pcard-code { color: #e2efff; }
+
+    .pcard-art {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      overflow: hidden;
+    }
+    .pcard-clue .pcard-art { background: #fffdf7; border-bottom: 1px solid #d7cfc2; }
+    .pcard-means .pcard-art { background: #f9fbff; border-bottom: 1px solid #c5d4e6; }
+    .pcard-art svg { width: 100%; height: 100%; max-width: 68px; max-height: 68px; display: block; }
+    .pcard-lg .pcard-art svg { max-width: 96px; max-height: 96px; }
+
+    .pcard-lbl {
+      padding: 3px 2px 4px 2px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .pcard-clue .pcard-lbl { background: var(--clue-lbl); }
+    .pcard-means .pcard-lbl { background: var(--means-lbl); }
+    .pcard-th {
+      font-weight: 700;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pcard-lg .pcard-th { font-size: 12.5px; white-space: normal; }
+    .pcard-en {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 7px;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pcard-clue .pcard-en { color: var(--clue-sub); }
+    .pcard-means .pcard-en { color: var(--means-sub); }
+    .pcard-lg .pcard-en { font-size: 8.5px; }
+
+    /* Solution / Selected / Personal Marks */
+    .mark-pin { box-shadow: 0 0 0 2px #f59e0b, 0 4px 12px rgba(245,158,11,0.5) !important; }
+    .mark-elim { opacity: 0.44; filter: grayscale(0.75); }
+    .mark-elim::after {
+      content: '✕';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      color: rgba(185,28,28,0.92);
+      pointer-events: none;
+    }
+    .sol-ribbon-card {
+      box-shadow: 0 0 0 2.5px #d97706, 0 4px 12px rgba(0,0,0,0.45) !important;
+    }
+    .sol-ribbon {
+      position: absolute;
+      top: 18px;
+      right: 3px;
+      background: #fbbf24;
+      color: #1c1002;
+      font-size: 7.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid #92400e;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .sel-glow {
+      box-shadow: 0 0 0 2.5px #e11d48, 0 6px 14px rgba(225,29,72,0.48) !important;
+      transform: translateY(-3px) scale(1.04) !important;
+    }
+    .pin-dot {
+      position: absolute;
+      top: 17px;
+      left: 3px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #f59e0b;
+      color: #1c1002;
+      font-size: 9px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #fff;
+      z-index: 8;
+    }
+
+    /* ===== MINI CARD BACK (DECKS) ===== */
+    .deck-back {
+      width: 40px;
+      height: 54px;
+      border-radius: 6px;
+      border: 1.5px solid #f7f4ec;
+      box-shadow: -2px 2px 0 rgba(0,0,0,0.35), -4px 4px 0 rgba(0,0,0,0.28), 0 6px 10px rgba(0,0,0,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8px;
+      font-weight: 700;
+    }
+    .deck-red { background: repeating-linear-gradient(45deg, #a81d2c, #a81d2c 4px, #801520 4px, #801520 8px); color: #ffe9ec; }
+    .deck-blue { background: repeating-linear-gradient(45deg, #164f98, #164f98 4px, #0f3a70 4px, #0f3a70 8px); color: #e2efff; }
+
+    /* ===== 3D ROLE CARD FLIP ===== */
+    .role-scene { perspective: 900px; width: 112px; height: 156px; flex-shrink: 0; }
+    .role-3d { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.55s ease; cursor: pointer; }
+    .role-3d.flipped { transform: rotateY(180deg); }
+    .role-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 10px; padding: 7px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.55); }
+    .role-back { background: repeating-linear-gradient(45deg, rgba(212,175,55,0.10) 0px, rgba(212,175,55,0.10) 2px, transparent 2px, transparent 8px), linear-gradient(155deg, #211a14, #120d0a); border: 2px solid #d4af37; justify-content: center; align-items: center; }
+    .role-front { transform: rotateY(180deg); background: linear-gradient(165deg, #1d2623, #0f1513); border: 2px solid #94a3b8; }
+
+    /* ===== COLLAPSIBLE CHAT & LOG DRAWER ===== */
+    .drawer {
+      position: fixed;
+      top: 50px;
+      right: 0;
+      bottom: 0;
+      width: 340px;
+      max-width: 92vw;
+      z-index: 45;
+      transform: translateX(100%);
+      transition: transform 0.24s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.18); }
+    ::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.42); border-radius: 99px; }
+
+    .badge-on { background: linear-gradient(145deg, #f8de7e, #c59514); color: #261602; border: 1px solid #fff5cc; }
+    .badge-off { background: #334155; color: #cbd5e1; border: 1px solid #475569; text-decoration: line-through; }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-box" class="fixed top-14 right-3 z-[999] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Compact Matte Header (48px) -->
+  <header class="sticky top-0 z-40 h-[48px] bg-[#13201b] border-b border-amber-500/35 px-2.5 sm:px-4 flex items-center justify-between gap-2 shadow-md">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-7 h-7 rounded-lg bg-[#a81d2c] border border-amber-300/70 flex items-center justify-center shrink-0 text-sm">🕵️</div>
+      <div class="min-w-0 flex items-center gap-2">
+        <span class="font-bold text-xs sm:text-sm text-amber-50 truncate">แฟ้มคดีอาชญากรรม</span>
+        <span id="hdr-room" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0c1612] border border-amber-400/50 font-mono-num text-[11px] text-amber-300 cursor-pointer" onclick="copyRoomLink()" title="คลิกเพื่อคัดลอกรหัสห้อง">HK-0000</span>
+      </div>
+    </div>
+
+    <div id="hdr-mid" class="hidden md:flex items-center gap-2 text-xs"></div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <div id="conn-pill" class="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0c1612] border border-emerald-700/60 text-[10px] text-slate-200">
+        <span id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+        <span id="conn-txt">โลคอล</span>
+      </div>
+      <button id="btn-sound" onclick="toggleSound()" class="px-2 py-1 rounded-lg bg-[#22352d] hover:bg-[#2d463c] border border-emerald-700/50 text-xs" title="เปิด/ปิดเสียง">🔊</button>
+      <button onclick="openModal('modal-rules')" class="px-2 py-1 rounded-lg bg-[#22352d] hover:bg-[#2d463c] border border-emerald-700/50 text-[11px] text-amber-50">📖 กฎ</button>
+      <button id="btn-chat-toggle" onclick="toggleDrawer()" class="hidden relative px-2.5 py-1 rounded-lg bg-[#22352d] hover:bg-[#2d463c] border border-amber-400/50 text-[11px] text-amber-100">
+        💬 แชต/บันทึก
+        <span id="chat-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+      </button>
+      <button id="btn-leave" onclick="leaveRoom()" class="hidden px-2 py-1 rounded-lg bg-rose-950 hover:bg-rose-900 border border-rose-500/60 text-[11px] text-rose-100">ออก</button>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main id="app-root"></main>
+
+  <!-- Collapsible Chat & Timeline Drawer -->
+  <aside id="chat-drawer" class="drawer panel flex flex-col overflow-hidden rounded-l-2xl rounded-r-none border-r-0">
+    <div class="px-3 py-2.5 border-b border-amber-400/25 flex items-center justify-between bg-[#0f1915]">
+      <span class="font-bold text-xs text-amber-100">💬 ห้องสื่อสาร & บันทึกคดี</span>
+      <button onclick="toggleDrawer()" class="w-6 h-6 rounded bg-emerald-950 text-slate-200 text-xs">✕</button>
+    </div>
+    <div class="flex border-b border-white/10 text-[11px] font-bold" id="drawer-tabs"></div>
+    <div id="drawer-list" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div>
+    <form onsubmit="submitChat(event)" class="p-2 border-t border-white/10 flex gap-1.5 bg-[#0f1915]">
+      <input id="chat-input" type="text" placeholder="พิมพ์ข้อความ..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#0b1310] border border-emerald-800 text-xs text-white focus:outline-none focus:border-amber-400 disabled:opacity-40" />
+      <button id="chat-send-btn" type="submit" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold disabled:opacity-40">ส่ง</button>
+    </form>
+  </aside>
+
+  <!-- Modals -->
+  <div id="modal-rules" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3" onclick="closeModal('modal-rules')">
+    <div class="panel max-w-xl w-full max-h-[86vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-4 py-3 border-b border-amber-400/25 flex items-center justify-between bg-[#0f1915]">
+        <h3 class="font-bold text-sm sm:text-base text-amber-100">📖 คู่มือและกฎเหล็ก (CS-Files.pdf)</h3>
+        <button onclick="closeModal('modal-rules')" class="w-7 h-7 rounded bg-emerald-950 text-slate-100">✕</button>
+      </div>
+      <div class="p-4 overflow-y-auto text-xs space-y-3 text-slate-100 leading-relaxed">
+        <div class="p-3 rounded-xl bg-rose-950/60 border border-rose-500/50">
+          <div class="font-bold text-rose-200 mb-1">⚖️ กฎเหล็ก (Golden Rules)</div>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><b>นักนิติวิทยาศาสตร์</b> ห้ามพูด/พิมพ์แชตใบ้ สื่อสารได้เฉพาะการวางปลอกกระสุน ①–⑥ และการตอบ "ใช่/ไม่ใช่" ตอนขอไขคดี</li>
+            <li><b>รอบนำเสนอ</b> ห้ามขัดจังหวะผู้ที่กำลังพูด ยกเว้นการกด <b>"ขอไขคดี!"</b></li>
+            <li><b>การขอไขคดี</b> ต้องเลือกการ์ดหลักฐานสีแดง 1 ใบ + การ์ดวิธีสังหารสีน้ำเงิน 1 ใบ ของ <b>ผู้เล่นอื่นคนเดียวกัน</b> ถ้าผิดจะเสียตราตำรวจ</li>
+          </ul>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2">
+          <div class="p-2 rounded-lg bg-[#0f1b17] border border-amber-400/40"><b class="text-amber-300">🔬 นักนิติฯ (1):</b> รู้คำตอบ วางกระสุน 6 อัน</div>
+          <div class="p-2 rounded-lg bg-[#0f1b17] border border-rose-400/40"><b class="text-rose-300">🔪 ฆาตกร (1):</b> เลือกแดง 1 + น้ำเงิน 1 จากมือตัวเอง</div>
+          <div class="p-2 rounded-lg bg-[#0f1b17] border border-slate-500/50"><b class="text-slate-100">🕵️ นักสืบ:</b> จับคู่หลักฐานและวิธีสังหาร</div>
+          <div class="p-2 rounded-lg bg-[#0f1b17] border border-fuchsia-400/40"><b class="text-fuchsia-300">🤝 ผู้สมรู้ร่วมคิด (6+):</b> รู้ตัวฆาตกรและคำตอบ</div>
+          <div class="p-2 rounded-lg bg-[#0f1b17] border border-teal-400/40 sm:col-span-2"><b class="text-teal-300">👁️ พยาน (6+):</b> เห็นชื่อคนร้าย 2 คน (ไม่รู้ใครคือฆาตกร) ถ้าไขคดีได้ ฆาตกรมีสิทธิ์ลอบสังหารพยานในช่วง Reversal!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Quick Action / Zoom Modal -->
+  <div id="modal-card" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" onclick="closeModal('modal-card')">
+    <div class="panel max-w-[270px] w-full p-4 space-y-3" onclick="event.stopPropagation()">
+      <div id="modal-card-body"></div>
+      <div id="modal-card-actions" class="grid grid-cols-2 gap-2 text-xs"></div>
+      <button onclick="closeModal('modal-card')" class="w-full py-2 rounded-lg bg-[#22352d] hover:bg-[#2d463c] text-white text-xs font-bold">ปิด</button>
+    </div>
+  </div>
+
+  <!-- Event Modal -->
+  <div id="modal-event" class="hidden fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4" onclick="closeModal('modal-event')">
+    <div class="panel max-w-sm w-full border-2 border-amber-400 p-5 text-center space-y-3" onclick="event.stopPropagation()">
+      <div class="text-[10px] font-mono-num text-amber-300 tracking-widest">EVENT TILE • แผ่นเหตุการณ์</div>
+      <h3 id="ev-title" class="font-bold text-lg text-white"></h3>
+      <p id="ev-desc" class="text-xs text-slate-200 leading-relaxed"></p>
+      <button onclick="closeModal('modal-event')" class="w-full py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs">รับทราบ</button>
+    </div>
+  </div>
+
+  <!-- Useful Clue 5-tile Picker Modal -->
+  <div id="modal-useful" class="hidden fixed inset-0 z-[62] bg-black/80 flex items-center justify-center p-4">
+    <div class="panel max-w-3xl w-full p-4 space-y-3 max-h-[88vh] overflow-y-auto">
+      <div class="font-bold text-sm text-amber-300">🔍 เบาะแสสำคัญ (A Useful Clue): เลือก 1 แผ่นจาก 5 แผ่นนี้ เพื่อนำไปแทนที่แผ่นฉากใดก็ได้บนโต๊ะ</div>
+      <div id="useful-body" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Pass & Play Privacy Curtain -->
+  <div id="modal-curtain" class="hidden fixed inset-0 z-[70] bg-[#0e1814] flex items-center justify-center p-5">
+    <div class="panel max-w-sm w-full p-6 text-center border-2 border-amber-400/70 space-y-4">
+      <div class="text-5xl">🔒</div>
+      <div class="text-[11px] font-mono-num text-amber-300 tracking-widest">PASS & PLAY PRIVACY</div>
+      <h3 id="curtain-title" class="font-bold text-lg text-white">ส่งเครื่องให้ผู้เล่นถัดไป</h3>
+      <p id="curtain-desc" class="text-xs text-slate-300">กดปุ่มด้านล่างเมื่อผู้อื่นไม่ได้มองหน้าจอแล้ว</p>
+      <button onclick="dismissCurtain()" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-sm">เปิดดูหน้าจอของฉัน</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    window.onerror = function (msg) {
+      try { console.error('[CS-Files]', msg); } catch (e) {}
+      return false;
+    };
+    window.addEventListener('unhandledrejection', function (e) {
+      try { console.error('[CS-Files async]', e.reason); } catch (err) {}
+    });
+
+    // ===== CONSTANTS & CACHES =====
+    var STORAGE_ROOM = 'csf_hk_v4_room_';
+    var STORAGE_CHAT = 'csf_hk_v4_chat_';
+    var SVG_CACHE = new Map();
+    var bc = null;
+    try { if (typeof BroadcastChannel !== 'undefined') bc = new BroadcastChannel('csf_hk_v4'); } catch (e) {}
+
+    var soundOn = true;
+    var audioCtx = null;
+    var tickHandle = null;
+    var botTimer = null;
+    var cloudDb = null;
+    var cloudReady = false;
+    var AVATARS = ['🕵️','👮','👩‍🔬','🧑‍💼','👨‍🎨','👩‍💻','🧔','👩‍⚕️','🎩','🕶️','🧥','🦊'];
+
+    // ===== 120 CLUE CARDS (RED) =====
+    var CLUE_LIST = [
+      ['ซองชา','TEA BAG',['poison','drink','hot','paper']],['หวี','COMB',['hair','personal','plastic']],['กิ๊บติดผม','HAIRPIN',['hair','metal','sharp']],
+      ['ฟิล์มหนัง','FILM STRIP',['photo','paper','dark']],['แว่นกันแดด','SUNGLASSES',['personal','glass','outdoor']],['ถุงพลาสติก','PLASTIC BAG',['suffocate','plastic','bag']],
+      ['ไฟแช็ก','LIGHTER',['fire','metal','smoke']],['ลูกเต๋า','DICE',['game','bar','small']],['กะโหลก','SKULL',['bone','dark','old']],
+      ['จดหมายรัก','LOVE LETTER',['paper','personal','secret']],['กุญแจทองเหลือง','BRASS KEY',['metal','lock','small']],['บุหรี่','CIGARETTE',['smoke','fire','personal']],
+      ['เศษแก้ว','GLASS SHARD',['glass','sharp','blood']],['ถุงมือหนัง','LEATHER GLOVE',['hand','personal','cold']],['ผ้าเช็ดหน้า','HANDKERCHIEF',['cloth','blood','personal']],
+      ['เข็มนาฬิกา','WATCH HAND',['metal','time','small']],['แหวนทอง','GOLD RING',['metal','jewelry','personal']],['ใบเสร็จ','RECEIPT',['paper','shop','time']],
+      ['เหรียญฮ่องกง','HK COIN',['metal','money','small']],['นามบัตร','BUSINESS CARD',['paper','work','secret']],['โทรศัพท์','PHONE',['tech','call','electric']],
+      ['แฟลชไดรฟ์','USB DRIVE',['tech','secret','work']],['ลิปสติก','LIPSTICK',['red','personal','makeup']],['บัตรรถไฟ','MTR TICKET',['paper','travel','time']],
+      ['ร่ม','UMBRELLA',['rain','outdoor','wet']],['ขวดไวน์','WINE BOTTLE',['glass','bar','drink']],['รอยรองเท้า','SHOE PRINT',['foot','mud','outdoor']],
+      ['เส้นผม','HAIR STRAND',['hair','small','body']],['ผ้าพันคอ','SCARF',['cloth','neck','cold']],['เข็มขัด','BELT',['leather','neck','cloth']],
+      ['กระเป๋าเงิน','WALLET',['leather','money','personal']],['หนังสือเดินทาง','PASSPORT',['paper','travel','secret']],['แผนที่','MAP',['paper','outdoor','travel']],
+      ['กุญแจรถ','CAR KEY',['metal','travel','outdoor']],['หน้ากาก','MASK',['cloth','face','secret']],['เทียนไข','CANDLE',['fire','wax','dark']],
+      ['ไม้ขีดไฟ','MATCHSTICK',['fire','wood','smoke']],['เศษกระดาษ','TORN PAPER',['paper','secret','clue']],['เข็มกลัด','BROOCH',['metal','sharp','jewelry']],
+      ['ต่างหู','EARRING',['metal','jewelry','small']],['กำไลข้อมือ','BRACELET',['metal','jewelry','hand']],['สร้อยคอ','NECKLACE',['metal','neck','jewelry']],
+      ['กระจกแตก','BROKEN MIRROR',['glass','sharp','blood']],['น้ำหอม','PERFUME',['glass','scent','personal']],['ยาสีฟัน','TOOTHPASTE',['home','bath','chemical']],
+      ['สบู่','SOAP',['home','bath','slip']],['ผ้าขนหนู','TOWEL',['cloth','bath','wet']],['แปรงสีฟัน','TOOTHBRUSH',['bath','personal','plastic']],
+      ['ขวดนม','MILK BOTTLE',['glass','drink','home']],['แก้วกาแฟ','COFFEE MUG',['drink','hot','ceramic']],['ช้อนเงิน','SILVER SPOON',['metal','food','poison']],
+      ['ส้อม','FORK',['metal','sharp','food']],['ตะเกียบ','CHOPSTICKS',['wood','food','asia']],['จานแตก','BROKEN PLATE',['ceramic','sharp','home']],
+      ['กากชา','TEA LEAVES',['poison','drink','leaf']],['กระป๋องเบียร์','BEER CAN',['bar','metal','drink']],['ไพ่','PLAYING CARD',['paper','game','bar']],
+      ['ชิปคาสิโน','CASINO CHIP',['game','money','bar']],['ปลอกกระสุน','SHELL CASING',['metal','gun','small']],['กระสุน','BULLET',['metal','gun','blood']],
+      ['แว่นขยาย','MAGNIFIER',['glass','search','work']],['ไฟฉาย','FLASHLIGHT',['light','dark','tech']],['แบตเตอรี่','BATTERY',['tech','electric','chemical']],
+      ['สายไฟ','WIRE',['electric','metal','neck']],['เทปกาว','DUCT TAPE',['plastic','bind','mouth']],['เชือกฟาง','TWINE',['rope','bind','neck']],
+      ['หมึก','INK BOTTLE',['paper','dark','stain']],['ปากกาหมึกซึม','FOUNTAIN PEN',['metal','sharp','work']],['ดินสอ','PENCIL',['wood','sharp','paper']],
+      ['ยางลบ','ERASER',['small','paper','rubber']],['สมุดบันทึก','NOTEBOOK',['paper','secret','work']],['รูปถ่าย','PHOTOGRAPH',['paper','photo','secret']],
+      ['ปฏิทิน','CALENDAR',['paper','time','work']],['แสตมป์','STAMP',['paper','mail','small']],['ซองจดหมาย','ENVELOPE',['paper','mail','secret']],
+      ['กล่องไม้','WOODEN BOX',['wood','secret','old']],['แม่กุญแจ','PADLOCK',['metal','lock','heavy']],['กระดุม','BUTTON',['cloth','small','personal']],
+      ['ซิป','ZIPPER',['metal','cloth','small']],['ด้าย','THREAD',['cloth','small','thin']],['หมวก','HAT',['cloth','head','outdoor']],
+      ['รองเท้าส้นสูง','HIGH HEEL',['shoe','sharp','personal']],['รองเท้าผ้าใบ','SNEAKER',['shoe','outdoor','sport']],['ถุงเท้า','SOCK',['cloth','foot','personal']],
+      ['เนกไท','NECKTIE',['cloth','neck','work']],['นาฬิกาพก','POCKET WATCH',['metal','time','old']],['นาฬิกาข้อมือ','WRISTWATCH',['metal','time','hand']],
+      ['แว่นสายตา','GLASSES',['glass','face','personal']],['คอนแทคเลนส์','CONTACT LENS',['eye','small','plastic']],['ยางรัดผม','HAIR TIE',['hair','small','rubber']],
+      ['ยาหยอดตา','EYE DROPS',['chemical','eye','small']],['หลอดยา','PILL TUBE',['chemical','poison','medicine']],['เม็ดยา','PILLS',['chemical','poison','medicine']],
+      ['ผ้าพันแผล','BANDAGE',['cloth','blood','hospital']],['หน้ากากอนามัย','SURGICAL MASK',['hospital','cloth','face']],['ถุงมือยาง','LATEX GLOVE',['hospital','hand','rubber']],
+      ['ใบรับรองแพทย์','MEDICAL NOTE',['paper','hospital','secret']],['ขวดวิตามิน','VITAMIN BOTTLE',['medicine','plastic','home']],['ยาดม','INHALER',['medicine','scent','small']],
+      ['น้ำมันเครื่อง','MOTOR OIL',['chemical','car','stain']],['สีสเปรย์','SPRAY PAINT',['chemical','paint','metal']],['กาว','GLUE',['chemical','sticky','home']],
+      ['ผงสีขาว','WHITE POWDER',['chemical','poison','small']],['เถ้าบุหรี่','ASH',['fire','smoke','gray']],['ขี้เลื่อย','SAWDUST',['wood','build','dust']],
+      ['ดินโคลน','MUD',['outdoor','wet','stain']],['ใบไม้','LEAF',['outdoor','nature','plant']],['ดอกไม้','FLOWER',['outdoor','nature','scent']],
+      ['ขนสัตว์','ANIMAL FUR',['hair','pet','home']],['เปลือกผลไม้','FRUIT PEEL',['food','slip','home']],['กระดูก','BONE',['old','body','white']],
+      ['ฟัน','TOOTH',['body','blood','small']],['เลือดแห้ง','DRIED BLOOD',['blood','red','stain']],['ลายนิ้วมือ','FINGERPRINT',['hand','clue','mark']],
+      ['เศษผ้า','TORN CLOTH',['cloth','blood','fight']],['กระดิ่ง','BELL',['metal','sound','old']],['นกหวีด','WHISTLE',['sound','police','small']],
+      ['ตั๋วเครื่องบิน','FLIGHT TICKET',['paper','travel','time']],['กุญแจโรงแรม','HOTEL KEYCARD',['plastic','hotel','lock']],['เมนูอาหาร','MENU',['paper','food','bar']]
+    ];
+
+    // ===== 75 MEANS CARDS (BLUE) =====
+    var MEANS_LIST = [
+      ['ขวาน','AXE',['heavy','sharp','blood','injury']],['มีดทำครัว','KITCHEN KNIFE',['sharp','blood','injury']],['มีดสั้น','DAGGER',['sharp','blood','injury']],
+      ['ดาบปลายปืน','BAYONET',['sharp','blood','military']],['ไม้เบสบอล','BASEBALL BAT',['heavy','blunt','injury']],['ไม้กอล์ฟ','GOLF CLUB',['heavy','blunt','injury']],
+      ['แท่งเหล็ก','IRON BAR',['heavy','blunt','metal']],['ควันพิษ','TOXIC SMOKE',['poison','suffocate','gas']],['ปืนพก','PISTOL',['gun','blood','instant']],
+      ['ปืนไรเฟิล','RIFLE',['gun','blood','instant']],['ปืนลูกซอง','SHOTGUN',['gun','blood','heavy']],['หน้าไม้','CROSSBOW',['sharp','blood','silent']],
+      ['เชือกรัดคอ','ROPE',['suffocate','neck','silent']],['ลวด','WIRE',['suffocate','sharp','neck']],['โซ่เหล็ก','CHAIN',['heavy','suffocate','metal']],
+      ['ถุงพลาสติก','PLASTIC BAG',['suffocate','silent','plastic']],['หมอน','PILLOW',['suffocate','home','silent']],['ผ้าขนหนูชุบน้ำ','WET TOWEL',['suffocate','wet','home']],
+      ['ไซยาไนด์','CYANIDE',['poison','instant','drink']],['สารหนู','ARSENIC',['poison','slow','drink']],['ยาเบื่อหนู','RAT POISON',['poison','slow','food']],
+      ['ยาฆ่าแมลง','PESTICIDE',['poison','chemical','spray']],['ยานอนหลับ','SLEEPING PILLS',['poison','slow','medicine']],['อินซูลินเกินขนาด','INSULIN',['poison','needle','hospital']],
+      ['เข็มฉีดยา','SYRINGE',['needle','poison','hospital']],['กรดกำมะถัน','SULFURIC ACID',['chemical','burn','injury']],['แอมโมเนีย','AMMONIA',['chemical','poison','gas']],
+      ['ก๊าซคาร์บอน','CO GAS',['gas','poison','suffocate']],['ก๊าซธรรมชาติ','NATURAL GAS',['gas','fire','suffocate']],['น้ำเดือด','BOILING WATER',['hot','burn','water']],
+      ['ไฟฟ้าช็อต','ELECTROCUTION',['electric','instant','burn']],['ค้อน','HAMMER',['heavy','blunt','injury']],['ประแจ','WRENCH',['heavy','blunt','metal']],
+      ['ไขควง','SCREWDRIVER',['sharp','stab','metal']],['กรรไกร','SCISSORS',['sharp','stab','blood']],['คัตเตอร์','BOX CUTTER',['sharp','blood','cut']],
+      ['เคียว','SICKLE',['sharp','blood','farm']],['มีดโกน','RAZOR BLADE',['sharp','cut','blood']],['ขวดแตก','BROKEN BOTTLE',['sharp','glass','blood']],
+      ['แก้วไวน์แตก','BROKEN GLASS',['sharp','glass','bar']],['เชือกลากรถ','TOW ROPE',['suffocate','heavy','car']],['เข็มขัด','BELT',['suffocate','neck','cloth']],
+      ['เนกไท','NECKTIE',['suffocate','neck','work']],['ผ้าพันคอ','SCARF',['suffocate','neck','cloth']],['หินก้อนใหญ่','ROCK',['heavy','blunt','outdoor']],
+      ['อิฐ','BRICK',['heavy','blunt','build']],['ท่อนไม้','WOODEN LOG',['heavy','blunt','wood']],['เก้าอี้','CHAIR',['heavy','blunt','home']],
+      ['แจกัน','VASE',['heavy','glass','home']],['รูปปั้น','STATUE',['heavy','blunt','art']],['กระถางต้นไม้','FLOWER POT',['heavy','outdoor','fall']],
+      ['รถยนต์ชน','HIT AND RUN',['car','heavy','injury']],['ผลักตกตึก','PUSHED',['fall','instant','injury']],['ผลักตกน้ำ','DROWNING',['water','suffocate','wet']],
+      ['วางเพลิง','ARSON',['fire','burn','smoke']],['ระเบิดเวลา','TIME BOMB',['fire','boom','instant']],['ระเบิดมือ','GRENADE',['fire','boom','military']],
+      ['พิษงู','SNAKE VENOM',['poison','blood','nature']],['พิษแมงป่อง','SCORPION VENOM',['poison','nature','slow']],['เห็ดพิษ','POISON MUSHROOM',['poison','food','nature']],
+      ['แอลกอฮอล์เกินขนาด','ALCOHOL OD',['poison','drink','bar']],['ยาเสพติดเกินขนาด','DRUG OD',['poison','needle','slow']],['ขาดอาหาร','STARVATION',['slow','weak','lock']],
+      ['แช่แข็ง','FREEZING',['cold','slow','ice']],['ขังในที่แคบ','BURIED ALIVE',['suffocate','dark','slow']],['เครื่องบด','CRUSHER',['heavy','injury','build']],
+      ['สว่านไฟฟ้า','POWER DRILL',['sharp','metal','build']],['เลื่อยยนต์','CHAINSAW',['sharp','blood','build']],['ธนู','BOW',['sharp','blood','silent']],
+      ['มีดผ่าตัด','SCALPEL',['sharp','hospital','blood']],['สายน้ำเกลือ','IV LINE',['hospital','needle','suffocate']],['ยาสลบ','CHLOROFORM',['poison','suffocate','chemical']],
+      ['สเปรย์พริกไทย','PEPPER SPRAY',['spray','chemical','pain']],['ถังดับเพลิง','EXTINGUISHER',['heavy','blunt','metal']],['ไม้เทนนิส','TENNIS RACKET',['blunt','sport','hit']]
+    ];
+
+    // ===== SCENE TILES (COD + 4 LOC + 21 GEN + 6 EVENTS = 32) =====
+    var COD_TILE = {
+      id: 'cod', type: 'cod', title: 'สาเหตุการเสียชีวิต', subtitle: 'CAUSE OF DEATH',
+      options: ['ขาดอากาศหายใจ (Suffocation)','บาดเจ็บสาหัส (Severe Injury)','เสียเลือดมาก (Loss of Blood)','โรคประจำตัว/เฉียบพลัน (Illness)','ถูกวางยาพิษ (Poisoning)','อุบัติเหตุ (Accident)'],
+      optTags: [['suffocate','gas','rope','water'],['injury','blunt','heavy','burn','fall'],['blood','sharp','gun','cut'],['slow','hospital','medicine','cold'],['poison','chemical','drink','food','needle'],['accident','fall','car','slip','fire']]
+    };
+
+    var LOCATION_TILES = [
+      { id:'loc1', type:'loc', title:'สถานที่เกิดเหตุ (ในเมือง)', subtitle:'LOCATION OF CRIME', options:['ผับ/บาร์','ร้านหนังสือ','ร้านอาหาร','โรงแรม','โรงพยาบาล','ไซต์ก่อสร้าง'] },
+      { id:'loc2', type:'loc', title:'สถานที่เกิดเหตุ (ที่พัก)', subtitle:'LOCATION OF CRIME', options:['ห้องนั่งเล่น','ห้องครัว','ห้องน้ำ','ห้องนอน','ดาดฟ้า','โรงจอดรถ'] },
+      { id:'loc3', type:'loc', title:'สถานที่เกิดเหตุ (กลางแจ้ง)', subtitle:'LOCATION OF CRIME', options:['สวนสาธารณะ','ท่าเรือ','ตรอกมืด','ลานจอดรถ','สถานีรถไฟ','ชายหาด'] },
+      { id:'loc4', type:'loc', title:'สถานที่เกิดเหตุ (พิเศษ)', subtitle:'LOCATION OF CRIME', options:['คาสิโน','พิพิธภัณฑ์','ห้องแล็บ','ออฟฟิศ','โกดังสินค้า','ลิฟต์'] }
+    ];
+
+    var GENERAL_TILES = [
+      { id:'g1', type:'gen', title:'สภาพศพ', subtitle:'CORPSE CONDITION', options:['ยังอุ่นอยู่','แข็งทื่อ','เริ่มเน่า','ไม่ครบส่วน','สมบูรณ์','บิดเบี้ยว'] },
+      { id:'g2', type:'gen', title:'ระยะเวลาก่อเหตุ', subtitle:'DURATION OF CRIME', options:['ชั่วพริบตา','สั้น ๆ','ค่อยเป็นค่อยไป','ยืดเยื้อ','หลายวัน','ไม่ชัดเจน'] },
+      { id:'g3', type:'gen', title:'ร่องรอยบนศพ', subtitle:'HINT ON CORPSE', options:['ศีรษะ','หน้าอก','มือ','ขา','บางส่วน','ทั่วร่างกาย'] },
+      { id:'g4', type:'gen', title:'สภาพอากาศ', subtitle:'WEATHER', options:['แดดออก','พายุฝน','แห้ง','ชื้น','หนาว','ร้อน'] },
+      { id:'g5', type:'gen', title:'หลักฐานที่เหลืออยู่', subtitle:'EVIDENCE LEFT', options:['ตามธรรมชาติ','ประดิษฐ์ขึ้น','ระบุตัวได้','ไม่มีความหมาย','เชื่อมโยง','ซ่อนอยู่'] },
+      { id:'g6', type:'gen', title:'สภาพที่เกิดเหตุ', subtitle:'STATE OF SCENE', options:['ถูกรื้อค้น','เป็นระเบียบ','เปื้อนเลือด','สะอาดผิดปกติ','มีกลิ่น','ถูกเผา'] },
+      { id:'g7', type:'gen', title:'แรงจูงใจ', subtitle:'MOTIVE', options:['ความแค้น','เงินทอง','ความรัก','ปิดปาก','อุบัติเหตุ','คลุ้มคลั่ง'] },
+      { id:'g8', type:'gen', title:'ความสัมพันธ์', subtitle:'RELATIONSHIP', options:['ญาติ','เพื่อน','คนรัก','เพื่อนร่วมงาน','คนแปลกหน้า','ศัตรู'] },
+      { id:'g9', type:'gen', title:'ช่วงเวลา', subtitle:'TIME OF DAY', options:['รุ่งเช้า','กลางวัน','พลบค่ำ','กลางคืน','เที่ยงคืน','ตีสาม'] },
+      { id:'g10', type:'gen', title:'เสียงที่เกิดขึ้น', subtitle:'SOUND AT SCENE', options:['เงียบสนิท','เสียงกรีดร้อง','เสียงปืน','เสียงแก้วแตก','เสียงทะเลาะ','เสียงเพลงดัง'] },
+      { id:'g11', type:'gen', title:'บุคลิกฆาตกร', subtitle:'MURDERER PERSONALITY', options:['ใจเย็น','ก้าวร้าว','ฉลาดแกมโกง','ประหม่า','มืออาชีพ','หุนหันพลันแล่น'] },
+      { id:'g12', type:'gen', title:'ลักษณะเหยื่อ', subtitle:'VICTIM IDENTITY', options:['เด็ก','ผู้ใหญ่','คนชรา','เศรษฐี','ยากจน','คนดัง'] },
+      { id:'g13', type:'gen', title:'ความประทับใจแรก', subtitle:'FIRST IMPRESSION', options:['เลือดสาด','เรียบง่าย','แปลกประหลาด','น่ากลัว','จัดฉาก','ลึกลับ'] },
+      { id:'g14', type:'gen', title:'ร่องรอยการต่อสู้', subtitle:'SIGNS OF STRUGGLE', options:['รุนแรง','เล็กน้อย','ไม่มีเลย','ข้างเดียว','ทำลายข้าวของ','มัดมือมัดเท้า'] },
+      { id:'g15', type:'gen', title:'การหลบหนี', subtitle:'ESCAPE METHOD', options:['วิ่งหนี','รถยนต์','ทางน้ำ','ซ่อนตัว','ปะปนฝูงชน','ยังอยู่ในตึก'] },
+      { id:'g16', type:'gen', title:'แสงสว่าง', subtitle:'LIGHTING', options:['สว่างจ้า','สลัว','มืดสนิท','ไฟกะพริบ','แสงนีออน','แสงจันทร์'] },
+      { id:'g17', type:'gen', title:'กลิ่นในห้อง', subtitle:'SMELL IN ROOM', options:['กลิ่นคาวเลือด','กลิ่นสารเคมี','กลิ่นควัน','กลิ่นน้ำหอม','กลิ่นสุรา','ไม่มีกลิ่น'] },
+      { id:'g18', type:'gen', title:'เบาะแสทางเทคโนโลยี', subtitle:'TECH TRACE', options:['กล้องวงจรปิด','โทรศัพท์','คอมพิวเตอร์','คีย์การ์ด','ไม่มีสัญญาณ','ถูกลบข้อมูล'] },
+      { id:'g19', type:'gen', title:'ร่องรอยการบังคับ', subtitle:'FORCE USED', options:['แทง','ทุบตี','รัดคอ','ยิง','วางยา','เผา'] },
+      { id:'g20', type:'gen', title:'วัตถุต้องสงสัย', subtitle:'SUSPICIOUS ITEM', options:['โลหะ','พลาสติก','ผ้า','กระดาษ','แก้ว','ไม้'] },
+      { id:'g21', type:'gen', title:'จำนวนผู้เกี่ยวข้อง', subtitle:'PEOPLE INVOLVED', options:['คนเดียว','สองคน','เป็นกลุ่ม','มีพยาน','ไม่มีใครเห็น','สับสน'] }
+    ];
+
+    var EVENT_TILES = [
+      { id:'ev1', type:'event', title:'พลิกสถานการณ์ (A Good Twist)', desc:'ผู้ชนะในเกมก่อนหน้าได้รับสิทธิ์ขอไขคดีฟรี 1 ครั้งทันที (ไม่เสียตราตำรวจ!)' },
+      { id:'ev2', type:'event', title:'เบาะแสสำคัญ (A Useful Clue)', desc:'นักนิติวิทยาศาสตร์จั่วแผ่นฉาก 5 แผ่น แล้วเลือก 1 แผ่นเพื่อแทนที่แผ่นใดก็ได้บนโต๊ะ (รวมถึงสาเหตุหรือสถานที่!)' },
+      { id:'ev3', type:'event', title:'พยานปากเอก (Key Witness)', desc:'ทุกคนสามารถเปิดดูป้ายย่อของแผ่นฉากที่ถูกทิ้งไปแล้วเพื่อทบทวนได้ชัดเจนขึ้น' },
+      { id:'ev4', type:'event', title:'เวลาเร่งด่วน (Time Pressure)', desc:'รอบนำเสนอนี้เวลาพูดต่อคนจะถูกลดลงครึ่งหนึ่งเพื่อความตื่นเต้น!' },
+      { id:'ev5', type:'event', title:'ไฟดับฉุกเฉิน (Blackout)', desc:'ระวัง! ฆาตกรอาจพยายามเบี่ยงประเด็นในรอบนี้ ตรวจสอบการ์ดให้รอบคอบก่อนกดทาย' },
+      { id:'ev6', type:'event', title:'ตราประทับด่วน (Fast Arrest)', desc:'ผู้ที่ขอไขคดีในรอบนี้สามารถใช้สิทธิ์ได้อย่างรวดเร็วโดยไม่ถูกขัดจังหวะ' }
+    ];
+
+    // ===== APP STATE =====
+    var state = {
+      screen: 'home',
+      mode: 'online',
+      roomCode: null,
+      playerId: 'p-' + Math.random().toString(36).slice(2, 10),
+      playerName: '',
+      playerAvatar: '🕵️',
+      room: null,
+      chats: [],
+      lastWinnerId: null,
+      marks: {},
+      roleFlipped: false,
+      drawerOpen: false,
+      chatTab: 'public',
+      unreadChat: 0,
+      mobileWing: 'table',
+      solveMode: false,
+      solveSel: { targetId: null, clue: null, means: null },
+      crimeSel: { clue: null, means: null },
+      curtainPending: null,
+      lastShownEvSeq: 0,
+      usefulChoices: null
+    };
+
+    // ===== HELPERS =====
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function cardMeta(type, th) {
+      var list = type === 'clue' ? CLUE_LIST : MEANS_LIST;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i][0] === th) {
+          return { th: list[i][0], en: list[i][1], tags: list[i][2], code: (type === 'clue' ? 'C-' : 'M-') + String(i + 1).padStart(3, '0') };
+        }
+      }
+      return { th: th, en: type === 'clue' ? 'CLUE' : 'MEANS', tags: [], code: type === 'clue' ? 'C-000' : 'M-000' };
+    }
+    function roleInfo(role) {
+      var map = {
+        forensic: { name: 'นักนิติวิทยาศาสตร์', en: 'FORENSIC', emoji: '🔬', color: '#f59e0b', desc: 'วางปลอกกระสุน ①–⑥ ห้ามพูด/พิมพ์ใบ้!' },
+        murderer: { name: 'ฆาตกร', en: 'MURDERER', emoji: '🔪', color: '#ef4444', desc: 'เลือกแดง 1 + น้ำเงิน 1 จากมือตัวเอง' },
+        accomplice: { name: 'ผู้สมรู้ร่วมคิด', en: 'ACCOMPLICE', emoji: '🤝', color: '#d946ef', desc: 'รู้ตัวฆาตกร & เฉลย ช่วยเบี่ยงประเด็น' },
+        witness: { name: 'พยาน', en: 'WITNESS', emoji: '👁️', color: '#14b8a6', desc: 'เห็นคนร้าย 2 คน ระวังโดนลอบสังหาร!' },
+        investigator: { name: 'เจ้าหน้าที่สืบสวน', en: 'INVESTIGATOR', emoji: '🕵️', color: '#94a3b8', desc: 'ไขหลักฐานแดง + วิธีสังหารน้ำเงินให้ถูกทั้งคู่' }
+      };
+      return map[role] || map.investigator;
+    }
+    function isPresentPhase(p) { return p === 'round1_present' || p === 'round2_present' || p === 'round3_present'; }
+
+    // ===== TOAST & AUDIO =====
+    function showToast(msg, tone) {
+      var box = document.getElementById('toast-box');
+      if (!box) return;
+      var el = document.createElement('div');
+      var cls = 'bg-[#182a23] border-amber-400/70 text-amber-50';
+      if (tone === 'err') cls = 'bg-rose-950 border-rose-400 text-rose-100';
+      if (tone === 'ok') cls = 'bg-emerald-950 border-emerald-400 text-emerald-100';
+      if (tone === 'warn') cls = 'bg-amber-950 border-amber-400 text-amber-100';
+      el.className = 'pointer-events-auto px-3 py-2 rounded-xl border text-xs font-medium shadow-lg ' + cls;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
+    }
+
+    function playSfx(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        var now = audioCtx.currentTime;
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        if (type === 'bullet') {
+          o.type = 'triangle'; o.frequency.setValueAtTime(220, now); o.frequency.exponentialRampToValueAtTime(55, now + 0.12);
+          g.gain.setValueAtTime(0.32, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.13);
+          o.start(now); o.stop(now + 0.14);
+        } else if (type === 'card') {
+          o.type = 'sine'; o.frequency.setValueAtTime(520, now); o.frequency.exponentialRampToValueAtTime(240, now + 0.05);
+          g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+          o.start(now); o.stop(now + 0.07);
+        } else if (type === 'win') {
+          [523,659,784].forEach(function (f, i) {
+            var oo = audioCtx.createOscillator(), gg = audioCtx.createGain();
+            oo.connect(gg); gg.connect(audioCtx.destination);
+            oo.type = 'triangle'; oo.frequency.value = f;
+            gg.gain.setValueAtTime(0.14, now + i * 0.09); gg.gain.exponentialRampToValueAtTime(0.01, now + i * 0.09 + 0.22);
+            oo.start(now + i * 0.09); oo.stop(now + i * 0.09 + 0.24);
+          });
+        } else if (type === 'wrong') {
+          o.type = 'sawtooth'; o.frequency.setValueAtTime(160, now); o.frequency.linearRampToValueAtTime(95, now + 0.24);
+          g.gain.setValueAtTime(0.16, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          o.start(now); o.stop(now + 0.26);
+        } else if (type === 'stamp') {
+          o.type = 'square'; o.frequency.setValueAtTime(120, now); o.frequency.exponentialRampToValueAtTime(50, now + 0.09);
+          g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+          o.start(now); o.stop(now + 0.11);
+        }
+      } catch (e) {}
+    }
+
+    function copyText(txt, okMsg) {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(okMsg || 'คัดลอกแล้ว', 'ok'); } catch (e) { showToast('คัดลอกไม่สำเร็จ', 'err'); }
+      document.body.removeChild(ta);
+    }
+
+    // ===== UNIQUE MULTI-LAYER VINTAGE FORENSIC SVG ART (ZERO 2-LETTER PLACEHOLDERS) =====
+    function getCardSvg(type, name) {
+      var key = type + ':' + name;
+      if (SVG_CACHE.has(key)) return SVG_CACHE.get(key);
+      var svg = '<svg viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">' +
+        '<ellipse cx="32" cy="54" rx="18" ry="4" fill="#d9d1c2" opacity="0.55"/>' +
+        buildObjectSvg(type, name) +
+        '</svg>';
+      SVG_CACHE.set(key, svg);
+      return svg;
+    }
+
+    function buildObjectSvg(type, n) {
+      var ink = '#241f1e';
+      // ----- EXPLICIT DETAILED CLUE CARDS -----
+      if (n === 'ร่ม') return '<path d="M32 32v17a4.5 4.5 0 01-9 0" fill="none" stroke="#5c3a21" stroke-width="3"/><path d="M10 32c0-13 10-22 22-22s22 9 22 22c-4-3-8-3-11 0-4-3-7-3-11 0-4-3-7-3-11 0-3-3-7-3-11 0z" fill="#b91c1c" stroke="'+ink+'" stroke-width="1.8"/><path d="M32 10c-5 6-8 14-8 22M32 10c5 6 8 14 8 22" fill="none" stroke="'+ink+'" stroke-width="1.2"/><line x1="32" y1="7" x2="32" y2="10" stroke="'+ink+'" stroke-width="2.2"/><path d="M20 20c3-4 7-6 11-6" fill="none" stroke="#fecaca" stroke-width="1.5" opacity=".7"/>';
+      if (n === 'กำไลข้อมือ') return '<ellipse cx="32" cy="31" rx="19" ry="13" fill="none" stroke="#b45309" stroke-width="6"/><ellipse cx="32" cy="31" rx="19" ry="13" fill="none" stroke="#fbbf24" stroke-width="3.2"/><ellipse cx="32" cy="31" rx="19" ry="13" fill="none" stroke="'+ink+'" stroke-width="1" stroke-dasharray="3 3"/><rect x="27" y="41" width="10" height="6" rx="2" fill="#f59e0b" stroke="'+ink+'" stroke-width="1.4"/><path d="M18 22l4-2M42 20l4 2" stroke="#fef3c7" stroke-width="1.8"/>';
+      if (n === 'น้ำหอม') return '<rect x="26" y="10" width="12" height="7" rx="2" fill="#d97706" stroke="'+ink+'" stroke-width="1.5"/><rect x="28" y="17" width="8" height="5" fill="#92400e"/><polygon points="20,22 44,22 50,34 45,51 19,51 14,34" fill="#fde68a" stroke="'+ink+'" stroke-width="1.8"/><polygon points="18,34 46,34 43,49 21,49" fill="#d97706" opacity=".65"/><path d="M22 25l4 20M41 25l-2 10" stroke="#fff" stroke-width="1.8" opacity=".7"/>';
+      if (n === 'กาว') return '<g transform="rotate(-28 32 32)"><polygon points="24,14 40,14 42,46 22,46" fill="#fef08a" stroke="'+ink+'" stroke-width="1.7"/><rect x="24" y="28" width="16" height="10" fill="#2563eb"/><polygon points="28,14 36,14 34,6 30,6" fill="#ea580c" stroke="'+ink+'" stroke-width="1.4"/><rect x="21" y="46" width="22" height="5" rx="1" fill="#64748b" stroke="'+ink+'" stroke-width="1.4"/></g><path d="M46 18c2 3 4 5 0 7-4-2-2-4 0-7z" fill="#e2e8f0" stroke="'+ink+'" stroke-width="1"/>';
+      if (n === 'บัตรรถไฟ') return '<g transform="rotate(-10 32 32)"><rect x="8" y="18" width="48" height="28" rx="4" fill="#0f766e" stroke="'+ink+'" stroke-width="1.8"/><rect x="8" y="24" width="48" height="8" fill="#fbbf24"/><circle cx="20" cy="37" r="4" fill="#fff"/><path d="M18 37h4M20 35l2 2-2 2" fill="none" stroke="#0f766e" stroke-width="1.4"/><rect x="28" y="34" width="20" height="3" rx="1" fill="#ccfbf1"/><rect x="28" y="39" width="12" height="2.5" rx="1" fill="#99f6e4"/></g>';
+      if (n === 'กระดูก') return '<g transform="rotate(-25 32 32)"><path d="M16 26c-4-4-9 1-5 6-4 5 1 10 6 6l26 0c5 4 10-1 6-6 4-5-1-10-6-6z" fill="#f5f0e1" stroke="'+ink+'" stroke-width="1.8"/><path d="M18 30h28" stroke="#d6ccb2" stroke-width="2"/></g>';
+      if (n === 'ลูกเต๋า') return '<g transform="rotate(-14 23 34)"><rect x="11" y="22" width="23" height="23" rx="4" fill="#fffdf9" stroke="'+ink+'" stroke-width="1.7"/><circle cx="17" cy="28" r="2.1" fill="#dc2626"/><circle cx="22.5" cy="33.5" r="2.1" fill="#dc2626"/><circle cx="28" cy="39" r="2.1" fill="#dc2626"/></g><g transform="rotate(14 42 29)"><rect x="30" y="18" width="23" height="23" rx="4" fill="#991b1b" stroke="'+ink+'" stroke-width="1.7"/><circle cx="36" cy="24" r="1.9" fill="#fff"/><circle cx="47" cy="24" r="1.9" fill="#fff"/><circle cx="36" cy="35" r="1.9" fill="#fff"/><circle cx="47" cy="35" r="1.9" fill="#fff"/></g>';
+      if (n === 'สายไฟ') return '<path d="M16 40c0-16 32-16 32 0s-32 16-32 0z" fill="none" stroke="#1e293b" stroke-width="4.5"/><path d="M19 36c2-11 24-11 26 0" fill="none" stroke="#dc2626" stroke-width="2.5"/><path d="M48 40l6-6" stroke="#1e293b" stroke-width="3"/><path d="M54 34l4-4M54 34l5-1" stroke="#d97706" stroke-width="1.8"/>';
+      if (n === 'ส้อม') return '<g transform="rotate(35 32 32)"><rect x="30" y="28" width="4" height="26" rx="2" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.5"/><path d="M24 12v12c0 4 16 4 16 0V12M29 12v11M35 12v11" fill="none" stroke="#64748b" stroke-width="2.4"/><path d="M24 12v11M40 12v11" stroke="'+ink+'" stroke-width="1.3"/></g>';
+      if (n === 'รองเท้าผ้าใบ') return '<path d="M10 38c6-12 14-14 22-14l6 8c6 2 13 3 16 8v6H10z" fill="#2563eb" stroke="'+ink+'" stroke-width="1.8"/><rect x="10" y="42" width="44" height="6" rx="2" fill="#f8fafc" stroke="'+ink+'" stroke-width="1.5"/><path d="M28 24l6 5M31 28l6 4M35 31l5 3" stroke="#fff" stroke-width="1.8"/><path d="M14 40h8" stroke="#93c5fd" stroke-width="2"/>';
+      if (n === 'ช้อนเงิน') return '<g transform="rotate(35 32 32)"><ellipse cx="32" cy="18" rx="8" ry="11" fill="#e2e8f0" stroke="'+ink+'" stroke-width="1.7"/><rect x="30" y="29" width="4" height="25" rx="2" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.5"/><path d="M28 14c1-3 5-3 6 0" fill="none" stroke="#fff" stroke-width="1.6"/></g>';
+      if (n === 'แสตมป์') return '<g transform="rotate(-8 32 32)"><rect x="14" y="13" width="36" height="38" fill="#fef3c7" stroke="'+ink+'" stroke-width="1.8" stroke-dasharray="3 2"/><rect x="19" y="18" width="26" height="28" fill="#0284c7" stroke="'+ink+'" stroke-width="1.2"/><path d="M22 42V29h6v13M31 42V24h6v18M40 42V32h4v10" fill="#e0f2fe"/><circle cx="44" cy="20" r="7" fill="none" stroke="#dc2626" stroke-width="1.3" opacity=".8"/></g>';
+      if (n === 'แก้วกาแฟ') return '<path d="M44 26h5a5 5 0 010 10h-5" fill="none" stroke="#475569" stroke-width="3.2"/><rect x="16" y="22" width="28" height="28" rx="4" fill="#f1f5f9" stroke="'+ink+'" stroke-width="1.8"/><ellipse cx="30" cy="24" rx="12" ry="3.5" fill="#451a03"/><path d="M24 16c0-4 3-5 3-8M32 16c0-4 3-5 3-8" fill="none" stroke="#94a3b8" stroke-width="1.8"/><rect x="20" y="31" width="16" height="10" rx="2" fill="#b45309" opacity=".3"/>';
+      if (n === 'กุญแจโรงแรม') return '<g transform="rotate(-10 32 32)"><rect x="8" y="18" width="48" height="28" rx="4" fill="#1e293b" stroke="'+ink+'" stroke-width="1.8"/><rect x="8" y="24" width="48" height="6" fill="#d4af37"/><text x="32" y="40" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#f8fafc">1208</text></g>';
+      if (n === 'เชือกฟาง') return '<ellipse cx="32" cy="30" rx="16" ry="11" fill="#d6c096" stroke="'+ink+'" stroke-width="1.8"/><ellipse cx="32" cy="30" rx="6" ry="4" fill="#6b4f2d"/><path d="M16 30v12c0 6 32 6 32 0V30" fill="#b59563" stroke="'+ink+'" stroke-width="1.8"/><path d="M18 35c10 4 18 4 28 0M18 40c10 4 18 4 28 0" fill="none" stroke="#7c5c33" stroke-width="1.4"/><path d="M46 42c6 2 8 6 4 10" fill="none" stroke="#9e7d4c" stroke-width="2.5"/>';
+      if (n === 'ปลอกกระสุน') return '<g transform="rotate(-32 32 32)"><rect x="24" y="14" width="16" height="32" rx="1.5" fill="#d97706" stroke="'+ink+'" stroke-width="1.8"/><rect x="22" y="44" width="20" height="5" rx="1" fill="#b45309" stroke="'+ink+'" stroke-width="1.6"/><rect x="27" y="16" width="3.5" height="26" fill="#fef3c7" opacity=".75"/></g>';
+      if (n === 'แว่นสายตา') return '<path d="M8 29l5-3M56 29l-5-3" stroke="'+ink+'" stroke-width="2.2"/><circle cx="22" cy="32" r="9.5" fill="#e0f2fe" fill-opacity=".65" stroke="'+ink+'" stroke-width="2.4"/><circle cx="42" cy="32" r="9.5" fill="#e0f2fe" fill-opacity=".65" stroke="'+ink+'" stroke-width="2.4"/><path d="M31.5 31h1" stroke="'+ink+'" stroke-width="2.6"/><path d="M17 27l5 5M37 27l5 5" stroke="#fff" stroke-width="1.8"/>';
+      if (n === 'หวี') return '<g transform="rotate(-20 32 32)"><rect x="8" y="20" width="48" height="10" rx="4" fill="#92400e" stroke="'+ink+'" stroke-width="1.7"/><path d="M13 30v14M18 30v14M23 30v14M28 30v14M33 30v14M38 30v14M43 30v14M48 30v14M52 30v14" stroke="#78350f" stroke-width="2.2"/></g>';
+      if (n === 'ผ้าขนหนู') return '<rect x="14" y="20" width="36" height="12" rx="4" fill="#0d9488" stroke="'+ink+'" stroke-width="1.6"/><rect x="14" y="30" width="36" height="12" rx="4" fill="#14b8a6" stroke="'+ink+'" stroke-width="1.6"/><rect x="14" y="40" width="36" height="11" rx="4" fill="#0f766e" stroke="'+ink+'" stroke-width="1.6"/><line x1="20" y1="26" x2="44" y2="26" stroke="#99f6e4" stroke-width="1.3" stroke-dasharray="3 3"/>';
+      if (n === 'แผนที่') return '<polygon points="10,18 25,13 39,18 54,13 54,46 39,51 25,46 10,51" fill="#fef3c7" stroke="'+ink+'" stroke-width="1.7"/><line x1="25" y1="13" x2="25" y2="46" stroke="#d6c293" stroke-width="1.4"/><line x1="39" y1="18" x2="39" y2="51" stroke="#d6c293" stroke-width="1.4"/><path d="M12 36c10-12 24 6 40-10" fill="none" stroke="#0284c7" stroke-width="2.4"/><circle cx="34" cy="28" r="4" fill="#dc2626" stroke="#fff" stroke-width="1.2"/>';
+      if (n === 'ซองชา') return '<path d="M32 8c0 7 10 5 14 14" fill="none" stroke="#7c684b" stroke-width="1.8"/><rect x="40" y="21" width="12" height="9" rx="1.5" fill="#991b1b" stroke="'+ink+'" stroke-width="1.2"/><path d="M18 22h28l4 30H14z" fill="#efe4ce" stroke="'+ink+'" stroke-width="1.7"/><path d="M17 34q15-4 30 0l2 17H15z" fill="#8b5a2b" opacity=".55"/>';
+      if (n === 'กิ๊บติดผม') return '<g transform="rotate(-24 32 32)"><path d="M12 24h36c6 0 6 8 0 8H14" fill="none" stroke="'+ink+'" stroke-width="3.6"/><path d="M14 40h34c5 0 5 6 0 6H16" fill="none" stroke="#52525b" stroke-width="3"/></g>';
+      if (n === 'ฟิล์มหนัง') return '<g transform="rotate(-12 32 32)"><rect x="6" y="18" width="52" height="28" rx="2" fill="#18181b" stroke="'+ink+'" stroke-width="1.4"/><rect x="10" y="24" width="12" height="16" fill="#e7e5e4"/><rect x="26" y="24" width="12" height="16" fill="#a8a29e"/><rect x="42" y="24" width="12" height="16" fill="#e7e5e4"/><path d="M10 21h44M10 43h44" stroke="#fafaf9" stroke-width="2" stroke-dasharray="3 4"/></g>';
+      if (n === 'แว่นกันแดด') return '<path d="M6 25l6-2M58 25l-6-2" stroke="'+ink+'" stroke-width="2.6"/><path d="M10 23q10-4 20 2q2 10-8 14q-12 0-12-16z" fill="#18181b"/><path d="M54 23q-10-4-20 2q-2 10 8 14q12 0 12-16z" fill="#18181b"/><path d="M14 28l8 8M38 28l8 8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>';
+      if (n === 'ไฟแช็ก') return '<path d="M32 6q9 11 4 17q-4 4-8 0q-5-6 4-17z" fill="#f97316"/><path d="M32 12q5 6 2 10q-2 2-4 0q-3-4 2-10z" fill="#fde047"/><rect x="20" y="30" width="24" height="25" rx="2.5" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.7"/><rect x="26" y="23" width="12" height="7" fill="#475569" stroke="'+ink+'" stroke-width="1.2"/>';
+      if (n === 'กะโหลก') return '<path d="M16 30c0-10 7-18 16-18s16 8 16 18c0 6-3 10-6 13v8H22v-8c-3-3-6-7-6-13z" fill="#f5f0e1" stroke="'+ink+'" stroke-width="1.8"/><circle cx="25" cy="30" r="4" fill="#1c1917"/><circle cx="39" cy="30" r="4" fill="#1c1917"/><path d="M30 39l2-3 2 3z" fill="#1c1917"/>';
+
+      // ----- EXPLICIT DETAILED MEANS CARDS -----
+      if (n === 'ปืนไรเฟิล') return '<g transform="rotate(-24 32 32)"><rect x="18" y="24" width="38" height="4" fill="#334155" stroke="'+ink+'" stroke-width="1.3"/><rect x="24" y="19" width="14" height="4" rx="1" fill="#1e293b"/><polygon points="8,36 22,26 26,32 12,42" fill="#78350f" stroke="'+ink+'" stroke-width="1.5"/><rect x="22" y="27" width="14" height="6" rx="1" fill="#92400e" stroke="'+ink+'" stroke-width="1.3"/></g>';
+      if (n === 'ถุงพลาสติก') return '<path d="M22 22v-9c0-4 6-4 6 0v9M36 22v-9c0-4 6-4 6 0v9" fill="none" stroke="#64748b" stroke-width="2.4"/><path d="M18 22q14 4 28 0l4 30q-18 4-36 0z" fill="#e2e8f0" fill-opacity=".82" stroke="'+ink+'" stroke-width="1.6"/><path d="M24 28l-2 16M40 28l2 16" stroke="#94a3b8" stroke-width="1.2"/>';
+      if (n === 'มีดผ่าตัด') return '<g transform="rotate(-35 32 32)"><rect x="10" y="29" width="28" height="6" rx="1.5" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.4"/><path d="M38 29h14l4 3c-4 4-10 5-18 3z" fill="#f1f5f9" stroke="'+ink+'" stroke-width="1.5"/></g>';
+      if (n === 'สายน้ำเกลือ') return '<line x1="32" y1="6" x2="32" y2="12" stroke="'+ink+'" stroke-width="2"/><rect x="21" y="12" width="22" height="26" rx="6" fill="#e0f2fe" stroke="'+ink+'" stroke-width="1.7"/><rect x="22" y="24" width="20" height="13" rx="4" fill="#38bdf8" opacity=".6"/><path d="M32 38v10c0 6 14 6 14 0v-6" fill="none" stroke="#0284c7" stroke-width="2"/><line x1="25" y1="18" x2="29" y2="18" stroke="'+ink+'" stroke-width="1.2"/><line x1="25" y1="22" x2="29" y2="22" stroke="'+ink+'" stroke-width="1.2"/>';
+      if (n === 'ขาดอาหาร') return '<ellipse cx="30" cy="40" rx="18" ry="10" fill="#f8fafc" stroke="'+ink+'" stroke-width="1.8"/><ellipse cx="30" cy="40" rx="11" ry="6" fill="#e2e8f0"/><path d="M24 37l8 5-4 4" fill="none" stroke="#64748b" stroke-width="1.4"/><polygon points="44,12 56,12 50,24 56,36 44,36 50,24" fill="#fde68a" stroke="'+ink+'" stroke-width="1.4"/>';
+      if (n === 'เนกไท') return '<polygon points="27,10 37,10 35,18 29,18" fill="#1e3a8a" stroke="'+ink+'" stroke-width="1.5"/><polygon points="29,18 35,18 40,46 32,55 24,46" fill="#1d4ed8" stroke="'+ink+'" stroke-width="1.7"/><path d="M27 28l11-4M26 36l13-5M25 44l14-5" stroke="#93c5fd" stroke-width="2"/>';
+      if (n === 'ไฟฟ้าช็อต') return '<polygon points="35,6 18,34 30,34 26,56 46,26 33,26" fill="#facc15" stroke="'+ink+'" stroke-width="1.8"/><path d="M12 18l5 4M52 16l-5 5" stroke="#0284c7" stroke-width="2.4"/>';
+      if (n === 'มีดโกน') return '<g transform="rotate(-18 32 32)"><rect x="12" y="21" width="40" height="22" rx="2" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.8"/><rect x="18" y="30" width="28" height="4" rx="1" fill="#475569"/><path d="M14 23h36M14 41h36" stroke="#f8fafc" stroke-width="1.8"/></g>';
+      if (n === 'ก๊าซธรรมชาติ') return '<rect x="20" y="20" width="24" height="32" rx="8" fill="#0284c7" stroke="'+ink+'" stroke-width="1.8"/><rect x="27" y="13" width="10" height="7" fill="#d97706" stroke="'+ink+'" stroke-width="1.4"/><line x1="25" y1="12" x2="39" y2="12" stroke="#b45309" stroke-width="2.6"/><circle cx="48" cy="15" r="4" fill="#cbd5e1" opacity=".8"/><circle cx="52" cy="10" r="3" fill="#e2e8f0" opacity=".8"/>';
+      if (n === 'มีดสั้น') return '<g transform="rotate(-35 32 32)"><path d="M26 32l28-14-12 20-16-2z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.7"/><rect x="21" y="24" width="5" height="16" rx="1.5" fill="#ca8a04" stroke="'+ink+'" stroke-width="1.4"/><rect x="10" y="29" width="11" height="6" rx="2" fill="#451a03" stroke="'+ink+'" stroke-width="1.4"/></g>';
+      if (n === 'พิษแมงป่อง') return '<path d="M22 44c0-14 14-18 14-28 0-6 8-6 8 0 0 12-10 18-10 28" fill="none" stroke="#18181b" stroke-width="4.5"/><circle cx="38" cy="12" r="2.5" fill="#22c55e"/><ellipse cx="22" cy="42" rx="8" ry="6" fill="#27272a" stroke="'+ink+'" stroke-width="1.4"/><path d="M44 26h10l2 18a4 4 0 01-4 5h-6a4 4 0 01-4-5z" fill="#86efac" stroke="'+ink+'" stroke-width="1.4"/>';
+      if (n === 'ผลักตกน้ำ') return '<rect x="6" y="32" width="52" height="22" rx="4" fill="#0369a1"/><path d="M6 34c8-6 16 6 26 0s18 6 26 0" fill="none" stroke="#bae6fd" stroke-width="2.5"/><path d="M28 34V18M24 22l4-6 4 6M36 28v-8" stroke="#f5d0a9" stroke-width="3.2"/><circle cx="20" cy="26" r="2.2" fill="#e0f2fe"/><circle cx="42" cy="24" r="1.8" fill="#e0f2fe"/>';
+      if (n === 'ลวด') return '<rect x="10" y="24" width="6" height="16" rx="2" fill="#78350f" stroke="'+ink+'" stroke-width="1.5"/><rect x="48" y="24" width="6" height="16" rx="2" fill="#78350f" stroke="'+ink+'" stroke-width="1.5"/><path d="M16 32c8 6 24-6 32 0" fill="none" stroke="#475569" stroke-width="2"/><path d="M16 32c8-4 24 4 32 0" fill="none" stroke="#cbd5e1" stroke-width="1"/>';
+      if (n === 'ไม้เทนนิส') return '<g transform="rotate(-30 32 32)"><ellipse cx="32" cy="22" rx="13" ry="16" fill="#f1f5f9" stroke="#15803d" stroke-width="3.6"/><path d="M22 14h20M20 22h24M22 30h20M26 8v28M32 6v32M38 8v28" stroke="#94a3b8" stroke-width="1"/><rect x="29" y="38" width="6" height="18" rx="1.5" fill="#18181b" stroke="'+ink+'" stroke-width="1.4"/></g>';
+      if (n === 'ก๊าซคาร์บอน') return '<rect x="10" y="36" width="22" height="10" rx="2" fill="#475569" stroke="'+ink+'" stroke-width="1.6"/><circle cx="40" cy="30" r="8" fill="#64748b" opacity=".8"/><circle cx="48" cy="22" r="9" fill="#94a3b8" opacity=".75"/><circle cx="38" cy="20" r="6" fill="#cbd5e1" opacity=".8"/>';
+      if (n === 'รถยนต์ชน') return '<rect x="14" y="26" width="36" height="16" rx="5" fill="#dc2626" stroke="'+ink+'" stroke-width="1.8"/><polygon points="20,26 25,18 39,18 44,26" fill="#bae6fd" stroke="'+ink+'" stroke-width="1.5"/><circle cx="22" cy="34" r="3.5" fill="#fef08a"/><circle cx="42" cy="34" r="3.5" fill="#fef08a"/><rect x="16" y="42" width="7" height="5" rx="1" fill="#18181b"/><rect x="41" y="42" width="7" height="5" rx="1" fill="#18181b"/>';
+      if (n === 'ประแจ') return '<g transform="rotate(-35 32 32)"><rect x="14" y="28" width="34" height="8" rx="3" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.6"/><circle cx="48" cy="32" r="9" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.6"/><rect x="48" y="28" width="9" height="8" fill="#f9fbff"/></g>';
+      if (n === 'เคียว') return '<path d="M22 48L36 22" stroke="#78350f" stroke-width="5"/><path d="M36 22c-6-12-22-10-22 4 8-4 14-2 22-4z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.7"/>';
+      if (n === 'ผ้าขนหนูชุบน้ำ') return '<rect x="14" y="18" width="36" height="22" rx="5" fill="#38bdf8" stroke="'+ink+'" stroke-width="1.7"/><path d="M24 44c2 3 4 5 0 7-4-2-2-4 0-7zM38 42c2 3 4 5 0 7-4-2-2-4 0-7z" fill="#0284c7"/><ellipse cx="32" cy="52" rx="16" ry="3" fill="#7dd3fc" opacity=".7"/>';
+      if (n === 'สเปรย์พริกไทย') return '<rect x="24" y="20" width="16" height="32" rx="3" fill="#dc2626" stroke="'+ink+'" stroke-width="1.7"/><rect x="26" y="14" width="12" height="6" fill="#18181b"/><rect x="24" y="28" width="16" height="10" fill="#fef08a"/><circle cx="46" cy="14" r="2" fill="#f97316"/><circle cx="52" cy="10" r="2.5" fill="#fb923c"/><circle cx="51" cy="18" r="2" fill="#ef4444"/>';
+      if (n === 'ขวาน') return '<path d="M12 54L48 12" stroke="#78350f" stroke-width="5.5"/><path d="M30 12c8 6 15 9 24 8l-10 17c-7-5-13-10-19-17z" fill="#64748b" stroke="'+ink+'" stroke-width="1.8"/><path d="M44 37l10-17" stroke="#f8fafc" stroke-width="2.2"/>';
+      if (n === 'มีดทำครัว') return '<path d="M22 38l30-28c4 8-2 20-18 32z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.8"/><path d="M22 38L10 50l5 5 12-12z" fill="#292524" stroke="'+ink+'" stroke-width="1.2"/>';
+      if (n === 'ดาบปลายปืน') return '<path d="M24 34L54 8l-4 10-22 22z" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.7"/><path d="M19 31l12 12" stroke="#334155" stroke-width="3.2"/><path d="M22 37L10 49l4 4 12-12z" fill="#44403c"/>';
+      if (n === 'ไม้เบสบอล') return '<path d="M10 52l6-6 28-35c5-3 11 3 8 8L18 50z" fill="#ca8a04" stroke="'+ink+'" stroke-width="1.6"/><path d="M10 52l10-10 3 3-10 10z" fill="#18181b"/>';
+      if (n === 'ไม้กอล์ฟ') return '<line x1="16" y1="10" x2="40" y2="48" stroke="#94a3b8" stroke-width="3.2"/><line x1="16" y1="10" x2="22" y2="20" stroke="#18181b" stroke-width="5"/><path d="M39 47l13-3 2 8-14 1z" fill="#475569" stroke="'+ink+'" stroke-width="1.3"/>';
+      if (n === 'แท่งเหล็ก') return '<path d="M12 50L50 12" stroke="#475569" stroke-width="7"/><path d="M12 50L50 12" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>';
+      if (n === 'ควันพิษ') return '<rect x="24" y="40" width="16" height="14" rx="2" fill="#3f3f46" stroke="'+ink+'" stroke-width="1.4"/><path d="M22 38q-10-8 0-16q-4-10 8-10q6-6 14 2q10 4 2 14q4 8-6 10z" fill="#65a30d" opacity=".78" stroke="'+ink+'" stroke-width="1.2"/>';
+
+      // ----- CATEGORY-BASED ILLUSTRATED FALLBACKS (NO TEXT PLACEHOLDERS!) -----
+      var meta = cardMeta(type, n);
+      var tags = meta.tags || [];
+      if (tags.indexOf('gun') >= 0) return '<path d="M10 24h36l6 4v6h-8l-4 6h-8l-4 14H18l4-18H10z" fill="#334155" stroke="'+ink+'" stroke-width="1.8"/><rect x="14" y="27" width="18" height="3" fill="#64748b"/>';
+      if (tags.indexOf('sharp') >= 0 || tags.indexOf('cut') >= 0 || tags.indexOf('stab') >= 0) return '<g transform="rotate(-35 32 32)"><path d="M24 28h28l6 4-6 4H24z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.7"/><rect x="10" y="27" width="14" height="10" rx="2" fill="#7c2d12" stroke="'+ink+'" stroke-width="1.5"/></g>';
+      if (tags.indexOf('poison') >= 0 || tags.indexOf('chemical') >= 0 || tags.indexOf('medicine') >= 0 || tags.indexOf('drink') >= 0) return '<path d="M24 12h16v10l10 24a5 5 0 01-5 7H19a5 5 0 01-5-7l10-24z" fill="#a7f3d0" stroke="'+ink+'" stroke-width="1.7"/><path d="M19 38h26l5 11H14z" fill="#10b981" opacity=".7"/>';
+      if (tags.indexOf('blunt') >= 0 || tags.indexOf('heavy') >= 0) return '<g transform="rotate(-30 32 32)"><rect x="29" y="16" width="6" height="38" rx="2" fill="#92400e" stroke="'+ink+'" stroke-width="1.5"/><rect x="18" y="10" width="28" height="12" rx="3" fill="#475569" stroke="'+ink+'" stroke-width="1.7"/></g>';
+      if (tags.indexOf('paper') >= 0 || tags.indexOf('secret') >= 0 || tags.indexOf('work') >= 0) return '<rect x="14" y="12" width="36" height="40" rx="2" fill="#fef3c7" stroke="'+ink+'" stroke-width="1.7"/><line x1="20" y1="22" x2="44" y2="22" stroke="#92400e" stroke-width="2"/><line x1="20" y1="30" x2="44" y2="30" stroke="#b45309" stroke-width="1.6"/><line x1="20" y1="38" x2="36" y2="38" stroke="#b45309" stroke-width="1.6"/>';
+      if (tags.indexOf('fire') >= 0 || tags.indexOf('burn') >= 0 || tags.indexOf('boom') >= 0) return '<path d="M32 10c10 12 18 20 12 34-4 8-20 8-24 0-6-14 2-22 12-34z" fill="#ea580c" stroke="'+ink+'" stroke-width="1.6"/><path d="M32 22c5 7 8 12 5 19-2 4-8 4-10 0-3-7 0-12 5-19z" fill="#fde047"/>';
+      if (tags.indexOf('jewelry') >= 0 || tags.indexOf('metal') >= 0 || tags.indexOf('money') >= 0) return '<circle cx="32" cy="34" r="15" fill="#fbbf24" stroke="'+ink+'" stroke-width="1.8"/><circle cx="32" cy="34" r="10" fill="#fde68a" stroke="#b45309" stroke-width="1.3"/>';
+      if (tags.indexOf('cloth') >= 0 || tags.indexOf('personal') >= 0) return '<path d="M22 14l10 6 10-6 10 8-6 10-4-4v24H22V28l-4 4-6-10z" fill="#3b82f6" stroke="'+ink+'" stroke-width="1.7"/>';
+      if (tags.indexOf('rope') >= 0 || tags.indexOf('neck') >= 0 || tags.indexOf('bind') >= 0) return '<ellipse cx="32" cy="28" rx="14" ry="16" fill="none" stroke="#92400e" stroke-width="5"/><line x1="32" y1="44" x2="32" y2="54" stroke="#92400e" stroke-width="5"/>';
+      if (tags.indexOf('tech') >= 0 || tags.indexOf('electric') >= 0) return '<rect x="18" y="10" width="28" height="44" rx="4" fill="#1e293b" stroke="'+ink+'" stroke-width="1.8"/><rect x="22" y="16" width="20" height="30" fill="#38bdf8" opacity=".6"/><circle cx="32" cy="50" r="2" fill="#e2e8f0"/>';
+      // Default clean forensic tag seal (never 2 Thai letters)
+      return '<path d="M18 14h22l12 18-12 18H18a4 4 0 01-4-4V18a4 4 0 014-4z" fill="'+(type==='clue'?'#fecaca':'#bfdbfe')+'" stroke="'+ink+'" stroke-width="1.8"/><circle cx="42" cy="32" r="3" fill="#fff" stroke="'+ink+'" stroke-width="1.4"/><line x1="20" y1="26" x2="34" y2="26" stroke="'+ink+'" stroke-width="2"/><line x1="20" y1="34" x2="32" y2="34" stroke="'+ink+'" stroke-width="1.6"/>';
+    }
+
+    function renderCard(type, name, opts) {
+      opts = opts || {};
+      var m = cardMeta(type, name);
+      var k = type + '_' + name;
+      var mark = state.marks[k];
+      var cls = [
+        'pcard',
+        type === 'clue' ? 'pcard-clue' : 'pcard-means',
+        opts.lg ? 'pcard-lg' : '',
+        mark === 'pin' ? 'mark-pin' : (mark === 'elim' ? 'mark-elim' : ''),
+        opts.isSolution ? 'sol-ribbon-card' : '',
+        opts.isSelected ? 'sel-glow' : ''
+      ].join(' ');
+      var safeN = name.replace(/'/g, "\\'");
+      var ownerAttr = opts.ownerId ? "'" + opts.ownerId + "'" : 'null';
+      var click = opts.onClick || ('onCardClick(\'' + type + '\',\'' + safeN + '\',' + ownerAttr + ')');
+
+      return '<div class="' + cls + '" onclick="' + click + '">' +
+        (mark === 'pin' ? '<span class="pin-dot">★</span>' : '') +
+        (opts.isSolution ? '<span class="sol-ribbon">🎯 คดีจริง</span>' : '') +
+        '<div class="pcard-inner">' +
+          '<div class="pcard-top"><span>' + (type === 'clue' ? 'หลักฐาน' : 'วิธีสังหาร') + '</span><span class="pcard-code">' + m.code + '</span></div>' +
+          '<div class="pcard-art">' + getCardSvg(type, name) + '</div>' +
+          '<div class="pcard-lbl"><div class="pcard-th">' + esc(m.th) + '</div><div class="pcard-en">' + esc(m.en) + '</div></div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    // ===== SYNC LAYER =====
+    function updateConnUI(online) {
+      var dot = document.getElementById('conn-dot');
+      var txt = document.getElementById('conn-txt');
+      if (!dot || !txt) return;
+      dot.className = 'w-1.5 h-1.5 rounded-full ' + (online ? 'bg-emerald-400' : 'bg-amber-400');
+      txt.textContent = online ? 'ออนไลน์' : 'โลคอล';
+    }
+
+    function persistRoom(r, pushCloud) {
+      if (!r) return;
+      r.rev = (r.rev || 0) + 1;
+      r.updatedAt = Date.now();
+      state.room = r;
+      try {
+        localStorage.setItem(STORAGE_ROOM + r.code, JSON.stringify(r));
+        if (bc) bc.postMessage({ type: 'room', code: r.code, data: r });
+      } catch (e) {}
+      if (pushCloud !== false && cloudReady && cloudDb && state.mode === 'online') {
+        try {
+          cloudDb.collection('artifacts').doc('cs-files-hk').collection('public').doc('data').collection('r_' + r.code).doc('state').set(r);
+        } catch (e) {}
+      }
+      render();
+      checkEventPopup(r);
+    }
+
+    function loadLocalRoom(code) {
+      try { var raw = localStorage.getItem(STORAGE_ROOM + code); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    }
+
+    if (bc) {
+      bc.onmessage = function (ev) {
+        var d = ev.data;
+        if (!d || !state.roomCode || d.code !== state.roomCode) return;
+        if (d.type === 'room' && d.data) {
+          if (state.room && (d.data.rev || 0) <= (state.room.rev || 0)) return;
+          state.room = d.data;
+          state.screen = d.data.phase === 'lobby' ? 'lobby' : 'game';
+          render();
+          checkEventPopup(d.data);
+        } else if (d.type === 'chat' && d.msg) {
+          if (!state.chats.some(function (x) { return x.id === d.msg.id; })) {
+            state.chats.push(d.msg);
+            if (!state.drawerOpen) state.unreadChat++;
+            updateChatUI();
+            updateChatBadge();
+          }
+        }
+      };
+    }
+
+    function clearTimers() { if (botTimer) { clearTimeout(botTimer); botTimer = null; } }
+
+    function startTickLoop() {
+      if (tickHandle) clearInterval(tickHandle);
+      tickHandle = setInterval(function () {
+        var el = document.getElementById('turn-timer');
+        var r = state.room;
+        if (!el || !r || !r.turnEndsAt || !isPresentPhase(r.phase)) return;
+        var left = Math.max(0, Math.ceil((r.turnEndsAt - Date.now()) / 1000));
+        el.textContent = left + 's';
+        if (left <= 5 && left > 0) el.className = 'px-2 py-0.5 rounded bg-rose-950 font-mono-num font-bold text-xs text-rose-300';
+      }, 500);
+    }
+
+    // ===== BOT AI =====
+    function pickSmartOpt(tile, clue, means) {
+      var tags = cardMeta('clue', clue).tags.concat(cardMeta('means', means).tags);
+      if (tile.id === 'cod' && tile.optTags) {
+        var best = 0, score = -1;
+        for (var i = 0; i < tile.optTags.length; i++) {
+          var s = 0;
+          for (var j = 0; j < tile.optTags[i].length; j++) if (tags.indexOf(tile.optTags[i][j]) >= 0) s += 2;
+          if (s > score) { score = s; best = i; }
+        }
+        return best;
+      }
+      return Math.floor(Math.random() * tile.options.length);
+    }
+
+    function scheduleBot() {
+      clearTimers();
+      var r = state.room;
+      if (!r || r.phase === 'lobby' || r.phase === 'gameover') return;
+      if (state.mode === 'online' && state.playerId !== r.hostId) return;
+
+      if (r.phase === 'crime_select') {
+        var m = r.players.find(function (p) { return p.role === 'murderer'; });
+        if (m && m.isBot) botTimer = setTimeout(function () { confirmCrime(m.clues[0], m.means[0]); }, 800);
+        return;
+      }
+      if (r.phase === 'witness_reveal') {
+        var w = r.players.find(function (p) { return p.role === 'witness'; });
+        if (w && w.isBot) botTimer = setTimeout(function () { witnessDone(); }, 750);
+        return;
+      }
+      var fs = r.players.find(function (p) { return p.role === 'forensic'; });
+      if (fs && fs.isBot) {
+        if (r.phase === 'round1_collect') {
+          if (!r.locSelected) {
+            botTimer = setTimeout(function () { chooseLoc(LOCATION_TILES[Math.floor(Math.random() * LOCATION_TILES.length)].id); }, 700);
+            return;
+          }
+          if (r.bulletOrder.length < 6) {
+            var next = r.activeTiles.find(function (t) { return r.bulletPositions[t.id] === undefined; });
+            if (next) {
+              botTimer = setTimeout(function () { placeBulletCore(next.id, pickSmartOpt(next, r.solution.clue, r.solution.means), true); }, 850);
+              return;
+            }
+          }
+        }
+        if ((r.phase === 'round2_replace' || r.phase === 'round3_replace') && !r.newlyAddedTileId) {
+          var gens = r.activeTiles.filter(function (t) { return t.type === 'gen'; });
+          if (gens.length) {
+            botTimer = setTimeout(function () { replaceTileCore(gens[Math.floor(Math.random() * gens.length)].id, true); }, 950);
+            return;
+          }
+        }
+        if ((r.phase === 'round2_replace' || r.phase === 'round3_replace') && r.newlyAddedTileId) {
+          var nt = r.activeTiles.find(function (t) { return t.id === r.newlyAddedTileId; });
+          if (nt) {
+            botTimer = setTimeout(function () { placeBulletCore(nt.id, pickSmartOpt(nt, r.solution.clue, r.solution.means), true); }, 900);
+            return;
+          }
+        }
+      }
+      if (isPresentPhase(r.phase)) {
+        var sp = r.players.find(function (p) { return p.id === r.presentOrder[r.currentPresenterIdx]; });
+        if (sp && sp.isBot) {
+          botTimer = setTimeout(function () {
+            var codIdx = r.bulletPositions['cod'];
+            var codTxt = codIdx !== undefined ? COD_TILE.options[codIdx].split(' ')[0] : 'หลักฐาน';
+            var msg = sp.role === 'accomplice'
+              ? 'ผมว่าไม่ใช่ทางนั้นนะครับ ลองมองไปที่การ์ดของคนอื่นดูดีกว่า'
+              : 'จาก "' + codTxt + '" น่าจะเชื่อมกับอาวุธสีน้ำเงินฝั่งตรงข้ามครับ';
+            pushChat(sp, msg, 'public');
+            if (sp.role === 'investigator' && sp.badge && r.round >= 2 && Math.random() < 0.25 && r.solution && r.solution.ownerId !== sp.id) {
+              if (Math.random() < 0.45) { executeSolve(sp.id, r.solution.ownerId, r.solution.clue, r.solution.means); return; }
+            }
+            nextPresenter();
+          }, 1500);
+        }
+      }
+      if (r.phase === 'reversal') {
+        var mur = r.players.find(function (p) { return p.role === 'murderer'; });
+        if (mur && mur.isBot) {
+          botTimer = setTimeout(function () {
+            var cands = r.players.filter(function (p) { return p.role !== 'forensic' && p.role !== 'murderer' && p.role !== 'accomplice'; });
+            if (cands.length) submitReversal(cands[Math.floor(Math.random() * cands.length)].id);
+          }, 1400);
+        }
+      }
+    }
+
+    function pushChat(sender, text, channel) {
+      if (!text || !state.room) return;
+      var msg = { id: 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), senderName: sender.name, senderAvatar: sender.avatar, text: text, channel: channel || 'public', ts: Date.now() };
+      state.chats.push(msg);
+      if (state.chats.length > 80) state.chats = state.chats.slice(-80);
+      try {
+        localStorage.setItem(STORAGE_CHAT + state.room.code, JSON.stringify(state.chats));
+        if (bc) bc.postMessage({ type: 'chat', code: state.room.code, msg: msg });
+      } catch (e) {}
+      if (!state.drawerOpen) state.unreadChat++;
+      updateChatUI();
+      updateChatBadge();
+    }
+
+    function checkEventPopup(r) {
+      if (r && r.lastEvent && r.lastEvent.seq && r.lastEvent.seq !== state.lastShownEvSeq) {
+        state.lastShownEvSeq = r.lastEvent.seq;
+        document.getElementById('ev-title').textContent = r.lastEvent.title;
+        document.getElementById('ev-desc').textContent = r.lastEvent.desc;
+        openModal('modal-event');
+        playSfx('stamp');
+      }
+    }
+
+    // ===== WINDOW ACTIONS =====
+    window.openModal = function (id) { document.getElementById(id).classList.remove('hidden'); };
+    window.closeModal = function (id) { document.getElementById(id).classList.add('hidden'); };
+    window.toggleSound = function () { soundOn = !soundOn; document.getElementById('btn-sound').textContent = soundOn ? '🔊' : '🔇'; };
+    window.toggleDrawer = function () {
+      state.drawerOpen = !state.drawerOpen;
+      document.getElementById('chat-drawer').classList.toggle('open', state.drawerOpen);
+      if (state.drawerOpen) { state.unreadChat = 0; updateChatBadge(); updateChatUI(); }
+    };
+    window.setChatTab = function (t) { state.chatTab = t; updateChatUI(); };
+    window.setMobileWing = function (w) { state.mobileWing = w; render(); };
+    window.toggleFlip = function () { state.roleFlipped = !state.roleFlipped; playSfx('card'); render(); };
+    window.copyRoomLink = function () { if (state.room) copyText(state.room.code, 'คัดลอกรหัสห้อง ' + state.room.code + ' แล้ว!'); };
+    window.copyInviteUrl = function () { if (state.room) copyText(location.origin + location.pathname + '?room=' + state.room.code, 'คัดลอกลิงก์ชวนเพื่อนแล้ว!'); };
+
+    window.createRoom = function (mode) {
+      var nmEl = document.getElementById('inp-name');
+      var name = (nmEl && nmEl.value.trim()) || (mode === 'solo' ? 'คุณ (นักสืบ)' : 'ผู้เล่น 1');
+      var code = 'HK-' + Math.floor(1000 + Math.random() * 9000);
+      state.mode = mode; state.roomCode = code; state.playerName = name; state.chats = []; state.unreadChat = 0;
+      var players = [{ id: state.playerId, name: name, avatar: state.playerAvatar, isBot: false, role: null, badge: true, freeSolve: false, clues: [], means: [] }];
+      if (mode === 'solo') {
+        ['สารวัตรเฉิน','หมวดหลิน','ดร.หวัง','สายลับหมิง','ทนายเหอ'].forEach(function (bn, i) {
+          players.push({ id: 'bot-' + (i+1), name: bn, avatar: AVATARS[(i+1)%AVATARS.length], isBot: true, role: null, badge: true, freeSolve: false, clues: [], means: [] });
+        });
+      } else if (mode === 'local') {
+        for (var j = 2; j <= 4; j++) players.push({ id: 'loc-' + j, name: 'ผู้เล่น ' + j, avatar: AVATARS[(j-1)%AVATARS.length], isBot: false, role: null, badge: true, freeSolve: false, clues: [], means: [] });
+      }
+      var r = {
+        code: code, rev: 0, hostId: state.playerId, phase: 'lobby',
+        settings: { difficulty: 'standard', useAccomplice: mode === 'solo', useWitness: mode === 'solo', useEvents: true, presentTime: 30 },
+        players: players, lastWinnerId: state.lastWinnerId, solution: null, locSelected: false,
+        activeTiles: [], bulletPositions: {}, bulletOrder: [], deck: [], eventsShuffled: false,
+        newlyAddedTileId: null, round: 1, presentOrder: [], currentPresenterIdx: 0, turnEndsAt: null,
+        winner: null, winReason: '', logs: ['สร้างห้อง ' + code + ' เรียบร้อยแล้ว'], lastEvent: null, eventSeq: 0
+      };
+      state.screen = 'lobby';
+      playSfx('card');
+      persistRoom(r);
+    };
+
+    window.joinRoom = function () {
+      var codeRaw = (document.getElementById('inp-join').value || '').trim().toUpperCase();
+      var name = (document.getElementById('inp-name').value || '').trim() || 'นักสืบ';
+      if (!codeRaw) { showToast('กรุณากรอกรหัสห้อง', 'warn'); return; }
+      var code = codeRaw.indexOf('HK-') === 0 ? codeRaw : 'HK-' + codeRaw.replace(/[^0-9]/g,'');
+      var ex = loadLocalRoom(code);
+      if (!ex) { showToast('ไม่พบห้อง ' + code + ' (ลองสร้างห้องใหม่ได้เลย)', 'err'); return; }
+      if (!ex.players.some(function (p) { return p.id === state.playerId; })) {
+        if (ex.players.length >= 12) { showToast('ห้องเต็มแล้ว (สูงสุด 12 คน)', 'err'); return; }
+        ex.players.push({ id: state.playerId, name: name, avatar: state.playerAvatar, isBot: false, role: null, badge: true, freeSolve: false, clues: [], means: [] });
+        ex.logs.push(name + ' เข้าร่วมโต๊ะสืบสวน');
+      }
+      state.mode = 'online'; state.roomCode = code; state.playerName = name;
+      state.screen = ex.phase === 'lobby' ? 'lobby' : 'game';
+      persistRoom(ex);
+    };
+
+    window.leaveRoom = function () {
+      clearTimers(); state.room = null; state.roomCode = null; state.screen = 'home'; state.solveMode = false;
+      state.drawerOpen = false; document.getElementById('chat-drawer').classList.remove('open'); render();
+    };
+    window.addBot = function () {
+      var r = state.room; if (!r || r.players.length >= 12) return;
+      var names = ['สารวัตรเฉิน','หมวดหลิน','ดร.หวัง','สายลับหมิง','คุณนายจาง','นายตำรวจเกา','นักข่าวลี่','ทนายเหอ','บอดี้การ์ดไต้','เชฟหยาง','ซูอี้'];
+      var idx = r.players.length;
+      r.players.push({ id: 'bot-' + Math.random().toString(36).slice(2,7), name: names[(idx-1)%names.length], avatar: AVATARS[idx%AVATARS.length], isBot: true, role: null, badge: true, freeSolve: false, clues: [], means: [] });
+      playSfx('card'); persistRoom(r);
+    };
+    window.removePlayer = function (pid) {
+      var r = state.room; if (!r || pid === r.hostId) return;
+      r.players = r.players.filter(function (p) { return p.id !== pid; }); persistRoom(r);
+    };
+    window.updateSetting = function (k, v) {
+      var r = state.room; if (!r) return; r.settings[k] = v;
+      if (k === 'useAccomplice' && !v) r.settings.useWitness = false;
+      if (k === 'useWitness' && v) r.settings.useAccomplice = true;
+      persistRoom(r);
+    };
+
+    window.startGame = function () {
+      var r = state.room;
+      if (r.players.length < 4) { showToast('ต้องมีผู้เล่นอย่างน้อย 4 คน (กด + เพิ่มบอทได้)', 'warn'); return; }
+      var cCount = r.settings.difficulty === 'easy' ? 3 : r.settings.difficulty === 'hard' ? 5 : 4;
+      var clueDeck = shuffle(CLUE_LIST.map(function (c) { return c[0]; }));
+      var meansDeck = shuffle(MEANS_LIST.map(function (m) { return m[0]; }));
+      var fsId = r.players[Math.floor(Math.random() * r.players.length)].id;
+      var others = r.players.filter(function (p) { return p.id !== fsId; });
+      var roles = ['murderer'];
+      if (r.players.length >= 6 && r.settings.useAccomplice) roles.push('accomplice');
+      if (r.players.length >= 6 && r.settings.useAccomplice && r.settings.useWitness) roles.push('witness');
+      while (roles.length < others.length) roles.push('investigator');
+      roles = shuffle(roles);
+      var ri = 0;
+      r.players.forEach(function (p) {
+        p.freeSolve = false;
+        if (p.id === fsId) { p.role = 'forensic'; p.badge = false; p.clues = []; p.means = []; }
+        else { p.role = roles[ri++]; p.badge = true; p.clues = clueDeck.splice(0, cCount); p.means = meansDeck.splice(0, cCount); }
+      });
+      var fIdx = r.players.findIndex(function (p) { return p.id === fsId; });
+      r.presentOrder = [];
+      for (var k = 1; k < r.players.length; k++) r.presentOrder.push(r.players[(fIdx + k) % r.players.length].id);
+      r.currentPresenterIdx = 0; r.solution = null; r.locSelected = false; r.activeTiles = [COD_TILE];
+      r.deck = shuffle(GENERAL_TILES.slice()); r.bulletPositions = {}; r.bulletOrder = []; r.eventsShuffled = false;
+      r.newlyAddedTileId = null; r.round = 1; r.winner = null; r.winReason = ''; r.phase = 'crime_select';
+      r.logs = ['🌙 ขั้นตอน 1a–1c: ทุกคนหลับตา รอฆาตกรเลือกหลักฐานสำคัญและวิธีสังหาร'];
+      state.roleFlipped = false; state.marks = {}; state.solveMode = false; state.crimeSel = { clue: null, means: null };
+      state.screen = 'game'; playSfx('stamp'); persistRoom(r); scheduleBot();
+    };
+
+    window.pickCrime = function (type, name) { state.crimeSel[type] = name; playSfx('card'); render(); };
+    window.confirmCrime = function (fc, fm) {
+      var r = state.room, clue = fc || state.crimeSel.clue, means = fm || state.crimeSel.means;
+      if (!clue || !means) { showToast('เลือกการ์ดแดง 1 และน้ำเงิน 1 จากมือคุณ', 'warn'); return; }
+      var mur = r.players.find(function (p) { return p.role === 'murderer'; });
+      r.solution = { ownerId: mur.id, clue: clue, means: means };
+      if (r.players.some(function (p) { return p.role === 'witness'; })) { r.phase = 'witness_reveal'; r.logs.push('👁️ ขั้นตอน 1e: พยานลืมตาดูคู่คนร้าย 2 คน'); }
+      else { r.phase = 'round1_collect'; r.logs.push('🌅 ขั้นตอน 1f: ทุกคนลืมตา! รอนักนิติฯ เลือกสถานที่เกิดเหตุและวางปลอกกระสุน 6 อัน'); }
+      state.crimeSel = { clue: null, means: null }; playSfx('card'); persistRoom(r); scheduleBot();
+    };
+    window.witnessDone = function () {
+      var r = state.room; r.phase = 'round1_collect';
+      r.logs.push('🌅 ขั้นตอน 1f: ทุกคนลืมตา! รอนักนิติฯ เลือกสถานที่เกิดเหตุและวางปลอกกระสุน 6 อัน');
+      playSfx('bullet'); persistRoom(r); scheduleBot();
+    };
+    window.chooseLoc = function (locId) {
+      var r = state.room, lt = LOCATION_TILES.find(function (t) { return t.id === locId; });
+      if (!lt) return;
+      var four = r.deck.splice(0, 4);
+      r.activeTiles = [COD_TILE, four[0], four[1], lt, four[2], four[3]];
+      r.locSelected = true;
+      r.logs.push('📍 เลือก "' + lt.title + '" และสุ่มแผ่นฉากทั่วไป 4 แผ่นครบซ้าย-ขวาแล้ว');
+      playSfx('card'); persistRoom(r); scheduleBot();
+    };
+
+    function placeBulletCore(tileId, optIdx, isBot) {
+      var r = state.room, me = r.players.find(function (p) { return p.id === state.playerId; });
+      if (!isBot && (!me || me.role !== 'forensic')) { showToast('เฉพาะนักนิติวิทยาศาสตร์เท่านั้นที่วางปลอกกระสุนได้', 'warn'); return; }
+      if (r.phase === 'round1_collect') {
+        if (r.bulletPositions[tileId] !== undefined) { showToast('วางไปแล้วห้ามย้าย!', 'err'); return; }
+        r.bulletPositions[tileId] = optIdx; r.bulletOrder.push(tileId);
+        var t = r.activeTiles.find(function (x) { return x.id === tileId; });
+        r.logs.push('• ปลอก #' + r.bulletOrder.length + ' [' + t.title + '] → ' + t.options[optIdx]);
+        playSfx('bullet');
+        if (r.bulletOrder.length >= 6) {
+          r.phase = 'round1_present'; r.currentPresenterIdx = 0;
+          r.turnEndsAt = r.settings.presentTime > 0 ? Date.now() + r.settings.presentTime * 1000 : null;
+          r.logs.push('🎤 ครบ 6 อันแล้ว! เริ่มรอบนำเสนอ (รอบ 1)');
+        }
+        persistRoom(r); scheduleBot();
+      } else if ((r.phase === 'round2_replace' || r.phase === 'round3_replace') && tileId === r.newlyAddedTileId) {
+        r.bulletPositions[tileId] = optIdx;
+        var nt = r.activeTiles.find(function (x) { return x.id === tileId; });
+        r.logs.push('🔄 ปลอกใหม่ [' + nt.title + '] → ' + nt.options[optIdx]);
+        r.newlyAddedTileId = null; r.phase = r.round === 2 ? 'round2_present' : 'round3_present'; r.currentPresenterIdx = 0;
+        var secs = r.settings.presentTime > 0 ? (r.lastEvent && r.lastEvent.id === 'ev4' ? Math.max(15, Math.floor(r.settings.presentTime / 2)) : r.settings.presentTime) : 0;
+        r.turnEndsAt = secs > 0 ? Date.now() + secs * 1000 : null;
+        r.logs.push('🎤 เริ่มรอบนำเสนอ (รอบ ' + r.round + ')');
+        playSfx('bullet'); persistRoom(r); scheduleBot();
+      }
+    }
+    window.placeBullet = function (tid, idx) { placeBulletCore(tid, idx, false); };
+
+    function replaceTileCore(oldId, isBot) {
+      var r = state.room, oldTile = r.activeTiles.find(function (t) { return t.id === oldId; });
+      if (!oldTile || (oldTile.type !== 'gen' && !(r.lastEvent && r.lastEvent.id === 'ev2'))) { showToast('ห้ามแทนที่สาเหตุการตายและสถานที่เกิดเหตุ', 'err'); return; }
+      var guard = 0, drawn = null;
+      while (r.deck.length && guard++ < 20) {
+        var cand = r.deck.shift();
+        if (cand.type === 'event') {
+          r.eventSeq = (r.eventSeq || 0) + 1; r.lastEvent = { id: cand.id, title: cand.title, desc: cand.desc, seq: r.eventSeq };
+          r.logs.push('⚡ เหตุการณ์: ' + cand.title);
+          if (cand.id === 'ev1' && r.lastWinnerId) { var lw = r.players.find(function (p) { return p.id === r.lastWinnerId; }); if (lw) lw.freeSolve = true; }
+          if (cand.id === 'ev2' && !isBot) {
+            state.usefulChoices = r.deck.filter(function (x) { return x.type === 'gen'; }).slice(0, 5);
+            if (state.usefulChoices.length) {
+              document.getElementById('useful-body').innerHTML = state.usefulChoices.map(function (c) {
+                return '<button onclick="pickUsefulTile(\'' + c.id + '\',\'' + oldId + '\')" class="p-2.5 rounded-xl bg-[#182a23] hover:bg-amber-900/50 border border-amber-400/50 text-left text-xs"><div class="font-bold text-amber-200">' + c.title + '</div><div class="text-slate-300 text-[10px] mt-1">' + c.options.join(', ') + '</div></button>';
+              }).join('');
+              openModal('modal-useful'); persistRoom(r); return;
+            }
+          }
+        } else { drawn = cand; break; }
+      }
+      if (!drawn) drawn = GENERAL_TILES[0];
+      var idx = r.activeTiles.findIndex(function (t) { return t.id === oldId; });
+      delete r.bulletPositions[oldId]; r.activeTiles[idx] = drawn; r.newlyAddedTileId = drawn.id;
+      r.logs.push('🔄 เปลี่ยน [' + oldTile.title + '] → [' + drawn.title + ']');
+      playSfx('card'); persistRoom(r); scheduleBot();
+    }
+    window.replaceTile = function (id) { replaceTileCore(id, false); };
+    window.pickUsefulTile = function (newId, oldId) {
+      var r = state.room, chosen = (state.usefulChoices || []).find(function (x) { return x.id === newId; });
+      closeModal('modal-useful'); if (!chosen) return;
+      var idx = r.activeTiles.findIndex(function (t) { return t.id === oldId; });
+      if (idx >= 0) { delete r.bulletPositions[oldId]; r.activeTiles[idx] = chosen; r.newlyAddedTileId = chosen.id; }
+      state.usefulChoices = null; persistRoom(r);
+    };
+
+    window.nextPresenter = function () {
+      var r = state.room; r.currentPresenterIdx++;
+      if (r.currentPresenterIdx >= r.presentOrder.length) {
+        if (r.round >= 3) { r.phase = 'gameover'; r.winner = 'murderers'; r.winReason = 'หมดรอบที่ 3 แล้วไม่มีใครไขคดีสำเร็จ — ฆาตกรลอยนวล!'; r.logs.push('🏁 ปิดแฟ้ม! ฝ่ายฆาตกรชนะ'); playSfx('wrong'); }
+        else {
+          r.round++;
+          if (r.round === 2 && r.settings.useEvents && !r.eventsShuffled) { r.deck = shuffle(r.deck.concat(EVENT_TILES)); r.eventsShuffled = true; r.logs.push('⚡ สับแผ่นเหตุการณ์ 6 แผ่นเข้ากองจั่วแล้ว!'); }
+          r.phase = r.round === 2 ? 'round2_replace' : 'round3_replace'; r.turnEndsAt = null;
+          r.logs.push('🗂️ รอบ ' + r.round + ': นักนิติฯ เลือกแผ่นฉากทั่วไป 1 แผ่นเพื่อแทนที่');
+        }
+      } else { r.turnEndsAt = r.settings.presentTime > 0 ? Date.now() + r.settings.presentTime * 1000 : null; }
+      persistRoom(r); scheduleBot();
+    };
+
+    window.onCardClick = function (type, name, ownerId) {
+      var r = state.room;
+      if (state.solveMode && ownerId && ownerId !== state.playerId && ownerId !== (r.players.find(function (p) { return p.role === 'forensic'; }) || {}).id) {
+        if (state.solveSel.targetId && state.solveSel.targetId !== ownerId) state.solveSel = { targetId: ownerId, clue: null, means: null };
+        state.solveSel.targetId = ownerId; state.solveSel[type] = name; playSfx('card'); render(); return;
+      }
+      var safeN = name.replace(/'/g, "\\'");
+      document.getElementById('modal-card-body').innerHTML = renderCard(type, name, { lg: true, onClick: 'return false' });
+      document.getElementById('modal-card-actions').innerHTML =
+        '<button onclick="toggleMark(\'' + type + '\',\'' + safeN + '\',\'pin\')" class="py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/40 border border-amber-400 text-amber-100 font-bold">★ ปักหมุดส่วนตัว</button>' +
+        '<button onclick="toggleMark(\'' + type + '\',\'' + safeN + '\',\'elim\')" class="py-2 rounded-lg bg-rose-950 hover:bg-rose-900 border border-rose-500 text-rose-100 font-bold">✕ กากบาทตัดทิ้ง</button>';
+      openModal('modal-card');
+    };
+    window.toggleMark = function (type, name, mode) {
+      var k = type + '_' + name; if (state.marks[k] === mode) delete state.marks[k]; else state.marks[k] = mode;
+      playSfx('card'); closeModal('modal-card'); render();
+    };
+    window.toggleSolveMode = function () {
+      var me = state.room.players.find(function (p) { return p.id === state.playerId; });
+      if (!me || me.role === 'forensic' || (!me.badge && !me.freeSolve)) { showToast('คุณไม่มีสิทธิ์ขอไขคดีแล้ว', 'warn'); return; }
+      state.solveMode = !state.solveMode; state.solveSel = { targetId: null, clue: null, means: null };
+      if (state.solveMode) showToast('คลิกเลือกการ์ดแดง 1 + น้ำเงิน 1 ของผู้เล่นอื่นคนเดียวกันบนโต๊ะได้เลย!', 'warn');
+      render();
+    };
+    window.confirmSolve = function () {
+      var s = state.solveSel;
+      if (!s.targetId || !s.clue || !s.means) { showToast('กรุณาเลือกการ์ดแดง 1 และน้ำเงิน 1 จากคนเดียวกัน', 'warn'); return; }
+      state.solveMode = false; executeSolve(state.playerId, s.targetId, s.clue, s.means);
+    };
+
+    function executeSolve(solverId, targetId, clue, means) {
+      var r = state.room, solver = r.players.find(function (p) { return p.id === solverId; }), target = r.players.find(function (p) { return p.id === targetId; });
+      var ok = r.solution && r.solution.ownerId === targetId && r.solution.clue === clue && r.solution.means === means;
+      if (ok) {
+        r.logs.push('🎉 ' + solver.name + ' ไขคดีสำเร็จ! (' + target.name + ': ' + clue + ' + ' + means + ')');
+        if (r.players.some(function (p) { return p.role === 'witness'; })) { r.phase = 'reversal'; r.logs.push('⚠️ ช่วงพลิกคดี (Reversal): ฆาตกรเลือกลอบสังหารพยาน 1 คน!'); playSfx('stamp'); }
+        else { r.phase = 'gameover'; r.winner = 'investigators'; r.lastWinnerId = solverId; state.lastWinnerId = solverId; r.winReason = solver.name + ' จับกุมฆาตกรได้พร้อมหลักฐานและวิธีสังหารที่ถูกต้องทั้งคู่!'; playSfx('win'); }
+      } else {
+        if (solver.freeSolve) solver.freeSolve = false; else solver.badge = false;
+        r.logs.push('❌ ' + solver.name + ' ทายผิด (' + target.name + ': ' + clue + ' + ' + means + ') — นิติวิทย์ตอบ "ไม่ใช่"');
+        showToast('ไม่ใช่! ' + solver.name + ' เสียตราตำรวจแล้ว', 'err'); playSfx('wrong');
+        if (!r.players.some(function (p) { return p.role !== 'forensic' && (p.badge || p.freeSolve); })) { r.phase = 'gameover'; r.winner = 'murderers'; r.winReason = 'ผู้เล่นทุกคนเสียตราตำรวจหมดแล้ว — ฆาตกรลอยนวล!'; }
+      }
+      persistRoom(r); scheduleBot();
+    }
+    window.submitReversal = function (targetId) {
+      var r = state.room, t = r.players.find(function (p) { return p.id === targetId; }); if (!t) return;
+      if (t.role === 'witness') { r.phase = 'gameover'; r.winner = 'murderers'; r.winReason = 'พลิกคดี! ฆาตกรลอบสังหารพยาน (' + t.name + ') ได้สำเร็จ ฝ่ายคนร้ายชนะ!'; playSfx('wrong'); }
+      else { r.phase = 'gameover'; r.winner = 'investigators'; r.winReason = 'ฆาตกรยิงผิดคน (' + t.name + ' ไม่ใช่พยาน) — ฝ่ายสืบสวนชนะเด็ดขาด!'; playSfx('win'); }
+      persistRoom(r);
+    };
+    window.resetToLobby = function () {
+      var r = state.room; r.phase = 'lobby'; r.solution = null; r.locSelected = false; r.activeTiles = []; r.bulletPositions = {}; r.bulletOrder = []; r.winner = null; r.winReason = '';
+      r.players.forEach(function (p) { p.role = null; p.badge = true; p.freeSolve = false; p.clues = []; p.means = []; });
+      state.screen = 'lobby'; state.solveMode = false; state.marks = {}; persistRoom(r);
+    };
+    window.switchLocal = function (pid) {
+      state.curtainPending = pid; var p = state.room.players.find(function (x) { return x.id === pid; });
+      document.getElementById('curtain-title').textContent = 'ส่งเครื่องให้ ' + (p ? p.name : 'ผู้เล่นถัดไป'); openModal('modal-curtain');
+    };
+    window.dismissCurtain = function () {
+      if (state.curtainPending) state.playerId = state.curtainPending;
+      state.curtainPending = null; state.roleFlipped = false; closeModal('modal-curtain'); render();
+    };
+    window.submitChat = function (ev) {
+      ev.preventDefault(); var inp = document.getElementById('chat-input'), txt = (inp.value || '').trim();
+      if (!txt || !state.room) return;
+      var me = state.room.players.find(function (p) { return p.id === state.playerId; }); if (!me) return;
+      if (me.role === 'forensic' && state.room.phase !== 'gameover') { showToast('กฎเหล็ก: นักนิติวิทยาศาสตร์ห้ามแชตระหว่างเกม', 'err'); return; }
+      if (isPresentPhase(state.room.phase) && state.chatTab === 'public') {
+        if (me.id !== state.room.presentOrder[state.room.currentPresenterIdx]) { showToast('ห้ามขัดจังหวะผู้กำลังนำเสนอ (ยกเว้นกดขอไขคดี)', 'warn'); return; }
+      }
+      pushChat(me, txt, state.chatTab === 'secret' ? 'secret' : 'public'); inp.value = '';
+    };
+
+    function updateChatBadge() {
+      var b = document.getElementById('chat-badge'); if (!b) return;
+      if (state.unreadChat > 0) { b.classList.remove('hidden'); b.textContent = state.unreadChat > 9 ? '9+' : state.unreadChat; } else b.classList.add('hidden');
+    }
+    function updateChatUI() {
+      var r = state.room; if (!r) return;
+      var me = r.players.find(function (p) { return p.id === state.playerId; });
+      var isMurder = me && (me.role === 'murderer' || me.role === 'accomplice');
+      var tabs = document.getElementById('drawer-tabs');
+      if (tabs) {
+        tabs.innerHTML =
+          '<button onclick="setChatTab(\'public\')" class="flex-1 py-2 ' + (state.chatTab === 'public' ? 'bg-[#1f332b] text-amber-200 border-b-2 border-amber-400' : 'text-slate-400') + '">แชตกลาง</button>' +
+          (isMurder ? '<button onclick="setChatTab(\'secret\')" class="flex-1 py-2 ' + (state.chatTab === 'secret' ? 'bg-rose-950 text-rose-200 border-b-2 border-rose-500' : 'text-slate-400') + '">แชตลับ</button>' : '') +
+          '<button onclick="setChatTab(\'log\')" class="flex-1 py-2 ' + (state.chatTab === 'log' ? 'bg-[#1f332b] text-sky-200 border-b-2 border-sky-400' : 'text-slate-400') + '">ไทม์ไลน์</button>';
+      }
+      var list = document.getElementById('drawer-list');
+      if (list) {
+        if (state.chatTab === 'log') {
+          list.innerHTML = (r.logs || []).slice().reverse().map(function (l) {
+            return '<div class="p-2 rounded-lg bg-[#0f1b17] border border-emerald-900 text-slate-200">' + esc(l) + '</div>';
+          }).join('');
+        } else {
+          var ch = state.chatTab === 'secret' ? 'secret' : 'public';
+          var msgs = state.chats.filter(function (m) { return m.channel === ch; });
+          list.innerHTML = msgs.length ? msgs.map(function (m) {
+            return '<div class="p-2 rounded-lg ' + (ch === 'secret' ? 'bg-rose-950/70 border border-rose-500/40' : 'bg-[#0f1b17] border border-emerald-900/70') + '">' +
+              '<div class="font-bold text-amber-100">' + m.senderAvatar + ' ' + esc(m.senderName) + '</div>' +
+              '<div class="text-slate-200 break-words">' + esc(m.text) + '</div></div>';
+          }).join('') : '<div class="text-center text-slate-400 py-8">ยังไม่มีข้อความ</div>';
+          list.scrollTop = list.scrollHeight;
+        }
+      }
+      var inp = document.getElementById('chat-input'), btn = document.getElementById('chat-send-btn');
+      var fsMute = me && me.role === 'forensic' && r.phase !== 'gameover';
+      if (inp && btn) { inp.disabled = fsMute; btn.disabled = fsMute; inp.placeholder = fsMute ? 'กฎเหล็ก: นักนิติฯ ห้ามแชต' : 'พิมพ์ข้อความ...'; }
+    }
+
+    // ===== RENDERERS =====
+    function renderSceneTile(t, isFs, r) {
+      var hdr = t.type === 'cod' ? 'hdr-cod' : (t.type === 'loc' ? 'hdr-loc' : 'hdr-gen');
+      var bOpt = r.bulletPositions[t.id];
+      var bOrd = r.bulletOrder.indexOf(t.id) + 1;
+      var canRep = isFs && (r.phase === 'round2_replace' || r.phase === 'round3_replace') && !r.newlyAddedTileId && t.type === 'gen';
+      var isNew = r.newlyAddedTileId === t.id;
+      return '<div class="scene-tile ' + (isNew ? 'is-new' : '') + '">' +
+        '<div class="' + hdr + ' px-2.5 py-1.5 flex items-start justify-between gap-1">' +
+          '<div class="min-w-0"><div class="text-[8.5px] font-mono-num text-amber-100/85 truncate">' + t.subtitle + '</div><div class="font-bold text-xs text-white leading-tight">' + t.title + '</div></div>' +
+          (canRep ? '<button onclick="replaceTile(\'' + t.id + '\')" class="shrink-0 px-1.5 py-0.5 rounded bg-black/50 hover:bg-rose-600 text-[10px] text-white border border-amber-300/40">เปลี่ยน</button>' : '') +
+        '</div>' +
+        '<div class="p-1.5 space-y-1">' + t.options.map(function (opt, idx) {
+          var hasB = bOpt === idx;
+          var canPick = isFs && ((r.phase === 'round1_collect' && bOpt === undefined) || isNew);
+          return '<button onclick="placeBullet(\'' + t.id + '\',' + idx + ')" ' + (canPick ? '' : 'disabled') +
+            ' class="w-full px-2 py-1.5 rounded-md text-left text-[12px] leading-snug flex items-center justify-between gap-1 transition ' +
+            (hasB ? 'bg-amber-500/30 border border-amber-300 text-white font-bold' : canPick ? 'bg-[#1a1009] hover:bg-amber-500/20 border border-amber-700/40 text-[#f1eae0] cursor-pointer' : 'bg-[#1a1009]/70 border border-transparent text-[#f1eae0]') + '">' +
+            '<span class="truncate">' + esc(opt) + '</span>' + (hasB ? '<span class="bullet-3d">' + (bOrd > 0 ? bOrd : '•') + '</span>' : '') + '</button>';
+        }).join('') + '</div></div>';
+    }
+
+    function renderHome() {
+      return '<div class="max-w-lg mx-auto px-4 py-10 sm:py-14 space-y-5">' +
+        '<div class="text-center space-y-2">' +
+          '<div class="inline-block px-3 py-1 rounded-full bg-[#a81d2c] border border-amber-300/60 font-mono-num text-[10px] tracking-widest text-amber-100">CS FILES • HONG KONG EDITION</div>' +
+          '<h1 class="font-bold text-3xl sm:text-4xl text-amber-50">แฟ้มคดีอาชญากรรม</h1>' +
+          '<p class="text-xs sm:text-sm text-emerald-100/80">โต๊ะสักหลาดสืบสวนของจริง · การ์ดหลักฐาน 120 ใบ · วิธีสังหาร 75 ใบ</p>' +
+        '</div>' +
+        '<div class="panel p-5 space-y-4">' +
+          '<div><label class="text-xs text-amber-200 block mb-1 font-medium">ชื่อนักสืบของคุณ</label>' +
+          '<input id="inp-name" type="text" maxlength="20" placeholder="เช่น สารวัตรอาหมิง" value="' + esc(state.playerName) + '" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1612] border border-emerald-700 text-sm text-white focus:outline-none focus:border-amber-400" /></div>' +
+          '<button onclick="createRoom(\'solo\')" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#a81d2c] to-rose-700 hover:from-rose-600 text-white font-bold text-sm shadow-lg">⚡ เล่นคนเดียวกับบอททันที (Quick Play)</button>' +
+          '<div class="grid grid-cols-2 gap-2.5">' +
+            '<button onclick="createRoom(\'online\')" class="py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs sm:text-sm">➕ สร้างห้องใหม่</button>' +
+            '<button onclick="createRoom(\'local\')" class="py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm">📱 Pass & Play</button>' +
+          '</div>' +
+          '<div class="flex gap-2 pt-2 border-t border-white/10">' +
+            '<input id="inp-join" type="text" placeholder="รหัสห้อง เช่น HK-1234" class="flex-1 px-3 py-2 rounded-xl bg-[#0d1612] border border-emerald-700 text-xs font-mono-num uppercase text-white focus:outline-none focus:border-amber-400" />' +
+            '<button onclick="joinRoom()" class="px-4 py-2 rounded-xl bg-[#164f98] hover:bg-blue-600 text-white text-xs font-bold">เข้าร่วม</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderLobby() {
+      var r = state.room;
+      var isHost = state.playerId === r.hostId || state.mode !== 'online';
+      var seatsHtml = r.players.map(function (p, i) {
+        var angle = (-90 + (360 / Math.max(4, r.players.length)) * i) * Math.PI / 180;
+        var left = 50 + Math.cos(angle) * 44, top = 50 + Math.sin(angle) * 41;
+        return '<div class="seat-node" style="left:' + left.toFixed(1) + '%;top:' + top.toFixed(1) + '%">' +
+          '<div class="panel p-2 text-center border-amber-400/50">' +
+            '<div class="text-2xl leading-none mb-1">' + p.avatar + '</div>' +
+            '<div class="text-[11px] font-bold text-white truncate">' + esc(p.name) + '</div>' +
+            '<div class="flex justify-center gap-1 mt-1">' +
+              '<span class="w-4 h-5 rounded-sm bg-[#a81d2c] border border-amber-200/70"></span>' +
+              '<span class="w-4 h-5 rounded-sm bg-[#164f98] border border-sky-200/70"></span>' +
+            '</div>' +
+            (isHost && p.id !== r.hostId ? '<button onclick="removePlayer(\'' + p.id + '\')" class="text-[9px] text-rose-300 hover:text-rose-100 mt-1">ลบออก</button>' : '') +
+          '</div></div>';
+      }).join('');
+
+      return '<div class="max-w-5xl mx-auto p-3 sm:p-5 space-y-4">' +
+        '<div class="wood-rim oval-table-outer">' +
+          '<div class="felt-surface oval-felt">' + seatsHtml +
+            '<div class="panel p-4 max-w-sm w-full text-center space-y-3 z-10">' +
+              '<div><div class="text-[10px] font-mono-num text-emerald-300">● ห้องรอผู้เล่น (' + r.players.length + '/12)</div>' +
+              '<div class="font-bold text-2xl font-mono-num text-amber-300">' + r.code + '</div></div>' +
+              '<div class="flex gap-2 justify-center">' +
+                '<button onclick="copyRoomLink()" class="px-2.5 py-1 rounded-lg bg-[#22352d] border border-emerald-700 text-[11px]">📋 คัดลอกรหัส</button>' +
+                '<button onclick="copyInviteUrl()" class="px-2.5 py-1 rounded-lg bg-[#164f98] border border-sky-400/50 text-[11px] text-white">🔗 ลิงก์ชวน</button>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-1.5 text-[11px] text-left">' +
+                '<select onchange="updateSetting(\'difficulty\',this.value)" class="px-2 py-1 rounded bg-[#0d1612] border border-emerald-700 text-white">' +
+                  '<option value="easy" '+(r.settings.difficulty==='easy'?'selected':'')+'>การ์ด 3+3 (ง่าย)</option>' +
+                  '<option value="standard" '+(r.settings.difficulty==='standard'?'selected':'')+'>การ์ด 4+4 (ปกติ)</option>' +
+                  '<option value="hard" '+(r.settings.difficulty==='hard'?'selected':'')+'>การ์ด 5+5 (ยาก)</option></select>' +
+                '<select onchange="updateSetting(\'presentTime\',Number(this.value))" class="px-2 py-1 rounded bg-[#0d1612] border border-emerald-700 text-white">' +
+                  '<option value="30" '+(r.settings.presentTime===30?'selected':'')+'>พูด 30 วิ</option>' +
+                  '<option value="45" '+(r.settings.presentTime===45?'selected':'')+'>พูด 45 วิ</option>' +
+                  '<option value="60" '+(r.settings.presentTime===60?'selected':'')+'>พูด 60 วิ</option></select>' +
+                '<label class="flex items-center gap-1.5 col-span-2 px-2 py-1 rounded bg-[#0f1b17]"><input type="checkbox" '+(r.settings.useAccomplice?'checked':'')+' onchange="updateSetting(\'useAccomplice\',this.checked)" class="accent-rose-500"/>ผู้สมรู้ร่วมคิด (6+ คน)</label>' +
+                '<label class="flex items-center gap-1.5 col-span-2 px-2 py-1 rounded bg-[#0f1b17]"><input type="checkbox" '+(r.settings.useWitness?'checked':'')+' onchange="updateSetting(\'useWitness\',this.checked)" class="accent-teal-400"/>พยาน (Witness)</label>' +
+                '<label class="flex items-center gap-1.5 col-span-2 px-2 py-1 rounded bg-[#0f1b17]"><input type="checkbox" '+(r.settings.useEvents?'checked':'')+' onchange="updateSetting(\'useEvents\',this.checked)" class="accent-amber-400"/>แผ่นเหตุการณ์ (Event Tiles)</label>' +
+              '</div>' +
+              '<div class="flex gap-2">' +
+                (isHost && r.players.length < 12 ? '<button onclick="addBot()" class="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-xs font-bold">+ เพิ่มบอท</button>' : '') +
+                '<button onclick="startGame()" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-[#a81d2c] to-rose-600 text-white text-xs font-bold">🚀 เริ่มคดี!</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderSeatMat(p, isCurSpeaker, canSeeSol, r, isMe) {
+      var isTarget = state.solveMode && state.solveSel.targetId === p.id;
+      return '<div class="seat-mat ' + (isCurSpeaker ? 'is-speaking' : '') + ' ' + (isTarget ? 'is-solve-target' : '') + '">' +
+        '<div class="flex items-center justify-between gap-1 mb-1.5">' +
+          '<div class="flex items-center gap-1.5 min-w-0"><span class="text-base leading-none">' + p.avatar + '</span><span class="text-[13px] font-bold text-[#f8fafc] truncate">' + esc(p.name) + (isMe ? ' (คุณ)' : '') + '</span></div>' +
+          '<span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full font-bold ' + (p.badge || p.freeSolve ? 'badge-on' : 'badge-off') + '">' + (p.freeSolve ? '✨ ฟรี' : p.badge ? 'มีตรา' : 'ใช้แล้ว') + '</span>' +
+        '</div>' +
+        '<div class="grid gap-1.5 mb-1.5" style="grid-template-columns:repeat(' + p.clues.length + ',minmax(0,1fr))">' +
+          p.clues.map(function (c) {
+            return renderCard('clue', c, { ownerId: p.id, isSolution: canSeeSol && r.solution && r.solution.ownerId===p.id && r.solution.clue===c, isSelected: isTarget && state.solveSel.clue===c });
+          }).join('') +
+        '</div>' +
+        '<div class="grid gap-1.5" style="grid-template-columns:repeat(' + p.means.length + ',minmax(0,1fr))">' +
+          p.means.map(function (m) {
+            return renderCard('means', m, { ownerId: p.id, isSolution: canSeeSol && r.solution && r.solution.ownerId===p.id && r.solution.means===m, isSelected: isTarget && state.solveSel.means===m });
+          }).join('') +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderGame() {
+      var r = state.room;
+      var me = r.players.find(function (p) { return p.id === state.playerId; }) || r.players[0];
+      var rm = roleInfo(me.role);
+      var isFs = me.role === 'forensic';
+      var canSeeSol = isFs || me.role === 'murderer' || me.role === 'accomplice';
+      var fsPlayer = r.players.find(function (p) { return p.role === 'forensic'; });
+      var curSpId = r.presentOrder[r.currentPresenterIdx];
+      var curSp = r.players.find(function (p) { return p.id === curSpId; });
+      var others = r.players.filter(function (p) { return p.role !== 'forensic' && p.id !== me.id; });
+      var leftTiles = r.activeTiles.slice(0, 3);
+      var rightTiles = r.activeTiles.slice(3, 6);
+
+      var centerStatus = '';
+      if (r.phase === 'crime_select') {
+        centerStatus = me.role === 'murderer'
+          ? '<div class="text-xs font-bold text-rose-200 mb-2">🔪 เลือกการ์ดหลักฐานแดง 1 + วิธีสังหารน้ำเงิน 1 จากมือคุณด้านล่าง</div>' +
+            '<button onclick="confirmCrime()" class="px-4 py-1.5 rounded-lg bg-[#a81d2c] hover:bg-rose-600 text-white font-bold text-xs">ยืนยันเฉลยคดี</button>'
+          : '<div class="text-xs text-amber-100">🌙 รอฆาตกรเลือกหลักฐานสำคัญ & วิธีสังหาร...</div>';
+      } else if (r.phase === 'witness_reveal') {
+        if (me.role === 'witness') {
+          var cul = shuffle(r.players.filter(function (p) { return p.role === 'murderer' || p.role === 'accomplice'; }));
+          centerStatus = '<div class="text-xs text-teal-200 font-bold mb-1">👁️ คนร้าย 2 คนที่คุณเห็น:</div>' +
+            '<div class="flex justify-center gap-2 mb-2">' + cul.map(function (c) { return '<span class="px-2.5 py-1 rounded-lg bg-teal-950 border border-teal-400 text-white text-xs font-bold">' + c.avatar + ' ' + esc(c.name) + '</span>'; }).join('') + '</div>' +
+            '<button onclick="witnessDone()" class="px-4 py-1 rounded-lg bg-teal-400 text-stone-950 font-bold text-xs">รับทราบ / หลับตา</button>';
+        } else centerStatus = '<div class="text-xs text-teal-100">👁️ พยานกำลังลืมตาดูคนร้าย...</div>';
+      } else if (r.phase === 'round1_collect' && !r.locSelected) {
+        centerStatus = isFs
+          ? '<div class="text-xs text-emerald-200 font-bold mb-1.5">📍 เลือกสถานที่เกิดเหตุ (1 ใน 4):</div><div class="grid grid-cols-2 gap-1.5">' + LOCATION_TILES.map(function (lt) {
+              return '<button onclick="chooseLoc(\'' + lt.id + '\')" class="px-2 py-1 rounded bg-emerald-950 hover:bg-emerald-800 border border-emerald-400/60 text-[11px] text-white font-bold">' + lt.title.replace('สถานที่เกิดเหตุ ','') + '</button>';
+            }).join('') + '</div>'
+          : '<div class="text-xs text-emerald-100">📍 รอนักนิติวิทยาศาสตร์เลือกสถานที่เกิดเหตุ...</div>';
+      } else if (r.phase === 'round1_collect') {
+        centerStatus = '<div class="text-xs font-bold text-amber-100">วางปลอกกระสุนบนแผงซ้าย-ขวา: <span class="font-mono-num text-amber-300">' + r.bulletOrder.length + '/6</span></div>';
+      } else if (r.phase === 'round2_replace' || r.phase === 'round3_replace') {
+        centerStatus = '<div class="text-xs font-bold text-amber-100">' + (r.newlyAddedTileId ? 'วางปลอกกระสุนลงบนแผ่นใหม่ที่ขอบทอง!' : 'รอบ ' + r.round + ': นิติวิทย์กดปุ่ม "เปลี่ยน" บนแผ่นฉากทั่วไป 1 แผ่น') + '</div>';
+      } else if (isPresentPhase(r.phase)) {
+        centerStatus = '<div class="flex flex-wrap items-center justify-center gap-2">' +
+          '<span class="text-xs font-bold text-white">🎤 ตาของ <span class="text-amber-300">' + esc(curSp ? curSp.name : '') + '</span></span>' +
+          (r.settings.presentTime > 0 ? '<span id="turn-timer" class="px-2 py-0.5 rounded bg-black/45 font-mono-num text-xs text-amber-200">--s</span>' : '') +
+          ((isFs || me.id === curSpId) ? '<button onclick="nextPresenter()" class="px-2.5 py-1 rounded-lg bg-[#164f98] hover:bg-blue-600 text-white text-[11px] font-bold">จบตา →</button>' : '') +
+        '</div>';
+      } else if (r.phase === 'reversal') {
+        var cands = r.players.filter(function (p) { return p.role !== 'forensic' && p.role !== 'murderer' && p.role !== 'accomplice'; });
+        centerStatus = '<div class="text-xs text-amber-200 font-bold mb-1.5">⚠️ ช่วงพลิกคดี! ฆาตกรเลือกสังหารพยาน:</div>' +
+          (me.role === 'murderer' ? '<div class="flex flex-wrap justify-center gap-1.5">' + cands.map(function (c) {
+            return '<button onclick="submitReversal(\'' + c.id + '\')" class="px-2.5 py-1 rounded bg-[#a81d2c] hover:bg-rose-600 text-white text-[11px] font-bold">' + c.avatar + ' ' + esc(c.name) + '</button>';
+          }).join('') + '</div>' : '<div class="text-[11px] text-slate-200">รอฆาตกรตัดสินใจ...</div>');
+      } else if (r.phase === 'gameover') {
+        centerStatus = '<div class="space-y-1.5">' +
+          '<div class="font-bold text-sm ' + (r.winner === 'investigators' ? 'text-emerald-300' : 'text-rose-300') + '">' + (r.winner === 'investigators' ? '🏆 ฝ่ายสืบสวนชนะ!' : '💀 ฝ่ายฆาตกรชนะ!') + '</div>' +
+          '<div class="text-[11px] text-slate-100">' + esc(r.winReason) + '</div>' +
+          (r.solution ? '<div class="text-[11px]"><span class="text-rose-200 font-bold">' + esc(r.solution.clue) + '</span> + <span class="text-sky-200 font-bold">' + esc(r.solution.means) + '</span></div>' : '') +
+          '<button onclick="resetToLobby()" class="px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs">🔁 เล่นรอบใหม่</button>' +
+        '</div>';
+      }
+
+      if (state.solveMode) {
+        var ready = state.solveSel.targetId && state.solveSel.clue && state.solveSel.means;
+        centerStatus = '<div class="space-y-1.5"><div class="text-xs font-bold text-amber-200">🚨 โหมดขอไขคดี: คลิกเลือกการ์ดแดง 1 + น้ำเงิน 1 ของผู้เล่นอื่นคนเดียวกัน</div>' +
+          '<div class="text-[11px] text-white">แดง: <b>' + esc(state.solveSel.clue || 'ยังไม่เลือก') + '</b> | น้ำเงิน: <b>' + esc(state.solveSel.means || 'ยังไม่เลือก') + '</b></div>' +
+          '<div class="flex justify-center gap-2"><button onclick="toggleSolveMode()" class="px-3 py-1 rounded bg-slate-700 text-white text-xs">ยกเลิก</button>' +
+          '<button onclick="confirmSolve()" ' + (ready ? '' : 'disabled') + ' class="px-4 py-1 rounded font-bold text-xs ' + (ready ? 'bg-[#a81d2c] text-white' : 'bg-slate-600 text-slate-300') + '">ยืนยันคำตอบ!</button></div></div>';
+      }
+
+      var localBar = state.mode === 'local' ? '<div class="flex gap-1 overflow-x-auto pb-1 mb-1">' + r.players.map(function (p) {
+        return '<button onclick="switchLocal(\'' + p.id + '\')" class="shrink-0 px-2 py-0.5 rounded text-[10px] border ' + (p.id === state.playerId ? 'bg-amber-400 text-stone-950 border-amber-200 font-bold' : 'bg-[#182a23] text-slate-200 border-emerald-800') + '">' + p.avatar + ' ' + esc(p.name) + '</button>';
+      }).join('') + '</div>' : '';
+
+      var leftWing = '<aside class="clue-wing ' + (state.mobileWing === 'left' ? 'block' : 'hidden xl:flex') + '">' +
+        '<div class="text-[11px] font-bold text-amber-200 px-1">◀ คำใบ้ซ้าย (3 แผ่น)</div>' +
+        leftTiles.map(function (t) { return renderSceneTile(t, isFs, r); }).join('') +
+      '</aside>';
+
+      var rightWing = '<aside class="clue-wing ' + (state.mobileWing === 'right' ? 'block' : 'hidden xl:flex') + '">' +
+        '<div class="text-[11px] font-bold text-amber-200 px-1">คำใบ้ขวา (3 แผ่น) ▶</div>' +
+        rightTiles.map(function (t) { return renderSceneTile(t, isFs, r); }).join('') +
+      '</aside>';
+
+      var tableCol = '<section class="center-table-col ' + (state.mobileWing === 'table' ? 'flex' : 'hidden xl:flex') + '">' +
+        localBar +
+        '<div class="wood-rim rounded-[22px] p-2 sm:p-2.5 flex-1 flex flex-col min-h-0 overflow-hidden">' +
+          '<span class="brass-stud" style="top:6px;left:6px"></span><span class="brass-stud" style="top:6px;right:6px"></span>' +
+          '<span class="brass-stud" style="bottom:6px;left:6px"></span><span class="brass-stud" style="bottom:6px;right:6px"></span>' +
+          '<div class="felt-surface rounded-[16px] flex-1 flex flex-col justify-between p-2 sm:p-2.5 gap-2 overflow-y-auto">' +
+
+            '<div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[rgba(12,26,21,0.88)] border border-amber-400/40">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<span class="text-xl leading-none">' + (fsPlayer ? fsPlayer.avatar : '🔬') + '</span>' +
+                '<div class="min-w-0"><div class="text-[9.5px] font-mono-num text-amber-300">หัวโต๊ะ • นักนิติวิทยาศาสตร์</div><div class="font-bold text-xs text-white truncate">' + esc(fsPlayer ? fsPlayer.name : '-') + '</div></div>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 text-[10.5px] font-mono-num text-slate-200 shrink-0">' +
+                '<span class="px-2 py-0.5 rounded bg-[#0c1612] border border-emerald-700/60">กองฉาก: ' + r.deck.length + '</span>' +
+                (r.settings.useEvents ? '<span class="px-2 py-0.5 rounded bg-amber-950/90 border border-amber-400/50 text-amber-200">' + (r.eventsShuffled ? '⚡ มีเหตุการณ์' : '⚡ รอรอบ 2') + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="opponents-wrap">' +
+              others.map(function (p) { return renderSeatMat(p, isPresentPhase(r.phase) && curSpId === p.id, canSeeSol, r, false); }).join('') +
+            '</div>' +
+
+            '<div class="flex items-center justify-center gap-3 px-3 py-2 rounded-xl bg-[rgba(12,26,21,0.85)] border border-amber-400/45">' +
+              '<div class="hidden sm:flex deck-back deck-red">RED</div>' +
+              '<div class="flex-1 text-center min-w-0">' + centerStatus + '</div>' +
+              '<div class="hidden sm:flex deck-back deck-blue">BLUE</div>' +
+            '</div>' +
+
+            '<div class="flex flex-col sm:flex-row items-center gap-2.5 p-2 rounded-xl bg-[rgba(12,26,21,0.9)] border border-amber-400/50">' +
+              '<div class="role-scene" onclick="toggleFlip()"><div class="role-3d ' + (state.roleFlipped ? 'flipped' : '') + '">' +
+                '<div class="role-face role-back"><div class="text-2xl">🕵️</div><div class="text-[10px] font-bold text-amber-300 mt-1">บทบาทลับ</div><div class="text-[8px] text-slate-300">แตะเพื่อพลิก</div></div>' +
+                '<div class="role-face role-front" style="border-color:' + rm.color + '">' +
+                  '<div class="text-[7px] font-mono-num" style="color:' + rm.color + '">' + rm.en + '</div>' +
+                  '<div><div class="text-3xl">' + rm.emoji + '</div><div class="text-[10px] font-bold text-white leading-tight mt-0.5">' + rm.name + '</div><div class="text-[7.5px] text-slate-200 leading-tight mt-0.5">' + rm.desc + '</div></div>' +
+                  (canSeeSol && r.solution ? '<div class="text-[7.5px] bg-black/50 rounded p-0.5 text-left truncate text-amber-200">' + esc(r.solution.clue) + ' + ' + esc(r.solution.means) + '</div>' : '<div class="text-[7px] text-slate-400">ความลับ</div>') +
+                '</div></div></div>' +
+
+              '<div class="flex-1 w-full min-w-0">' +
+                (me.role === 'forensic'
+                  ? '<div class="text-center py-4 text-xs text-amber-100 font-medium">คุณคือนักนิติวิทยาศาสตร์ — วางปลอกกระสุนที่แผงคำใบ้ซ้าย/ขวา</div>'
+                  : '<div class="grid gap-1.5 mb-1.5" style="grid-template-columns:repeat(' + me.clues.length + ',minmax(0,1fr))">' +
+                      me.clues.map(function (c) {
+                        var isPick = r.phase === 'crime_select' && me.role === 'murderer';
+                        return renderCard('clue', c, { lg: true, isSelected: isPick && state.crimeSel.clue === c, isSolution: canSeeSol && r.solution && r.solution.ownerId===me.id && r.solution.clue===c, onClick: isPick ? "pickCrime('clue','" + c.replace(/'/g,"\\'") + "')" : '' });
+                      }).join('') +
+                    '</div>' +
+                    '<div class="grid gap-1.5" style="grid-template-columns:repeat(' + me.means.length + ',minmax(0,1fr))">' +
+                      me.means.map(function (m) {
+                        var isPick = r.phase === 'crime_select' && me.role === 'murderer';
+                        return renderCard('means', m, { lg: true, isSelected: isPick && state.crimeSel.means === m, isSolution: canSeeSol && r.solution && r.solution.ownerId===me.id && r.solution.means===m, onClick: isPick ? "pickCrime('means','" + m.replace(/'/g,"\\'") + "')" : '' });
+                      }).join('') +
+                    '</div>'
+                ) +
+              '</div>' +
+
+              '<div class="flex sm:flex-col items-center gap-2 shrink-0">' +
+                '<div class="px-2.5 py-1 rounded-full text-[10.5px] font-bold ' + (me.badge || me.freeSolve ? 'badge-on' : 'badge-off') + '">' + (me.freeSolve ? '✨ ฟรี' : me.badge ? 'มีตรา' : 'ใช้แล้ว') + '</div>' +
+                (!isFs && (me.badge || me.freeSolve) && r.phase !== 'crime_select' && r.phase !== 'gameover' && r.phase !== 'reversal'
+                  ? '<button onclick="toggleSolveMode()" class="px-3.5 py-2.5 rounded-xl font-bold text-xs shadow-lg ' + (state.solveMode ? 'bg-slate-600 text-white' : 'bg-gradient-to-b from-amber-300 to-amber-500 hover:from-amber-200 text-stone-950') + '">' + (state.solveMode ? 'ยกเลิก' : '🚨 ขอไขคดี!') + '</button>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+
+          '</div>' +
+        '</div>' +
+      '</section>';
+
+      return '<div class="tabletop-shell">' + leftWing + tableCol + rightWing + '</div>' +
+        '<nav class="xl:hidden fixed bottom-0 left-0 right-0 z-40 h-12 bg-[#13201b] border-t border-amber-400/35 grid grid-cols-3 text-xs font-bold">' +
+          '<button onclick="setMobileWing(\'left\')" class="' + (state.mobileWing === 'left' ? 'text-amber-300' : 'text-slate-300') + '">◀ คำใบ้ซ้าย (3)</button>' +
+          '<button onclick="setMobileWing(\'table\')" class="' + (state.mobileWing === 'table' ? 'text-emerald-300' : 'text-slate-300') + '">🃏 โต๊ะสืบสวน</button>' +
+          '<button onclick="setMobileWing(\'right\')" class="' + (state.mobileWing === 'right' ? 'text-amber-300' : 'text-slate-300') + '">คำใบ้ขวา (3) ▶</button>' +
+        '</nav>';
+    }
+
+    function render() {
+      var hdrRoom = document.getElementById('hdr-room');
+      var hdrMid = document.getElementById('hdr-mid');
+      var btnChat = document.getElementById('btn-chat-toggle');
+      var btnLeave = document.getElementById('btn-leave');
+
+      if (state.room) {
+        hdrRoom.classList.remove('hidden'); hdrRoom.textContent = state.room.code;
+        btnLeave.classList.remove('hidden'); btnChat.classList.remove('hidden');
+        var phTxt = { lobby:'ห้องรอ', crime_select:'ฆาตกรเลือกเฉลย', witness_reveal:'พยานดูคนร้าย', round1_collect:'เก็บหลักฐาน', round2_replace:'เปลี่ยนฉาก', round3_replace:'เปลี่ยนฉาก', round1_present:'นำเสนอ', round2_present:'นำเสนอ', round3_present:'นำเสนอ (สุดท้าย)', reversal:'พลิกคดี', gameover:'ปิดแฟ้ม' };
+        hdrMid.innerHTML = '<span class="px-2.5 py-0.5 rounded-full bg-[#0c1612] border border-amber-400/50 text-amber-200 font-bold">รอบ ' + state.room.round + '/3 · ' + (phTxt[state.room.phase] || state.room.phase) + '</span>';
+      } else {
+        hdrRoom.classList.add('hidden'); hdrMid.innerHTML = ''; btnLeave.classList.add('hidden'); btnChat.classList.add('hidden');
+      }
+
+      var root = document.getElementById('app-root');
+      if (state.screen === 'home') root.innerHTML = renderHome();
+      else if (state.screen === 'lobby') root.innerHTML = renderLobby();
+      else root.innerHTML = renderGame();
+
+      if (state.room) updateChatUI();
+    }
+
+    // ===== INSTANT SYNCHRONOUS BOOT (< 20ms) =====
+    startTickLoop();
+    render();
+    try {
+      var rq = new URLSearchParams(location.search).get('room');
+      if (rq) { var inp = document.getElementById('inp-join'); if (inp) inp.value = rq.toUpperCase(); }
+    } catch (e) {}
+    updateConnUI(false);
+  })();
+  </script>
+</body>
+</html>
