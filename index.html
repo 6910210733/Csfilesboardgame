@@ -7,12 +7,12 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --wood-light: #5a371c;
-      --wood-mid: #432814;
-      --wood-dark: #2c190c;
+      --wood-light: #4a2c1d;
+      --wood-mid: #3a2216;
+      --wood-dark: #2a170e;
       --felt-hi: #28644c;
       --felt-mid: #184231;
       --felt-edge: #102a20;
@@ -44,10 +44,10 @@
 
     .font-mono-num { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
 
-    /* ===== LIGHTWEIGHT 60FPS HIGH-CONTRAST SURFACES ===== */
+    /* High-contrast matte surfaces (no backdrop-filter blur) */
     .panel {
       background: linear-gradient(180deg, #1d2c26 0%, #121c18 100%);
-      border: 1.5px solid rgba(212, 175, 55, 0.38);
+      border: 1.5px solid rgba(212, 175, 55, 0.42);
       border-radius: 14px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 250, 235, 0.08);
     }
@@ -56,7 +56,7 @@
       background:
         repeating-linear-gradient(0deg, rgba(255,220,170,0.03) 0px, rgba(255,220,170,0.03) 1px, transparent 1px, transparent 7px),
         linear-gradient(160deg, var(--wood-light) 0%, var(--wood-mid) 50%, var(--wood-dark) 100%);
-      border: 2px solid #7d5230;
+      border: 2px solid #704930;
       box-shadow: 0 16px 40px rgba(0,0,0,0.65), inset 0 2px 0 rgba(255,230,190,0.22), inset 0 -3px 8px rgba(0,0,0,0.55);
       position: relative;
     }
@@ -79,7 +79,7 @@
       pointer-events: none;
     }
 
-    /* ===== FULL VIEWPORT 3-COLUMN TABLETOP LAYOUT ===== */
+    /* Full Viewport 3-Column Tabletop Layout */
     .tabletop-shell {
       display: grid;
       grid-template-columns: 248px minmax(0, 1fr) 248px;
@@ -88,7 +88,6 @@
       padding: 8px 10px;
       overflow: hidden;
     }
-
     .clue-wing {
       display: flex;
       flex-direction: column;
@@ -97,7 +96,6 @@
       padding-right: 2px;
       height: 100%;
     }
-
     .center-table-col {
       display: flex;
       flex-direction: column;
@@ -105,7 +103,6 @@
       min-height: 0;
       overflow: hidden;
     }
-
     @media (max-width: 1149px) {
       .tabletop-shell {
         grid-template-columns: 1fr;
@@ -118,7 +115,7 @@
       .center-table-col { height: auto; overflow: visible; }
     }
 
-    /* ===== FLANKING WALNUT SCENE TILES (3 LEFT + 3 RIGHT) ===== */
+    /* Flanking Walnut Scene Tiles */
     .scene-tile {
       background: linear-gradient(180deg, #3a2415 0%, #24160d 100%);
       border: 1.5px solid rgba(212,175,55,0.48);
@@ -127,7 +124,7 @@
       box-shadow: 0 5px 14px rgba(0,0,0,0.48);
       flex-shrink: 0;
     }
-    .scene-tile.is-new { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,0.55), 0 8px 18px rgba(0,0,0,0.6); }
+    .scene-tile.is-new { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,0.6), 0 8px 18px rgba(0,0,0,0.6); }
     .hdr-cod { background: linear-gradient(90deg, #9f1b2d, #6e121f); border-bottom: 1.5px solid #f5d76e; }
     .hdr-loc { background: linear-gradient(90deg, #0f6b56, #0a4638); border-bottom: 1.5px solid #f5d76e; }
     .hdr-gen { background: linear-gradient(90deg, #8a4b14, #5c310c); border-bottom: 1.5px solid #f5d76e; }
@@ -149,11 +146,11 @@
       flex-shrink: 0;
     }
 
-    /* ===== OVAL WAITING LOBBY TABLE ===== */
+    /* Oval Waiting Lobby Table */
     .oval-table-outer {
       border-radius: 999px;
       padding: 16px;
-      min-height: 430px;
+      min-height: 440px;
       position: relative;
       display: flex;
       align-items: center;
@@ -162,7 +159,7 @@
     .oval-felt {
       width: 100%;
       height: 100%;
-      min-height: 396px;
+      min-height: 406px;
       border-radius: 999px;
       display: flex;
       align-items: center;
@@ -173,7 +170,7 @@
     .seat-node {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 114px;
+      width: 118px;
       text-align: center;
       z-index: 5;
     }
@@ -183,24 +180,23 @@
       .seat-node { position: static; transform: none; width: auto; }
     }
 
-    /* ===== STITCHED LEATHER SEAT PLACEMATS ===== */
+    /* Player Seat Placemats */
     .seat-mat {
-      background: rgba(15, 29, 25, 0.84);
-      border: 1.5px dashed rgba(212, 175, 55, 0.34);
+      background: rgba(15, 29, 25, 0.88);
+      border: 1.5px dashed rgba(212, 175, 55, 0.36);
       border-radius: 12px;
       padding: 7px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.06);
     }
     .seat-mat.is-speaking {
       border: 2px solid #f5d76e;
-      box-shadow: 0 0 0 2px rgba(245,215,110,0.45), 0 0 18px rgba(245,215,110,0.28);
+      box-shadow: 0 0 0 2px rgba(245,215,110,0.45), 0 0 16px rgba(245,215,110,0.28);
     }
     .seat-mat.is-solve-target {
       border: 2px solid #fb7185;
       box-shadow: 0 0 0 2px rgba(251,113,133,0.45);
     }
 
-    /* ===== BALANCED OPPONENT GRID (NO EMPTY BOTTOM-RIGHT HOLE FOR 5 PLAYERS) ===== */
     .opponents-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -211,6 +207,10 @@
       flex: 0 0 calc(33.333% - 6px);
       max-width: calc(33.333% - 6px);
       min-width: 220px;
+    }
+    .opponents-wrap.grid-4 > .seat-mat {
+      flex: 0 0 calc(50% - 4px);
+      max-width: calc(50% - 4px);
     }
     @media (max-width: 900px) {
       .opponents-wrap > .seat-mat {
@@ -225,7 +225,7 @@
       }
     }
 
-    /* ===== CRISP PRINTED 5:7 PLAYING CARDS ===== */
+    /* High-Contrast Ivory 5:7 Playing Cards */
     .pcard {
       aspect-ratio: 5 / 7;
       border-radius: 7px;
@@ -291,17 +291,18 @@
       text-align: center;
       flex-shrink: 0;
     }
-    .pcard-clue .pcard-lbl { background: var(--clue-lbl); }
-    .pcard-means .pcard-lbl { background: var(--means-lbl); }
+    .pcard-clue .pcard-lbl { background: #fdf6f6; border-top: 1px solid #e7d0d2; }
+    .pcard-means .pcard-lbl { background: #f2f7fd; border-top: 1px solid #c9dbf0; }
     .pcard-th {
       font-weight: 700;
       font-size: 11px;
-      line-height: 1.35;
-      color: #ffffff;
+      line-height: 1.38;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .pcard-clue .pcard-th { color: #1f1414; }
+    .pcard-means .pcard-th { color: #101d2e; }
     .pcard-lg .pcard-th { font-size: 12.5px; white-space: normal; }
     .pcard-en {
       font-family: 'IBM Plex Mono', monospace;
@@ -313,11 +314,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .pcard-clue .pcard-en { color: var(--clue-sub); }
-    .pcard-means .pcard-en { color: var(--means-sub); }
+    .pcard-clue .pcard-en { color: #7f2d36; }
+    .pcard-means .pcard-en { color: #1e467a; }
     .pcard-lg .pcard-en { font-size: 8.5px; }
 
-    /* Solution / Selected / Personal Marks */
+    /* Crisp Pin / Eliminate / Solution Ribbon */
     .mark-pin { box-shadow: 0 0 0 2px #f59e0b, 0 4px 12px rgba(245,158,11,0.5) !important; }
     .mark-elim { opacity: 0.44; filter: grayscale(0.75); }
     .mark-elim::after {
@@ -332,9 +333,7 @@
       color: rgba(185,28,28,0.92);
       pointer-events: none;
     }
-    .sol-ribbon-card {
-      box-shadow: 0 0 0 2.5px #d97706, 0 4px 12px rgba(0,0,0,0.45) !important;
-    }
+    .sol-ribbon-card { box-shadow: 0 0 0 2.5px #d97706, 0 4px 10px rgba(0,0,0,0.45) !important; }
     .sol-ribbon {
       position: absolute;
       top: 18px;
@@ -372,7 +371,7 @@
       z-index: 8;
     }
 
-    /* ===== MINI CARD BACK (DECKS) ===== */
+    /* Decks */
     .deck-back {
       width: 40px;
       height: 54px;
@@ -389,7 +388,7 @@
     .deck-red { background: repeating-linear-gradient(45deg, #a81d2c, #a81d2c 4px, #801520 4px, #801520 8px); color: #ffe9ec; }
     .deck-blue { background: repeating-linear-gradient(45deg, #164f98, #164f98 4px, #0f3a70 4px, #0f3a70 8px); color: #e2efff; }
 
-    /* ===== 3D ROLE CARD FLIP ===== */
+    /* 3D Role Card Flip */
     .role-scene { perspective: 900px; width: 112px; height: 156px; flex-shrink: 0; }
     .role-3d { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.55s ease; cursor: pointer; }
     .role-3d.flipped { transform: rotateY(180deg); }
@@ -397,10 +396,10 @@
     .role-back { background: repeating-linear-gradient(45deg, rgba(212,175,55,0.10) 0px, rgba(212,175,55,0.10) 2px, transparent 2px, transparent 8px), linear-gradient(155deg, #211a14, #120d0a); border: 2px solid #d4af37; justify-content: center; align-items: center; }
     .role-front { transform: rotateY(180deg); background: linear-gradient(165deg, #1d2623, #0f1513); border: 2px solid #94a3b8; }
 
-    /* ===== COLLAPSIBLE CHAT & LOG DRAWER ===== */
+    /* Slide-over Drawer */
     .drawer {
       position: fixed;
-      top: 50px;
+      top: 48px;
       right: 0;
       bottom: 0;
       width: 340px;
@@ -422,7 +421,7 @@
 <body>
 
   <!-- Toast Container -->
-  <div id="toast-box" class="fixed top-14 right-3 z-[999] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+  <div id="toast-box" class="fixed top-14 right-3 z-[999] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
   <!-- Compact Matte Header (48px) -->
   <header class="sticky top-0 z-40 h-[48px] bg-[#13201b] border-b border-amber-500/35 px-2.5 sm:px-4 flex items-center justify-between gap-2 shadow-md">
@@ -437,10 +436,10 @@
     <div id="hdr-mid" class="hidden md:flex items-center gap-2 text-xs"></div>
 
     <div class="flex items-center gap-1.5 shrink-0">
-      <div id="conn-pill" class="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0c1612] border border-emerald-700/60 text-[10px] text-slate-200">
-        <span id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+      <button id="conn-pill" onclick="openNetworkModal()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0c1612] hover:bg-[#192b24] border border-emerald-700/70 text-[10.5px] font-medium text-slate-100 cursor-pointer" title="ตั้งค่าเครือข่าย P2P / Firebase">
+        <span id="conn-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
         <span id="conn-txt">โลคอล</span>
-      </div>
+      </button>
       <button id="btn-sound" onclick="toggleSound()" class="px-2 py-1 rounded-lg bg-[#22352d] hover:bg-[#2d463c] border border-emerald-700/50 text-xs" title="เปิด/ปิดเสียง">🔊</button>
       <button onclick="openModal('modal-rules')" class="px-2 py-1 rounded-lg bg-[#22352d] hover:bg-[#2d463c] border border-emerald-700/50 text-[11px] text-amber-50">📖 กฎ</button>
       <button id="btn-chat-toggle" onclick="toggleDrawer()" class="hidden relative px-2.5 py-1 rounded-lg bg-[#22352d] hover:bg-[#2d463c] border border-amber-400/50 text-[11px] text-amber-100">
@@ -468,7 +467,46 @@
     </form>
   </aside>
 
-  <!-- Modals -->
+  <!-- Network Settings Modal (PeerJS P2P + Optional Custom Firebase) -->
+  <div id="modal-network" class="hidden fixed inset-0 z-[65] bg-black/75 flex items-center justify-center p-3" onclick="closeModal('modal-network')">
+    <div class="panel max-w-md w-full max-h-[88vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-4 py-3 border-b border-amber-400/25 flex items-center justify-between bg-[#0f1915]">
+        <h3 class="font-bold text-sm text-amber-100">🌐 ตั้งค่าเครือข่ายออนไลน์ข้ามเครื่อง</h3>
+        <button onclick="closeModal('modal-network')" class="w-7 h-7 rounded bg-emerald-950 text-slate-100">✕</button>
+      </div>
+      <div class="p-4 overflow-y-auto text-xs space-y-3 text-slate-100">
+        <div class="p-3 rounded-xl bg-[#0d1814] border border-emerald-800/80 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300">โหมดปัจจุบัน:</span>
+            <span id="net-modal-mode" class="font-bold text-amber-300">โลคอล</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-300">สถานะ PeerJS WebRTC:</span>
+            <span id="net-modal-peer" class="font-mono-num text-emerald-300">รอเชื่อมต่อ</span>
+          </div>
+          <div id="net-modal-detail" class="text-[11px] text-slate-400 pt-1"></div>
+        </div>
+
+        <button onclick="testReconnectP2P()" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs">
+          🔄 เชื่อมต่อ P2P ใหม่ / ทดสอบสัญญาณ
+        </button>
+
+        <details class="rounded-xl bg-[#0d1814] border border-amber-500/35 p-3">
+          <summary class="cursor-pointer font-bold text-amber-200 select-none">🔵 ตัวเลือกเสริม: วาง Firebase Config ส่วนตัว (กรณีเครือข่ายบล็อก WebRTC)</summary>
+          <div class="mt-2.5 space-y-2">
+            <p class="text-[10.5px] text-slate-300 leading-relaxed">วางออบเจ็กต์ JSON ของ <code class="text-amber-200">firebaseConfig</code> ที่เปิดใช้งาน Cloud Firestore แล้ว (ระบบจะบันทึกลงเบราว์เซอร์นี้และโหลด SDK เฉพาะเมื่อตั้งค่าไว้)</p>
+            <textarea id="inp-fb-config" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full p-2 rounded-lg bg-[#09110e] border border-emerald-800 font-mono-num text-[10.5px] text-white focus:outline-none focus:border-amber-400"></textarea>
+            <div class="flex gap-2">
+              <button onclick="saveCustomFirebase()" class="flex-1 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold">บันทึก & ใช้ Firebase</button>
+              <button onclick="resetToPeerJS()" class="px-3 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold">กลับไปใช้ P2P</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
   <div id="modal-rules" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3" onclick="closeModal('modal-rules')">
     <div class="panel max-w-xl w-full max-h-[86vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
       <div class="px-4 py-3 border-b border-amber-400/25 flex items-center justify-between bg-[#0f1915]">
@@ -504,6 +542,21 @@
     </div>
   </div>
 
+  <!-- Solve Confirmation Side-by-Side Modal -->
+  <div id="modal-solve-confirm" class="hidden fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4" onclick="closeModal('modal-solve-confirm')">
+    <div class="panel max-w-md w-full border-2 border-rose-500 p-4 space-y-3 text-center" onclick="event.stopPropagation()">
+      <div class="text-[11px] font-mono-num text-rose-300 tracking-widest">SOLVE CONFIRMATION</div>
+      <h3 class="font-bold text-base text-white">ยืนยันการขอไขคดี</h3>
+      <div id="solve-confirm-target" class="text-xs text-amber-200 font-bold"></div>
+      <div id="solve-confirm-cards" class="grid grid-cols-2 gap-3 max-w-[280px] mx-auto"></div>
+      <p class="text-[11px] text-slate-300">หากทายผิดแม้แต่ใบเดียว คุณจะเสียตราตำรวจทันที!</p>
+      <div class="flex gap-2">
+        <button onclick="closeModal('modal-solve-confirm')" class="flex-1 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">ยกเลิก</button>
+        <button onclick="submitConfirmedSolve()" class="flex-1 py-2 rounded-xl bg-[#a81d2c] hover:bg-rose-600 text-white text-xs font-bold">ยืนยันจับกุม!</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Event Modal -->
   <div id="modal-event" class="hidden fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4" onclick="closeModal('modal-event')">
     <div class="panel max-w-sm w-full border-2 border-amber-400 p-5 text-center space-y-3" onclick="event.stopPropagation()">
@@ -528,7 +581,7 @@
       <div class="text-5xl">🔒</div>
       <div class="text-[11px] font-mono-num text-amber-300 tracking-widest">PASS & PLAY PRIVACY</div>
       <h3 id="curtain-title" class="font-bold text-lg text-white">ส่งเครื่องให้ผู้เล่นถัดไป</h3>
-      <p id="curtain-desc" class="text-xs text-slate-300">กดปุ่มด้านล่างเมื่อผู้อื่นไม่ได้มองหน้าจอแล้ว</p>
+      <p class="text-xs text-slate-300">กดปุ่มด้านล่างเมื่อผู้อื่นไม่ได้มองหน้าจอแล้ว</p>
       <button onclick="dismissCurtain()" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-sm">เปิดดูหน้าจอของฉัน</button>
     </div>
   </div>
@@ -546,19 +599,58 @@
     });
 
     // ===== CONSTANTS & CACHES =====
-    var STORAGE_ROOM = 'csf_hk_v4_room_';
-    var STORAGE_CHAT = 'csf_hk_v4_chat_';
-    var SVG_CACHE = new Map();
+    var STORAGE_ROOM = 'csf_hk_v5_room_';
+    var STORAGE_CHAT = 'csf_hk_v5_chat_';
+    var STORAGE_FB = 'csf_hk_v5_fb_cfg';
+    var SESSION_PID = 'csf_hk_v5_pid';
+    var svgCache = new Map();
     var bc = null;
-    try { if (typeof BroadcastChannel !== 'undefined') bc = new BroadcastChannel('csf_hk_v4'); } catch (e) {}
+    try { if (typeof BroadcastChannel !== 'undefined') bc = new BroadcastChannel('csf_hk_v5'); } catch (e) {}
 
     var soundOn = true;
     var audioCtx = null;
     var tickHandle = null;
     var botTimer = null;
-    var cloudDb = null;
-    var cloudReady = false;
+    var pingTimer = null;
+
+    // PeerJS P2P State
+    var peerScriptState = 'idle'; // idle | loading | ready | failed
+    var peerScriptCallbacks = [];
+    var hostPeer = null;
+    var hostConns = {}; // pid -> DataConnection
+    var clientPeer = null;
+    var clientConn = null;
+    var hostRetryCount = 0;
+
+    // Optional Firebase State
+    var fbApp = null;
+    var fbDb = null;
+    var fbUnsubRoom = null;
+    var fbUnsubChats = null;
+    var fbModeActive = false;
+
     var AVATARS = ['🕵️','👮','👩‍🔬','🧑‍💼','👨‍🎨','👩‍💻','🧔','👩‍⚕️','🎩','🕶️','🧥','🦊'];
+
+    var STUN_CONFIG = {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun2.l.google.com:19302' },
+        { urls: 'stun:global.stun.twilio.com:3478' }
+      ]
+    };
+
+    function getPersistentPid() {
+      try {
+        var saved = sessionStorage.getItem(SESSION_PID);
+        if (saved && saved.indexOf('p-') === 0) return saved;
+        var fresh = 'p-' + Math.random().toString(36).slice(2, 10);
+        sessionStorage.setItem(SESSION_PID, fresh);
+        return fresh;
+      } catch (e) {
+        return 'p-' + Math.random().toString(36).slice(2, 10);
+      }
+    }
 
     // ===== 120 CLUE CARDS (RED) =====
     var CLUE_LIST = [
@@ -639,14 +731,12 @@
       options: ['ขาดอากาศหายใจ (Suffocation)','บาดเจ็บสาหัส (Severe Injury)','เสียเลือดมาก (Loss of Blood)','โรคประจำตัว/เฉียบพลัน (Illness)','ถูกวางยาพิษ (Poisoning)','อุบัติเหตุ (Accident)'],
       optTags: [['suffocate','gas','rope','water'],['injury','blunt','heavy','burn','fall'],['blood','sharp','gun','cut'],['slow','hospital','medicine','cold'],['poison','chemical','drink','food','needle'],['accident','fall','car','slip','fire']]
     };
-
     var LOCATION_TILES = [
       { id:'loc1', type:'loc', title:'สถานที่เกิดเหตุ (ในเมือง)', subtitle:'LOCATION OF CRIME', options:['ผับ/บาร์','ร้านหนังสือ','ร้านอาหาร','โรงแรม','โรงพยาบาล','ไซต์ก่อสร้าง'] },
       { id:'loc2', type:'loc', title:'สถานที่เกิดเหตุ (ที่พัก)', subtitle:'LOCATION OF CRIME', options:['ห้องนั่งเล่น','ห้องครัว','ห้องน้ำ','ห้องนอน','ดาดฟ้า','โรงจอดรถ'] },
       { id:'loc3', type:'loc', title:'สถานที่เกิดเหตุ (กลางแจ้ง)', subtitle:'LOCATION OF CRIME', options:['สวนสาธารณะ','ท่าเรือ','ตรอกมืด','ลานจอดรถ','สถานีรถไฟ','ชายหาด'] },
       { id:'loc4', type:'loc', title:'สถานที่เกิดเหตุ (พิเศษ)', subtitle:'LOCATION OF CRIME', options:['คาสิโน','พิพิธภัณฑ์','ห้องแล็บ','ออฟฟิศ','โกดังสินค้า','ลิฟต์'] }
     ];
-
     var GENERAL_TILES = [
       { id:'g1', type:'gen', title:'สภาพศพ', subtitle:'CORPSE CONDITION', options:['ยังอุ่นอยู่','แข็งทื่อ','เริ่มเน่า','ไม่ครบส่วน','สมบูรณ์','บิดเบี้ยว'] },
       { id:'g2', type:'gen', title:'ระยะเวลาก่อเหตุ', subtitle:'DURATION OF CRIME', options:['ชั่วพริบตา','สั้น ๆ','ค่อยเป็นค่อยไป','ยืดเยื้อ','หลายวัน','ไม่ชัดเจน'] },
@@ -670,10 +760,9 @@
       { id:'g20', type:'gen', title:'วัตถุต้องสงสัย', subtitle:'SUSPICIOUS ITEM', options:['โลหะ','พลาสติก','ผ้า','กระดาษ','แก้ว','ไม้'] },
       { id:'g21', type:'gen', title:'จำนวนผู้เกี่ยวข้อง', subtitle:'PEOPLE INVOLVED', options:['คนเดียว','สองคน','เป็นกลุ่ม','มีพยาน','ไม่มีใครเห็น','สับสน'] }
     ];
-
     var EVENT_TILES = [
-      { id:'ev1', type:'event', title:'พลิกสถานการณ์ (A Good Twist)', desc:'ผู้ชนะในเกมก่อนหน้าได้รับสิทธิ์ขอไขคดีฟรี 1 ครั้งทันที (ไม่เสียตราตำรวจ!)' },
-      { id:'ev2', type:'event', title:'เบาะแสสำคัญ (A Useful Clue)', desc:'นักนิติวิทยาศาสตร์จั่วแผ่นฉาก 5 แผ่น แล้วเลือก 1 แผ่นเพื่อแทนที่แผ่นใดก็ได้บนโต๊ะ (รวมถึงสาเหตุหรือสถานที่!)' },
+      { id:'ev1', type:'event', title:'พลิกสถานการณ์ที่ดี (A Good Twist)', desc:'ผู้ชนะในเกมก่อนหน้าได้รับสิทธิ์ขอไขคดีฟรี 1 ครั้งทันที (ไม่เสียตราตำรวจ!)' },
+      { id:'ev2', type:'event', title:'เบาะแสที่มีประโยชน์ (A Useful Clue)', desc:'นักนิติวิทยาศาสตร์จั่วแผ่นฉาก 5 แผ่น แล้วเลือก 1 แผ่นเพื่อแทนที่แผ่นใดก็ได้บนโต๊ะ' },
       { id:'ev3', type:'event', title:'พยานปากเอก (Key Witness)', desc:'ทุกคนสามารถเปิดดูป้ายย่อของแผ่นฉากที่ถูกทิ้งไปแล้วเพื่อทบทวนได้ชัดเจนขึ้น' },
       { id:'ev4', type:'event', title:'เวลาเร่งด่วน (Time Pressure)', desc:'รอบนำเสนอนี้เวลาพูดต่อคนจะถูกลดลงครึ่งหนึ่งเพื่อความตื่นเต้น!' },
       { id:'ev5', type:'event', title:'ไฟดับฉุกเฉิน (Blackout)', desc:'ระวัง! ฆาตกรอาจพยายามเบี่ยงประเด็นในรอบนี้ ตรวจสอบการ์ดให้รอบคอบก่อนกดทาย' },
@@ -683,9 +772,11 @@
     // ===== APP STATE =====
     var state = {
       screen: 'home',
-      mode: 'online',
+      mode: 'online', // online | solo | local
+      netLayer: 'local', // p2p | connecting | firebase | local
+      p2pStatusText: 'ยังไม่ได้เริ่มเชื่อมต่อ',
       roomCode: null,
-      playerId: 'p-' + Math.random().toString(36).slice(2, 10),
+      playerId: getPersistentPid(),
       playerName: '',
       playerAvatar: '🕵️',
       room: null,
@@ -702,7 +793,10 @@
       crimeSel: { clue: null, means: null },
       curtainPending: null,
       lastShownEvSeq: 0,
-      usefulChoices: null
+      usefulChoices: null,
+      onlineMap: {}, // pid -> lastPong timestamp
+      invitePrefill: null,
+      joiningBusy: false
     };
 
     // ===== HELPERS =====
@@ -738,8 +832,25 @@
     }
     function isPresentPhase(p) { return p === 'round1_present' || p === 'round2_present' || p === 'round3_present'; }
 
+    function normalizeRoomCode(raw) {
+      var s = String(raw || '').trim();
+      var mUrl = s.match(/[?&]room=([^&#]+)/i);
+      if (mUrl) s = decodeURIComponent(mUrl[1]);
+      var digits = s.replace(/[^0-9]/g, '');
+      if (digits.length === 4) return 'HK-' + digits;
+      return '';
+    }
+    function digitsOf(code) { return String(code || '').replace(/[^0-9]/g, '').slice(0, 4); }
+    function hostPeerIdOf(code) { return 'csfiles-hk-game-' + digitsOf(code); }
+    function isAuthoritativeHost() {
+      var r = state.room;
+      if (!r) return false;
+      if (state.mode !== 'online') return true;
+      return state.playerId === r.hostId;
+    }
+
     // ===== TOAST & AUDIO =====
-    function showToast(msg, tone) {
+    function showToast(msg, tone, ms) {
       var box = document.getElementById('toast-box');
       if (!box) return;
       var el = document.createElement('div');
@@ -747,10 +858,10 @@
       if (tone === 'err') cls = 'bg-rose-950 border-rose-400 text-rose-100';
       if (tone === 'ok') cls = 'bg-emerald-950 border-emerald-400 text-emerald-100';
       if (tone === 'warn') cls = 'bg-amber-950 border-amber-400 text-amber-100';
-      el.className = 'pointer-events-auto px-3 py-2 rounded-xl border text-xs font-medium shadow-lg ' + cls;
+      el.className = 'pointer-events-auto px-3 py-2 rounded-xl border text-xs font-medium shadow-lg leading-snug ' + cls;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, ms || 3200);
     }
 
     function playSfx(type) {
@@ -797,92 +908,619 @@
       document.body.removeChild(ta);
     }
 
-    // ===== UNIQUE MULTI-LAYER VINTAGE FORENSIC SVG ART (ZERO 2-LETTER PLACEHOLDERS) =====
+    // ===== CONNECTION STATUS UI =====
+    function setNetStatus(layer, text) {
+      state.netLayer = layer;
+      if (text) state.p2pStatusText = text;
+      var dot = document.getElementById('conn-dot');
+      var txt = document.getElementById('conn-txt');
+      var mMode = document.getElementById('net-modal-mode');
+      var mPeer = document.getElementById('net-modal-peer');
+      if (dot && txt) {
+        if (layer === 'p2p') { dot.className = 'w-2 h-2 rounded-full bg-emerald-400'; txt.textContent = 'ออนไลน์ P2P'; }
+        else if (layer === 'connecting') { dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-pulse'; txt.textContent = 'กำลังเชื่อม P2P...'; }
+        else if (layer === 'firebase') { dot.className = 'w-2 h-2 rounded-full bg-sky-400'; txt.textContent = 'คลาวด์ Firebase'; }
+        else { dot.className = 'w-2 h-2 rounded-full bg-amber-400'; txt.textContent = 'โลคอล'; }
+      }
+      if (mMode) mMode.textContent = layer === 'p2p' ? 'ออนไลน์ P2P (WebRTC)' : layer === 'firebase' ? 'คลาวด์ Firebase' : layer === 'connecting' ? 'กำลังเชื่อม P2P...' : 'โลคอล (เฉพาะเบราว์เซอร์นี้)';
+      if (mPeer) mPeer.textContent = state.p2pStatusText;
+    }
+
+    // ===== PER-PLAYER SANITIZED STATE (HIDE SECRET SOLUTION & ROLES) =====
+    function sanitizeRoomFor(r, targetPid) {
+      var copy = JSON.parse(JSON.stringify(r));
+      if (copy.phase === 'gameover' || copy.phase === 'lobby') return copy;
+      var viewer = copy.players.find(function (p) { return p.id === targetPid; });
+      if (!viewer) return copy;
+      var canSeeSol = viewer.role === 'forensic' || viewer.role === 'murderer' || viewer.role === 'accomplice';
+      if (!canSeeSol && copy.phase !== 'reversal') {
+        copy.solution = null;
+      }
+      copy.players.forEach(function (p) {
+        if (p.id === targetPid) return;
+        if (p.role === 'forensic') return; // FS is always public
+        if (viewer.role === 'forensic') return; // FS knows all roles? Keep murderer secret or known? Real rules: FS knows who pointed, keep roles hidden except own/forensic
+        if (viewer.role === 'murderer' || viewer.role === 'accomplice') {
+          if (p.role === 'murderer' || p.role === 'accomplice') return;
+        }
+        if (viewer.role === 'witness') {
+          if (p.role === 'murderer' || p.role === 'accomplice') { p.role = 'suspect'; return; }
+        }
+        p.role = 'hidden';
+      });
+      return copy;
+    }
+
+    // ===== LAYER 1: PEERJS 1.5.4 ASYNC LOADER (UNPKG -> JSDELIVR FALLBACK) =====
+    function loadPeerScript(cb) {
+      if (typeof window.Peer !== 'undefined') { peerScriptState = 'ready'; cb(true); return; }
+      peerScriptCallbacks.push(cb);
+      if (peerScriptState === 'loading') return;
+      peerScriptState = 'loading';
+
+      var urls = [
+        'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
+        'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
+      ];
+      function tryIdx(i) {
+        if (i >= urls.length) {
+          peerScriptState = 'failed';
+          setNetStatus('local', 'โหลด PeerJS CDN ไม่สำเร็จ');
+          peerScriptCallbacks.splice(0).forEach(function (fn) { fn(false); });
+          return;
+        }
+        var s = document.createElement('script');
+        s.src = urls[i];
+        s.async = true;
+        s.onload = function () {
+          peerScriptState = 'ready';
+          peerScriptCallbacks.splice(0).forEach(function (fn) { fn(typeof window.Peer !== 'undefined'); });
+        };
+        s.onerror = function () {
+          tryIdx(i + 1);
+        };
+        document.head.appendChild(s);
+      }
+      tryIdx(0);
+    }
+
+    function destroyPeers() {
+      if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
+      try { if (hostPeer) hostPeer.destroy(); } catch (e) {}
+      try { if (clientPeer) clientPeer.destroy(); } catch (e) {}
+      hostPeer = null; clientPeer = null; clientConn = null; hostConns = {};
+    }
+
+    function startHostP2P(code) {
+      if (fbModeActive) return;
+      destroyPeers();
+      setNetStatus('connecting', 'กำลังลงทะเบียนรหัสห้อง ' + code + '...');
+      loadPeerScript(function (ok) {
+        if (!ok) {
+          showToast('โหลด PeerJS ไม่สำเร็จ — ใช้โหมดโลคอลแทน', 'warn');
+          return;
+        }
+        if (!state.room || state.room.code !== code || !isAuthoritativeHost()) return;
+        try {
+          var peer = new window.Peer(hostPeerIdOf(code), { config: STUN_CONFIG, debug: 1 });
+          hostPeer = peer;
+          peer.on('open', function () {
+            hostRetryCount = 0;
+            state.onlineMap[state.playerId] = Date.now();
+            setNetStatus('p2p', 'พร้อมรับผู้เล่นข้ามเครื่อง (' + code + ')');
+            showToast('✅ ห้อง ' + code + ' ออนไลน์ P2P พร้อมให้เพื่อนข้ามเครื่องเข้าแล้ว!', 'ok');
+            render();
+          });
+          peer.on('connection', function (conn) {
+            bindHostConn(conn);
+          });
+          peer.on('error', function (err) {
+            var type = err && err.type ? err.type : '';
+            if (type === 'unavailable-id' && hostRetryCount < 3) {
+              hostRetryCount++;
+              var newCode = 'HK-' + Math.floor(1000 + Math.random() * 9000);
+              state.roomCode = newCode;
+              if (state.room) {
+                state.room.code = newCode;
+                state.room.logs.push('เปลี่ยนรหัสห้องอัตโนมัติเป็น ' + newCode + ' (รหัสเดิมถูกใช้งานอยู่)');
+              }
+              showToast('รหัสห้องเดิมถูกใช้แล้ว สุ่มรหัสใหม่เป็น ' + newCode, 'warn');
+              startHostP2P(newCode);
+              return;
+            }
+            setNetStatus('local', 'P2P ขัดข้อง: ' + (type || 'error'));
+            showToast('สัญญาณ P2P ขัดข้อง (' + (type || 'network') + ') ลองกดปุ่มสถานะด้านบนเพื่อเชื่อมต่อใหม่', 'warn');
+          });
+          peer.on('disconnected', function () {
+            setNetStatus('connecting', 'กำลังต่อสัญญาณ P2P ใหม่...');
+            try { peer.reconnect(); } catch (e) {}
+          });
+
+          pingTimer = setInterval(function () {
+            Object.keys(hostConns).forEach(function (pid) {
+              try { if (hostConns[pid] && hostConns[pid].open) hostConns[pid].send({ type: 'PING', ts: Date.now() }); } catch (e) {}
+            });
+            updateOnlineDotsOnly();
+          }, 5000);
+        } catch (e) {
+          setNetStatus('local', 'สร้าง Peer ไม่สำเร็จ');
+        }
+      });
+    }
+
+    function bindHostConn(conn) {
+      conn.on('data', function (msg) {
+        if (!msg || !state.room) return;
+        if (msg.type === 'PONG' && msg.pid) {
+          state.onlineMap[msg.pid] = Date.now();
+          return;
+        }
+        if (msg.type === 'JOIN') {
+          var pid = msg.pid || ('p-' + Math.random().toString(36).slice(2, 9));
+          var name = (msg.name || 'นักสืบ').trim().slice(0, 20);
+          var avatar = msg.avatar || AVATARS[state.room.players.length % AVATARS.length];
+          hostConns[pid] = conn;
+          state.onlineMap[pid] = Date.now();
+          var existing = state.room.players.find(function (p) { return p.id === pid; });
+          if (!existing) {
+            if (state.room.players.length >= 12) {
+              conn.send({ type: 'JOIN_ERROR', message: 'ห้องเต็มแล้ว (สูงสุด 12 คน)' });
+              return;
+            }
+            if (state.room.phase !== 'lobby') {
+              conn.send({ type: 'JOIN_ERROR', message: 'เกมเริ่มไปแล้ว กรุณารอรอบถัดไป' });
+              return;
+            }
+            state.room.players.push({ id: pid, name: name, avatar: avatar, isBot: false, role: null, badge: true, freeSolve: false, clues: [], means: [] });
+            state.room.logs.push(name + ' เข้าร่วมโต๊ะสืบสวน (ออนไลน์)');
+            showToast(name + ' เข้าร่วมห้องแล้ว!', 'ok');
+          } else {
+            existing.name = name;
+          }
+          playSfx('card');
+          persistRoom(state.room);
+          conn.send({ type: 'JOIN_OK', pid: pid, room: sanitizeRoomFor(state.room, pid), chats: state.chats });
+          return;
+        }
+        if (msg.type === 'ACTION') {
+          handleHostRemoteAction(msg.pid, msg.action, msg.payload || {});
+        }
+      });
+      conn.on('close', function () {
+        Object.keys(hostConns).forEach(function (pid) {
+          if (hostConns[pid] === conn) delete hostConns[pid];
+        });
+      });
+    }
+
+    function broadcastP2PState(r) {
+      if (!r || !isAuthoritativeHost()) return;
+      Object.keys(hostConns).forEach(function (pid) {
+        var c = hostConns[pid];
+        if (c && c.open) {
+          try { c.send({ type: 'STATE_SYNC', room: sanitizeRoomFor(r, pid) }); } catch (e) {}
+        }
+      });
+    }
+
+    function broadcastP2PChat(msg) {
+      Object.keys(hostConns).forEach(function (pid) {
+        var c = hostConns[pid];
+        if (c && c.open) {
+          try { c.send({ type: 'CHAT', msg: msg }); } catch (e) {}
+        }
+      });
+    }
+
+    function sendClientAction(action, payload) {
+      if (clientConn && clientConn.open) {
+        try { clientConn.send({ type: 'ACTION', action: action, payload: payload || {}, pid: state.playerId }); return true; } catch (e) {}
+      }
+      if (fbModeActive && fbDb && state.roomCode) {
+        try {
+          fbDb.collection('rooms').doc(state.roomCode).collection('actions').add({
+            action: action, payload: payload || {}, pid: state.playerId, ts: Date.now()
+          });
+          return true;
+        } catch (e) {}
+      }
+      return false;
+    }
+
+    function joinViaP2P(code, name, isRetry) {
+      if (state.joiningBusy && !isRetry) return;
+      state.joiningBusy = true;
+      destroyPeers();
+      setNetStatus('connecting', 'กำลังเชื่อมต่อไปยังห้อง ' + code + '...');
+      render();
+      showToast('กำลังเชื่อมต่อไปยังห้อง ' + code + '...', 'warn', 2400);
+
+      var settled = false;
+      var timeoutTimer = setTimeout(function () {
+        if (settled) return;
+        if (!isRetry) {
+          joinViaP2P(code, name, true);
+          return;
+        }
+        settled = true;
+        state.joiningBusy = false;
+        setNetStatus('local', 'หมดเวลาเชื่อมต่อห้อง ' + code);
+        render();
+        showToast('ไม่พบห้อง ' + code + ' — ตรวจสอบว่า Host เปิดหน้าเว็บค้างไว้, ป้ายขึ้น 🟢 ออนไลน์ P2P และรหัสตรงกัน (หรือแตะป้ายสถานะด้านบนเพื่อใส่ Firebase)', 'err', 6500);
+      }, isRetry ? 8500 : 1500);
+
+      loadPeerScript(function (ok) {
+        if (!ok) {
+          clearTimeout(timeoutTimer);
+          settled = true;
+          state.joiningBusy = false;
+          setNetStatus('local', 'โหลด PeerJS ไม่สำเร็จ');
+          render();
+          showToast('โหลดระบบ P2P ไม่สำเร็จ กรุณาลองใหม่หรือใส่ Firebase Config', 'err');
+          return;
+        }
+        try {
+          var peer = new window.Peer({ config: STUN_CONFIG, debug: 1 });
+          clientPeer = peer;
+          peer.on('open', function () {
+            var conn = peer.connect(hostPeerIdOf(code), { reliable: true });
+            clientConn = conn;
+            conn.on('open', function () {
+              conn.send({ type: 'JOIN', pid: state.playerId, name: name, avatar: state.playerAvatar });
+            });
+            conn.on('data', function (msg) {
+              if (!msg) return;
+              if (msg.type === 'PING') {
+                try { conn.send({ type: 'PONG', pid: state.playerId }); } catch (e) {}
+                return;
+              }
+              if (msg.type === 'JOIN_ERROR') {
+                clearTimeout(timeoutTimer);
+                settled = true;
+                state.joiningBusy = false;
+                showToast(msg.message || 'เข้าร่วมห้องไม่สำเร็จ', 'err');
+                setNetStatus('local', 'ถูกปฏิเสธการเข้าห้อง');
+                render();
+                return;
+              }
+              if (msg.type === 'JOIN_OK') {
+                clearTimeout(timeoutTimer);
+                settled = true;
+                state.joiningBusy = false;
+                state.mode = 'online';
+                state.roomCode = code;
+                state.playerName = name;
+                state.room = msg.room;
+                state.chats = msg.chats || [];
+                state.screen = msg.room.phase === 'lobby' ? 'lobby' : 'game';
+                setNetStatus('p2p', 'เชื่อมต่อห้อง ' + code + ' แล้ว');
+                showToast('✅ เข้าร่วมห้อง ' + code + ' สำเร็จ!', 'ok');
+                playSfx('card');
+                render();
+                return;
+              }
+              if (msg.type === 'STATE_SYNC' && msg.room) {
+                state.room = msg.room;
+                state.screen = msg.room.phase === 'lobby' ? 'lobby' : 'game';
+                render();
+                checkEventPopup(msg.room);
+                return;
+              }
+              if (msg.type === 'CHAT' && msg.msg) {
+                if (!state.chats.some(function (x) { return x.id === msg.msg.id; })) {
+                  state.chats.push(msg.msg);
+                  if (!state.drawerOpen) state.unreadChat++;
+                  updateChatUI();
+                  updateChatBadge();
+                }
+              }
+            });
+            conn.on('close', function () {
+              if (settled) {
+                setNetStatus('local', 'การเชื่อมต่อกับ Host หลุด');
+                showToast('หลุดการเชื่อมต่อจากหัวห้อง กรุณาเข้าใหม่อีกครั้ง', 'warn');
+              }
+            });
+          });
+          peer.on('error', function (err) {
+            if (settled) return;
+            var t = err && err.type ? err.type : '';
+            if (t === 'peer-unavailable' && !isRetry) return; // let 1.5s retry handle it
+            clearTimeout(timeoutTimer);
+            settled = true;
+            state.joiningBusy = false;
+            setNetStatus('local', 'เชื่อมต่อไม่สำเร็จ (' + (t || 'error') + ')');
+            render();
+            showToast('ไม่พบห้อง ' + code + ' — ตรวจว่า Host เปิดหน้าเว็บค้างไว้และป้ายขึ้น 🟢 ออนไลน์ P2P หรือคลิกป้ายสถานะเพื่อใช้ Firebase', 'err', 6500);
+          });
+        } catch (e) {
+          clearTimeout(timeoutTimer);
+          settled = true;
+          state.joiningBusy = false;
+          setNetStatus('local', 'เกิดข้อผิดพลาดในการเชื่อมต่อ');
+          render();
+        }
+      });
+    }
+
+    // ===== LAYER 2: OPTIONAL CUSTOM FIREBASE CONFIG =====
+    function getSavedFirebaseConfig() {
+      try {
+        var raw = localStorage.getItem(STORAGE_FB);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function initCustomFirebase(cfg, cb) {
+      if (!cfg || !cfg.apiKey || !cfg.projectId) { if (cb) cb(false); return; }
+      var script1 = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
+      var script2 = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+      function loadScript(src, done) {
+        if (document.querySelector('script[src="' + src + '"]')) { done(true); return; }
+        var s = document.createElement('script');
+        s.src = src; s.async = true;
+        s.onload = function () { done(true); };
+        s.onerror = function () { done(false); };
+        document.head.appendChild(s);
+      }
+      loadScript(script1, function (ok1) {
+        if (!ok1) { if (cb) cb(false); return; }
+        loadScript(script2, function (ok2) {
+          if (!ok2 || typeof window.firebase === 'undefined') { if (cb) cb(false); return; }
+          try {
+            fbApp = window.firebase.apps && window.firebase.apps.length ? window.firebase.apps[0] : window.firebase.initializeApp(cfg);
+            fbDb = window.firebase.firestore();
+            fbModeActive = true;
+            setNetStatus('firebase', 'เชื่อมต่อ Firebase (' + cfg.projectId + ')');
+            if (cb) cb(true);
+          } catch (e) {
+            if (cb) cb(false);
+          }
+        });
+      });
+    }
+
+    function subscribeFirebaseRoom(code) {
+      if (!fbModeActive || !fbDb) return;
+      if (fbUnsubRoom) try { fbUnsubRoom(); } catch (e) {}
+      if (fbUnsubChats) try { fbUnsubChats(); } catch (e) {}
+      fbUnsubRoom = fbDb.collection('rooms').doc(code).onSnapshot(function (doc) {
+        if (!doc.exists) return;
+        var data = doc.data();
+        if (!data) return;
+        if (!isAuthoritativeHost() || (data.rev || 0) > ((state.room && state.room.rev) || 0)) {
+          state.room = data;
+          state.screen = data.phase === 'lobby' ? 'lobby' : 'game';
+          render();
+          checkEventPopup(data);
+        }
+      });
+      fbUnsubChats = fbDb.collection('rooms').doc(code).collection('chats').orderBy('ts').limit(80).onSnapshot(function (snap) {
+        var arr = [];
+        snap.forEach(function (d) { arr.push(d.data()); });
+        state.chats = arr;
+        updateChatUI();
+      });
+    }
+
+    window.openNetworkModal = function () {
+      var cfg = getSavedFirebaseConfig();
+      var ta = document.getElementById('inp-fb-config');
+      if (ta && cfg) ta.value = JSON.stringify(cfg, null, 2);
+      setNetStatus(state.netLayer, state.p2pStatusText);
+      openModal('modal-network');
+    };
+    window.testReconnectP2P = function () {
+      if (fbModeActive) { showToast('กำลังใช้โหมด Firebase อยู่ (กด "กลับไปใช้ P2P" เพื่อทดสอบ PeerJS)', 'warn'); return; }
+      if (state.room && state.mode === 'online') {
+        if (isAuthoritativeHost()) startHostP2P(state.room.code);
+        else joinViaP2P(state.room.code, state.playerName || 'นักสืบ', false);
+      } else {
+        setNetStatus('connecting', 'กำลังทดสอบโหลด PeerJS...');
+        loadPeerScript(function (ok) {
+          if (ok) {
+            setNetStatus('p2p', 'พร้อมใช้งาน (PeerJS 1.5.4)');
+            showToast('🟢 ระบบ P2P พร้อมสร้างห้องข้ามเครื่องแล้ว!', 'ok');
+          } else {
+            setNetStatus('local', 'โหลด PeerJS ไม่สำเร็จ');
+            showToast('ไม่สามารถโหลด PeerJS ได้ โปรดตรวจอินเทอร์เน็ตหรือใช้ Firebase', 'err');
+          }
+        });
+      }
+    };
+    window.saveCustomFirebase = function () {
+      var raw = (document.getElementById('inp-fb-config').value || '').trim();
+      try {
+        var cfg = JSON.parse(raw);
+        if (!cfg.apiKey || !cfg.projectId) throw new Error('missing');
+        localStorage.setItem(STORAGE_FB, JSON.stringify(cfg));
+        initCustomFirebase(cfg, function (ok) {
+          if (ok) {
+            destroyPeers();
+            showToast('🔵 บันทึกและเปิดใช้ Firebase สำเร็จ!', 'ok');
+            if (state.room && state.mode === 'online') subscribeFirebaseRoom(state.room.code);
+            closeModal('modal-network');
+          } else {
+            showToast('เชื่อมต่อ Firebase ไม่สำเร็จ กรุณาตรวจสอบ Config', 'err');
+          }
+        });
+      } catch (e) {
+        showToast('รูปแบบ JSON ไม่ถูกต้อง ต้องมี apiKey และ projectId', 'err');
+      }
+    };
+    window.resetToPeerJS = function () {
+      try { localStorage.removeItem(STORAGE_FB); } catch (e) {}
+      fbModeActive = false;
+      fbDb = null;
+      if (fbUnsubRoom) try { fbUnsubRoom(); } catch (e) {}
+      if (fbUnsubChats) try { fbUnsubChats(); } catch (e) {}
+      setNetStatus('local', 'สลับกลับมาใช้ PeerJS P2P แล้ว');
+      showToast('สลับกลับมาใช้ PeerJS P2P แล้ว', 'ok');
+      if (state.room && state.mode === 'online' && isAuthoritativeHost()) startHostP2P(state.room.code);
+    };
+
+    // ===== HOST ACTION DISPATCHER (FOR REMOTE CLIENTS) =====
+    function handleHostRemoteAction(pid, action, p) {
+      var r = state.room;
+      if (!r || !isAuthoritativeHost()) return;
+      if (action === 'confirmCrime') confirmCrime(p.clue, p.means, pid);
+      else if (action === 'witnessDone') witnessDone(pid);
+      else if (action === 'chooseLoc') chooseLoc(p.locId, pid);
+      else if (action === 'placeBullet') placeBulletCore(p.tileId, p.optIdx, false, pid);
+      else if (action === 'replaceTile') replaceTileCore(p.oldId, false, pid);
+      else if (action === 'pickUsefulTile') pickUsefulTile(p.newId, p.oldId, pid);
+      else if (action === 'nextPresenter') nextPresenter(pid);
+      else if (action === 'solve') executeSolve(pid, p.targetId, p.clue, p.means);
+      else if (action === 'reversal') submitReversal(p.targetId, pid);
+      else if (action === 'chat') {
+        var sender = r.players.find(function (x) { return x.id === pid; });
+        if (sender && p.text) pushChat(sender, p.text, p.channel || 'public');
+      }
+    }
+
+    // ===== UNIFIED PERSISTENCE =====
+    function persistRoom(r, pushRemote) {
+      if (!r) return;
+      r.rev = (r.rev || 0) + 1;
+      r.updatedAt = Date.now();
+      state.room = r;
+      try {
+        sessionStorage.setItem(STORAGE_ROOM + 'active', r.code);
+        localStorage.setItem(STORAGE_ROOM + r.code, JSON.stringify(r));
+        if (bc && state.mode !== 'online') bc.postMessage({ type: 'room', code: r.code, data: r });
+      } catch (e) {}
+
+      if (pushRemote !== false) {
+        if (fbModeActive && fbDb && state.mode === 'online') {
+          try { fbDb.collection('rooms').doc(r.code).set(r); } catch (e) {}
+        } else if (state.mode === 'online' && isAuthoritativeHost()) {
+          broadcastP2PState(r);
+        }
+      }
+      render();
+      checkEventPopup(r);
+    }
+
+    function loadLocalRoom(code) {
+      try { var raw = localStorage.getItem(STORAGE_ROOM + code); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    }
+
+    if (bc) {
+      bc.onmessage = function (ev) {
+        var d = ev.data;
+        if (!d || !state.roomCode || d.code !== state.roomCode) return;
+        if (state.netLayer === 'p2p' || state.netLayer === 'firebase') return; // never overwrite active online rooms
+        if (d.type === 'room' && d.data) {
+          if (state.room && (d.data.rev || 0) <= (state.room.rev || 0)) return;
+          state.room = d.data;
+          state.screen = d.data.phase === 'lobby' ? 'lobby' : 'game';
+          render();
+          checkEventPopup(d.data);
+        } else if (d.type === 'chat' && d.msg) {
+          if (!state.chats.some(function (x) { return x.id === d.msg.id; })) {
+            state.chats.push(d.msg);
+            if (!state.drawerOpen) state.unreadChat++;
+            updateChatUI();
+            updateChatBadge();
+          }
+        }
+      };
+    }
+
+    function updateOnlineDotsOnly() {
+      var now = Date.now();
+      document.querySelectorAll('[data-online-pid]').forEach(function (el) {
+        var pid = el.getAttribute('data-online-pid');
+        var isOn = pid === state.playerId || (state.onlineMap[pid] && now - state.onlineMap[pid] < 16000);
+        el.className = 'w-2 h-2 rounded-full shrink-0 ' + (isOn ? 'bg-emerald-400' : 'bg-slate-500');
+      });
+    }
+
+    // ===== UNIQUE MULTI-LAYER VINTAGE FORENSIC SVG ART =====
     function getCardSvg(type, name) {
       var key = type + ':' + name;
-      if (SVG_CACHE.has(key)) return SVG_CACHE.get(key);
+      if (svgCache.has(key)) return svgCache.get(key);
       var svg = '<svg viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">' +
         '<ellipse cx="32" cy="54" rx="18" ry="4" fill="#d9d1c2" opacity="0.55"/>' +
         buildObjectSvg(type, name) +
         '</svg>';
-      SVG_CACHE.set(key, svg);
+      svgCache.set(key, svg);
       return svg;
     }
 
     function buildObjectSvg(type, n) {
       var ink = '#241f1e';
-      // ----- EXPLICIT DETAILED CLUE CARDS -----
+      // Unique featured Clue cards
       if (n === 'ร่ม') return '<path d="M32 32v17a4.5 4.5 0 01-9 0" fill="none" stroke="#5c3a21" stroke-width="3"/><path d="M10 32c0-13 10-22 22-22s22 9 22 22c-4-3-8-3-11 0-4-3-7-3-11 0-4-3-7-3-11 0-3-3-7-3-11 0z" fill="#b91c1c" stroke="'+ink+'" stroke-width="1.8"/><path d="M32 10c-5 6-8 14-8 22M32 10c5 6 8 14 8 22" fill="none" stroke="'+ink+'" stroke-width="1.2"/><line x1="32" y1="7" x2="32" y2="10" stroke="'+ink+'" stroke-width="2.2"/><path d="M20 20c3-4 7-6 11-6" fill="none" stroke="#fecaca" stroke-width="1.5" opacity=".7"/>';
-      if (n === 'กำไลข้อมือ') return '<ellipse cx="32" cy="31" rx="19" ry="13" fill="none" stroke="#b45309" stroke-width="6"/><ellipse cx="32" cy="31" rx="19" ry="13" fill="none" stroke="#fbbf24" stroke-width="3.2"/><ellipse cx="32" cy="31" rx="19" ry="13" fill="none" stroke="'+ink+'" stroke-width="1" stroke-dasharray="3 3"/><rect x="27" y="41" width="10" height="6" rx="2" fill="#f59e0b" stroke="'+ink+'" stroke-width="1.4"/><path d="M18 22l4-2M42 20l4 2" stroke="#fef3c7" stroke-width="1.8"/>';
-      if (n === 'น้ำหอม') return '<rect x="26" y="10" width="12" height="7" rx="2" fill="#d97706" stroke="'+ink+'" stroke-width="1.5"/><rect x="28" y="17" width="8" height="5" fill="#92400e"/><polygon points="20,22 44,22 50,34 45,51 19,51 14,34" fill="#fde68a" stroke="'+ink+'" stroke-width="1.8"/><polygon points="18,34 46,34 43,49 21,49" fill="#d97706" opacity=".65"/><path d="M22 25l4 20M41 25l-2 10" stroke="#fff" stroke-width="1.8" opacity=".7"/>';
-      if (n === 'กาว') return '<g transform="rotate(-28 32 32)"><polygon points="24,14 40,14 42,46 22,46" fill="#fef08a" stroke="'+ink+'" stroke-width="1.7"/><rect x="24" y="28" width="16" height="10" fill="#2563eb"/><polygon points="28,14 36,14 34,6 30,6" fill="#ea580c" stroke="'+ink+'" stroke-width="1.4"/><rect x="21" y="46" width="22" height="5" rx="1" fill="#64748b" stroke="'+ink+'" stroke-width="1.4"/></g><path d="M46 18c2 3 4 5 0 7-4-2-2-4 0-7z" fill="#e2e8f0" stroke="'+ink+'" stroke-width="1"/>';
-      if (n === 'บัตรรถไฟ') return '<g transform="rotate(-10 32 32)"><rect x="8" y="18" width="48" height="28" rx="4" fill="#0f766e" stroke="'+ink+'" stroke-width="1.8"/><rect x="8" y="24" width="48" height="8" fill="#fbbf24"/><circle cx="20" cy="37" r="4" fill="#fff"/><path d="M18 37h4M20 35l2 2-2 2" fill="none" stroke="#0f766e" stroke-width="1.4"/><rect x="28" y="34" width="20" height="3" rx="1" fill="#ccfbf1"/><rect x="28" y="39" width="12" height="2.5" rx="1" fill="#99f6e4"/></g>';
-      if (n === 'กระดูก') return '<g transform="rotate(-25 32 32)"><path d="M16 26c-4-4-9 1-5 6-4 5 1 10 6 6l26 0c5 4 10-1 6-6 4-5-1-10-6-6z" fill="#f5f0e1" stroke="'+ink+'" stroke-width="1.8"/><path d="M18 30h28" stroke="#d6ccb2" stroke-width="2"/></g>';
+      if (n === 'กำไลข้อมือ') return '<ellipse cx="32" cy="31" rx="19" ry="13" fill="none" stroke="#b45309" stroke-width="6"/><ellipse cx="32" cy="31" rx="19" ry="13" fill="none" stroke="#fbbf24" stroke-width="3.2"/><ellipse cx="32" cy="31" rx="19" ry="13" fill="none" stroke="'+ink+'" stroke-width="1" stroke-dasharray="3 3"/><rect x="27" y="41" width="10" height="6" rx="2" fill="#f59e0b" stroke="'+ink+'" stroke-width="1.4"/>';
+      if (n === 'น้ำหอม') return '<rect x="26" y="10" width="12" height="7" rx="2" fill="#d97706" stroke="'+ink+'" stroke-width="1.5"/><rect x="28" y="17" width="8" height="5" fill="#92400e"/><polygon points="20,22 44,22 50,34 45,51 19,51 14,34" fill="#fde68a" stroke="'+ink+'" stroke-width="1.8"/><polygon points="18,34 46,34 43,49 21,49" fill="#d97706" opacity=".65"/>';
+      if (n === 'กาว') return '<g transform="rotate(-28 32 32)"><polygon points="24,14 40,14 42,46 22,46" fill="#fef08a" stroke="'+ink+'" stroke-width="1.7"/><rect x="24" y="28" width="16" height="10" fill="#2563eb"/><polygon points="28,14 36,14 34,6 30,6" fill="#ea580c" stroke="'+ink+'" stroke-width="1.4"/></g>';
+      if (n === 'บัตรรถไฟ') return '<g transform="rotate(-10 32 32)"><rect x="8" y="18" width="48" height="28" rx="4" fill="#0f766e" stroke="'+ink+'" stroke-width="1.8"/><rect x="8" y="24" width="48" height="8" fill="#fbbf24"/><circle cx="20" cy="37" r="4" fill="#fff"/><rect x="28" y="34" width="20" height="3" rx="1" fill="#ccfbf1"/></g>';
+      if (n === 'กระดูก') return '<g transform="rotate(-25 32 32)"><path d="M16 26c-4-4-9 1-5 6-4 5 1 10 6 6l26 0c5 4 10-1 6-6 4-5-1-10-6-6z" fill="#f5f0e1" stroke="'+ink+'" stroke-width="1.8"/></g>';
       if (n === 'ลูกเต๋า') return '<g transform="rotate(-14 23 34)"><rect x="11" y="22" width="23" height="23" rx="4" fill="#fffdf9" stroke="'+ink+'" stroke-width="1.7"/><circle cx="17" cy="28" r="2.1" fill="#dc2626"/><circle cx="22.5" cy="33.5" r="2.1" fill="#dc2626"/><circle cx="28" cy="39" r="2.1" fill="#dc2626"/></g><g transform="rotate(14 42 29)"><rect x="30" y="18" width="23" height="23" rx="4" fill="#991b1b" stroke="'+ink+'" stroke-width="1.7"/><circle cx="36" cy="24" r="1.9" fill="#fff"/><circle cx="47" cy="24" r="1.9" fill="#fff"/><circle cx="36" cy="35" r="1.9" fill="#fff"/><circle cx="47" cy="35" r="1.9" fill="#fff"/></g>';
-      if (n === 'สายไฟ') return '<path d="M16 40c0-16 32-16 32 0s-32 16-32 0z" fill="none" stroke="#1e293b" stroke-width="4.5"/><path d="M19 36c2-11 24-11 26 0" fill="none" stroke="#dc2626" stroke-width="2.5"/><path d="M48 40l6-6" stroke="#1e293b" stroke-width="3"/><path d="M54 34l4-4M54 34l5-1" stroke="#d97706" stroke-width="1.8"/>';
-      if (n === 'ส้อม') return '<g transform="rotate(35 32 32)"><rect x="30" y="28" width="4" height="26" rx="2" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.5"/><path d="M24 12v12c0 4 16 4 16 0V12M29 12v11M35 12v11" fill="none" stroke="#64748b" stroke-width="2.4"/><path d="M24 12v11M40 12v11" stroke="'+ink+'" stroke-width="1.3"/></g>';
-      if (n === 'รองเท้าผ้าใบ') return '<path d="M10 38c6-12 14-14 22-14l6 8c6 2 13 3 16 8v6H10z" fill="#2563eb" stroke="'+ink+'" stroke-width="1.8"/><rect x="10" y="42" width="44" height="6" rx="2" fill="#f8fafc" stroke="'+ink+'" stroke-width="1.5"/><path d="M28 24l6 5M31 28l6 4M35 31l5 3" stroke="#fff" stroke-width="1.8"/><path d="M14 40h8" stroke="#93c5fd" stroke-width="2"/>';
-      if (n === 'ช้อนเงิน') return '<g transform="rotate(35 32 32)"><ellipse cx="32" cy="18" rx="8" ry="11" fill="#e2e8f0" stroke="'+ink+'" stroke-width="1.7"/><rect x="30" y="29" width="4" height="25" rx="2" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.5"/><path d="M28 14c1-3 5-3 6 0" fill="none" stroke="#fff" stroke-width="1.6"/></g>';
-      if (n === 'แสตมป์') return '<g transform="rotate(-8 32 32)"><rect x="14" y="13" width="36" height="38" fill="#fef3c7" stroke="'+ink+'" stroke-width="1.8" stroke-dasharray="3 2"/><rect x="19" y="18" width="26" height="28" fill="#0284c7" stroke="'+ink+'" stroke-width="1.2"/><path d="M22 42V29h6v13M31 42V24h6v18M40 42V32h4v10" fill="#e0f2fe"/><circle cx="44" cy="20" r="7" fill="none" stroke="#dc2626" stroke-width="1.3" opacity=".8"/></g>';
-      if (n === 'แก้วกาแฟ') return '<path d="M44 26h5a5 5 0 010 10h-5" fill="none" stroke="#475569" stroke-width="3.2"/><rect x="16" y="22" width="28" height="28" rx="4" fill="#f1f5f9" stroke="'+ink+'" stroke-width="1.8"/><ellipse cx="30" cy="24" rx="12" ry="3.5" fill="#451a03"/><path d="M24 16c0-4 3-5 3-8M32 16c0-4 3-5 3-8" fill="none" stroke="#94a3b8" stroke-width="1.8"/><rect x="20" y="31" width="16" height="10" rx="2" fill="#b45309" opacity=".3"/>';
+      if (n === 'สายไฟ') return '<path d="M16 40c0-16 32-16 32 0s-32 16-32 0z" fill="none" stroke="#1e293b" stroke-width="4.5"/><path d="M19 36c2-11 24-11 26 0" fill="none" stroke="#dc2626" stroke-width="2.5"/><path d="M48 40l6-6" stroke="#1e293b" stroke-width="3"/>';
+      if (n === 'ส้อม') return '<g transform="rotate(35 32 32)"><rect x="30" y="28" width="4" height="26" rx="2" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.5"/><path d="M24 12v12c0 4 16 4 16 0V12M29 12v11M35 12v11" fill="none" stroke="#64748b" stroke-width="2.4"/></g>';
+      if (n === 'รองเท้าผ้าใบ') return '<path d="M10 38c6-12 14-14 22-14l6 8c6 2 13 3 16 8v6H10z" fill="#2563eb" stroke="'+ink+'" stroke-width="1.8"/><rect x="10" y="42" width="44" height="6" rx="2" fill="#f8fafc" stroke="'+ink+'" stroke-width="1.5"/>';
+      if (n === 'ช้อนเงิน') return '<g transform="rotate(35 32 32)"><ellipse cx="32" cy="18" rx="8" ry="11" fill="#e2e8f0" stroke="'+ink+'" stroke-width="1.7"/><rect x="30" y="29" width="4" height="25" rx="2" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.5"/></g>';
+      if (n === 'แสตมป์') return '<g transform="rotate(-8 32 32)"><rect x="14" y="13" width="36" height="38" fill="#fef3c7" stroke="'+ink+'" stroke-width="1.8" stroke-dasharray="3 2"/><rect x="19" y="18" width="26" height="28" fill="#0284c7" stroke="'+ink+'" stroke-width="1.2"/></g>';
+      if (n === 'แก้วกาแฟ') return '<path d="M44 26h5a5 5 0 010 10h-5" fill="none" stroke="#475569" stroke-width="3.2"/><rect x="16" y="22" width="28" height="28" rx="4" fill="#f1f5f9" stroke="'+ink+'" stroke-width="1.8"/><ellipse cx="30" cy="24" rx="12" ry="3.5" fill="#451a03"/>';
       if (n === 'กุญแจโรงแรม') return '<g transform="rotate(-10 32 32)"><rect x="8" y="18" width="48" height="28" rx="4" fill="#1e293b" stroke="'+ink+'" stroke-width="1.8"/><rect x="8" y="24" width="48" height="6" fill="#d4af37"/><text x="32" y="40" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#f8fafc">1208</text></g>';
-      if (n === 'เชือกฟาง') return '<ellipse cx="32" cy="30" rx="16" ry="11" fill="#d6c096" stroke="'+ink+'" stroke-width="1.8"/><ellipse cx="32" cy="30" rx="6" ry="4" fill="#6b4f2d"/><path d="M16 30v12c0 6 32 6 32 0V30" fill="#b59563" stroke="'+ink+'" stroke-width="1.8"/><path d="M18 35c10 4 18 4 28 0M18 40c10 4 18 4 28 0" fill="none" stroke="#7c5c33" stroke-width="1.4"/><path d="M46 42c6 2 8 6 4 10" fill="none" stroke="#9e7d4c" stroke-width="2.5"/>';
-      if (n === 'ปลอกกระสุน') return '<g transform="rotate(-32 32 32)"><rect x="24" y="14" width="16" height="32" rx="1.5" fill="#d97706" stroke="'+ink+'" stroke-width="1.8"/><rect x="22" y="44" width="20" height="5" rx="1" fill="#b45309" stroke="'+ink+'" stroke-width="1.6"/><rect x="27" y="16" width="3.5" height="26" fill="#fef3c7" opacity=".75"/></g>';
-      if (n === 'แว่นสายตา') return '<path d="M8 29l5-3M56 29l-5-3" stroke="'+ink+'" stroke-width="2.2"/><circle cx="22" cy="32" r="9.5" fill="#e0f2fe" fill-opacity=".65" stroke="'+ink+'" stroke-width="2.4"/><circle cx="42" cy="32" r="9.5" fill="#e0f2fe" fill-opacity=".65" stroke="'+ink+'" stroke-width="2.4"/><path d="M31.5 31h1" stroke="'+ink+'" stroke-width="2.6"/><path d="M17 27l5 5M37 27l5 5" stroke="#fff" stroke-width="1.8"/>';
-      if (n === 'หวี') return '<g transform="rotate(-20 32 32)"><rect x="8" y="20" width="48" height="10" rx="4" fill="#92400e" stroke="'+ink+'" stroke-width="1.7"/><path d="M13 30v14M18 30v14M23 30v14M28 30v14M33 30v14M38 30v14M43 30v14M48 30v14M52 30v14" stroke="#78350f" stroke-width="2.2"/></g>';
-      if (n === 'ผ้าขนหนู') return '<rect x="14" y="20" width="36" height="12" rx="4" fill="#0d9488" stroke="'+ink+'" stroke-width="1.6"/><rect x="14" y="30" width="36" height="12" rx="4" fill="#14b8a6" stroke="'+ink+'" stroke-width="1.6"/><rect x="14" y="40" width="36" height="11" rx="4" fill="#0f766e" stroke="'+ink+'" stroke-width="1.6"/><line x1="20" y1="26" x2="44" y2="26" stroke="#99f6e4" stroke-width="1.3" stroke-dasharray="3 3"/>';
-      if (n === 'แผนที่') return '<polygon points="10,18 25,13 39,18 54,13 54,46 39,51 25,46 10,51" fill="#fef3c7" stroke="'+ink+'" stroke-width="1.7"/><line x1="25" y1="13" x2="25" y2="46" stroke="#d6c293" stroke-width="1.4"/><line x1="39" y1="18" x2="39" y2="51" stroke="#d6c293" stroke-width="1.4"/><path d="M12 36c10-12 24 6 40-10" fill="none" stroke="#0284c7" stroke-width="2.4"/><circle cx="34" cy="28" r="4" fill="#dc2626" stroke="#fff" stroke-width="1.2"/>';
-      if (n === 'ซองชา') return '<path d="M32 8c0 7 10 5 14 14" fill="none" stroke="#7c684b" stroke-width="1.8"/><rect x="40" y="21" width="12" height="9" rx="1.5" fill="#991b1b" stroke="'+ink+'" stroke-width="1.2"/><path d="M18 22h28l4 30H14z" fill="#efe4ce" stroke="'+ink+'" stroke-width="1.7"/><path d="M17 34q15-4 30 0l2 17H15z" fill="#8b5a2b" opacity=".55"/>';
+      if (n === 'เชือกฟาง') return '<ellipse cx="32" cy="30" rx="16" ry="11" fill="#d6c096" stroke="'+ink+'" stroke-width="1.8"/><ellipse cx="32" cy="30" rx="6" ry="4" fill="#6b4f2d"/><path d="M16 30v12c0 6 32 6 32 0V30" fill="#b59563" stroke="'+ink+'" stroke-width="1.8"/>';
+      if (n === 'ปลอกกระสุน') return '<g transform="rotate(-32 32 32)"><rect x="24" y="14" width="16" height="32" rx="1.5" fill="#d97706" stroke="'+ink+'" stroke-width="1.8"/><rect x="22" y="44" width="20" height="5" rx="1" fill="#b45309" stroke="'+ink+'" stroke-width="1.6"/></g>';
+      if (n === 'แว่นสายตา') return '<path d="M8 29l5-3M56 29l-5-3" stroke="'+ink+'" stroke-width="2.2"/><circle cx="22" cy="32" r="9.5" fill="#e0f2fe" fill-opacity=".65" stroke="'+ink+'" stroke-width="2.4"/><circle cx="42" cy="32" r="9.5" fill="#e0f2fe" fill-opacity=".65" stroke="'+ink+'" stroke-width="2.4"/>';
+      if (n === 'หวี') return '<g transform="rotate(-20 32 32)"><rect x="8" y="20" width="48" height="10" rx="4" fill="#92400e" stroke="'+ink+'" stroke-width="1.7"/><path d="M13 30v14M18 30v14M23 30v14M28 30v14M33 30v14M38 30v14M43 30v14M48 30v14" stroke="#78350f" stroke-width="2.2"/></g>';
+      if (n === 'ผ้าขนหนู') return '<rect x="14" y="20" width="36" height="12" rx="4" fill="#0d9488" stroke="'+ink+'" stroke-width="1.6"/><rect x="14" y="30" width="36" height="12" rx="4" fill="#14b8a6" stroke="'+ink+'" stroke-width="1.6"/><rect x="14" y="40" width="36" height="11" rx="4" fill="#0f766e" stroke="'+ink+'" stroke-width="1.6"/>';
+      if (n === 'แผนที่') return '<polygon points="10,18 25,13 39,18 54,13 54,46 39,51 25,46 10,51" fill="#fef3c7" stroke="'+ink+'" stroke-width="1.7"/><path d="M12 36c10-12 24 6 40-10" fill="none" stroke="#0284c7" stroke-width="2.4"/><circle cx="34" cy="28" r="4" fill="#dc2626"/>';
+      if (n === 'ซองชา') return '<path d="M32 8c0 7 10 5 14 14" fill="none" stroke="#7c684b" stroke-width="1.8"/><rect x="40" y="21" width="12" height="9" rx="1.5" fill="#991b1b" stroke="'+ink+'" stroke-width="1.2"/><path d="M18 22h28l4 30H14z" fill="#efe4ce" stroke="'+ink+'" stroke-width="1.7"/>';
       if (n === 'กิ๊บติดผม') return '<g transform="rotate(-24 32 32)"><path d="M12 24h36c6 0 6 8 0 8H14" fill="none" stroke="'+ink+'" stroke-width="3.6"/><path d="M14 40h34c5 0 5 6 0 6H16" fill="none" stroke="#52525b" stroke-width="3"/></g>';
-      if (n === 'ฟิล์มหนัง') return '<g transform="rotate(-12 32 32)"><rect x="6" y="18" width="52" height="28" rx="2" fill="#18181b" stroke="'+ink+'" stroke-width="1.4"/><rect x="10" y="24" width="12" height="16" fill="#e7e5e4"/><rect x="26" y="24" width="12" height="16" fill="#a8a29e"/><rect x="42" y="24" width="12" height="16" fill="#e7e5e4"/><path d="M10 21h44M10 43h44" stroke="#fafaf9" stroke-width="2" stroke-dasharray="3 4"/></g>';
-      if (n === 'แว่นกันแดด') return '<path d="M6 25l6-2M58 25l-6-2" stroke="'+ink+'" stroke-width="2.6"/><path d="M10 23q10-4 20 2q2 10-8 14q-12 0-12-16z" fill="#18181b"/><path d="M54 23q-10-4-20 2q-2 10 8 14q12 0 12-16z" fill="#18181b"/><path d="M14 28l8 8M38 28l8 8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>';
-      if (n === 'ไฟแช็ก') return '<path d="M32 6q9 11 4 17q-4 4-8 0q-5-6 4-17z" fill="#f97316"/><path d="M32 12q5 6 2 10q-2 2-4 0q-3-4 2-10z" fill="#fde047"/><rect x="20" y="30" width="24" height="25" rx="2.5" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.7"/><rect x="26" y="23" width="12" height="7" fill="#475569" stroke="'+ink+'" stroke-width="1.2"/>';
-      if (n === 'กะโหลก') return '<path d="M16 30c0-10 7-18 16-18s16 8 16 18c0 6-3 10-6 13v8H22v-8c-3-3-6-7-6-13z" fill="#f5f0e1" stroke="'+ink+'" stroke-width="1.8"/><circle cx="25" cy="30" r="4" fill="#1c1917"/><circle cx="39" cy="30" r="4" fill="#1c1917"/><path d="M30 39l2-3 2 3z" fill="#1c1917"/>';
+      if (n === 'ฟิล์มหนัง') return '<g transform="rotate(-12 32 32)"><rect x="6" y="18" width="52" height="28" rx="2" fill="#18181b" stroke="'+ink+'" stroke-width="1.4"/><rect x="10" y="24" width="12" height="16" fill="#e7e5e4"/><rect x="26" y="24" width="12" height="16" fill="#a8a29e"/><rect x="42" y="24" width="12" height="16" fill="#e7e5e4"/></g>';
+      if (n === 'แว่นกันแดด') return '<path d="M6 25l6-2M58 25l-6-2" stroke="'+ink+'" stroke-width="2.6"/><path d="M10 23q10-4 20 2q2 10-8 14q-12 0-12-16z" fill="#18181b"/><path d="M54 23q-10-4-20 2q-2 10 8 14q12 0 12-16z" fill="#18181b"/>';
+      if (n === 'ไฟแช็ก') return '<path d="M32 6q9 11 4 17q-4 4-8 0q-5-6 4-17z" fill="#f97316"/><path d="M32 12q5 6 2 10q-2 2-4 0q-3-4 2-10z" fill="#fde047"/><rect x="20" y="30" width="24" height="25" rx="2.5" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.7"/>';
+      if (n === 'กะโหลก') return '<path d="M16 30c0-10 7-18 16-18s16 8 16 18c0 6-3 10-6 13v8H22v-8c-3-3-6-7-6-13z" fill="#f5f0e1" stroke="'+ink+'" stroke-width="1.8"/><circle cx="25" cy="30" r="4" fill="#1c1917"/><circle cx="39" cy="30" r="4" fill="#1c1917"/>';
 
-      // ----- EXPLICIT DETAILED MEANS CARDS -----
-      if (n === 'ปืนไรเฟิล') return '<g transform="rotate(-24 32 32)"><rect x="18" y="24" width="38" height="4" fill="#334155" stroke="'+ink+'" stroke-width="1.3"/><rect x="24" y="19" width="14" height="4" rx="1" fill="#1e293b"/><polygon points="8,36 22,26 26,32 12,42" fill="#78350f" stroke="'+ink+'" stroke-width="1.5"/><rect x="22" y="27" width="14" height="6" rx="1" fill="#92400e" stroke="'+ink+'" stroke-width="1.3"/></g>';
-      if (n === 'ถุงพลาสติก') return '<path d="M22 22v-9c0-4 6-4 6 0v9M36 22v-9c0-4 6-4 6 0v9" fill="none" stroke="#64748b" stroke-width="2.4"/><path d="M18 22q14 4 28 0l4 30q-18 4-36 0z" fill="#e2e8f0" fill-opacity=".82" stroke="'+ink+'" stroke-width="1.6"/><path d="M24 28l-2 16M40 28l2 16" stroke="#94a3b8" stroke-width="1.2"/>';
+      // Unique featured Means cards
+      if (n === 'ปืนไรเฟิล') return '<g transform="rotate(-24 32 32)"><rect x="18" y="24" width="38" height="4" fill="#334155" stroke="'+ink+'" stroke-width="1.3"/><polygon points="8,36 22,26 26,32 12,42" fill="#78350f" stroke="'+ink+'" stroke-width="1.5"/></g>';
+      if (n === 'ถุงพลาสติก') return '<path d="M22 22v-9c0-4 6-4 6 0v9M36 22v-9c0-4 6-4 6 0v9" fill="none" stroke="#64748b" stroke-width="2.4"/><path d="M18 22q14 4 28 0l4 30q-18 4-36 0z" fill="#e2e8f0" stroke="'+ink+'" stroke-width="1.6"/>';
       if (n === 'มีดผ่าตัด') return '<g transform="rotate(-35 32 32)"><rect x="10" y="29" width="28" height="6" rx="1.5" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.4"/><path d="M38 29h14l4 3c-4 4-10 5-18 3z" fill="#f1f5f9" stroke="'+ink+'" stroke-width="1.5"/></g>';
-      if (n === 'สายน้ำเกลือ') return '<line x1="32" y1="6" x2="32" y2="12" stroke="'+ink+'" stroke-width="2"/><rect x="21" y="12" width="22" height="26" rx="6" fill="#e0f2fe" stroke="'+ink+'" stroke-width="1.7"/><rect x="22" y="24" width="20" height="13" rx="4" fill="#38bdf8" opacity=".6"/><path d="M32 38v10c0 6 14 6 14 0v-6" fill="none" stroke="#0284c7" stroke-width="2"/><line x1="25" y1="18" x2="29" y2="18" stroke="'+ink+'" stroke-width="1.2"/><line x1="25" y1="22" x2="29" y2="22" stroke="'+ink+'" stroke-width="1.2"/>';
-      if (n === 'ขาดอาหาร') return '<ellipse cx="30" cy="40" rx="18" ry="10" fill="#f8fafc" stroke="'+ink+'" stroke-width="1.8"/><ellipse cx="30" cy="40" rx="11" ry="6" fill="#e2e8f0"/><path d="M24 37l8 5-4 4" fill="none" stroke="#64748b" stroke-width="1.4"/><polygon points="44,12 56,12 50,24 56,36 44,36 50,24" fill="#fde68a" stroke="'+ink+'" stroke-width="1.4"/>';
-      if (n === 'เนกไท') return '<polygon points="27,10 37,10 35,18 29,18" fill="#1e3a8a" stroke="'+ink+'" stroke-width="1.5"/><polygon points="29,18 35,18 40,46 32,55 24,46" fill="#1d4ed8" stroke="'+ink+'" stroke-width="1.7"/><path d="M27 28l11-4M26 36l13-5M25 44l14-5" stroke="#93c5fd" stroke-width="2"/>';
-      if (n === 'ไฟฟ้าช็อต') return '<polygon points="35,6 18,34 30,34 26,56 46,26 33,26" fill="#facc15" stroke="'+ink+'" stroke-width="1.8"/><path d="M12 18l5 4M52 16l-5 5" stroke="#0284c7" stroke-width="2.4"/>';
-      if (n === 'มีดโกน') return '<g transform="rotate(-18 32 32)"><rect x="12" y="21" width="40" height="22" rx="2" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.8"/><rect x="18" y="30" width="28" height="4" rx="1" fill="#475569"/><path d="M14 23h36M14 41h36" stroke="#f8fafc" stroke-width="1.8"/></g>';
-      if (n === 'ก๊าซธรรมชาติ') return '<rect x="20" y="20" width="24" height="32" rx="8" fill="#0284c7" stroke="'+ink+'" stroke-width="1.8"/><rect x="27" y="13" width="10" height="7" fill="#d97706" stroke="'+ink+'" stroke-width="1.4"/><line x1="25" y1="12" x2="39" y2="12" stroke="#b45309" stroke-width="2.6"/><circle cx="48" cy="15" r="4" fill="#cbd5e1" opacity=".8"/><circle cx="52" cy="10" r="3" fill="#e2e8f0" opacity=".8"/>';
-      if (n === 'มีดสั้น') return '<g transform="rotate(-35 32 32)"><path d="M26 32l28-14-12 20-16-2z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.7"/><rect x="21" y="24" width="5" height="16" rx="1.5" fill="#ca8a04" stroke="'+ink+'" stroke-width="1.4"/><rect x="10" y="29" width="11" height="6" rx="2" fill="#451a03" stroke="'+ink+'" stroke-width="1.4"/></g>';
-      if (n === 'พิษแมงป่อง') return '<path d="M22 44c0-14 14-18 14-28 0-6 8-6 8 0 0 12-10 18-10 28" fill="none" stroke="#18181b" stroke-width="4.5"/><circle cx="38" cy="12" r="2.5" fill="#22c55e"/><ellipse cx="22" cy="42" rx="8" ry="6" fill="#27272a" stroke="'+ink+'" stroke-width="1.4"/><path d="M44 26h10l2 18a4 4 0 01-4 5h-6a4 4 0 01-4-5z" fill="#86efac" stroke="'+ink+'" stroke-width="1.4"/>';
-      if (n === 'ผลักตกน้ำ') return '<rect x="6" y="32" width="52" height="22" rx="4" fill="#0369a1"/><path d="M6 34c8-6 16 6 26 0s18 6 26 0" fill="none" stroke="#bae6fd" stroke-width="2.5"/><path d="M28 34V18M24 22l4-6 4 6M36 28v-8" stroke="#f5d0a9" stroke-width="3.2"/><circle cx="20" cy="26" r="2.2" fill="#e0f2fe"/><circle cx="42" cy="24" r="1.8" fill="#e0f2fe"/>';
-      if (n === 'ลวด') return '<rect x="10" y="24" width="6" height="16" rx="2" fill="#78350f" stroke="'+ink+'" stroke-width="1.5"/><rect x="48" y="24" width="6" height="16" rx="2" fill="#78350f" stroke="'+ink+'" stroke-width="1.5"/><path d="M16 32c8 6 24-6 32 0" fill="none" stroke="#475569" stroke-width="2"/><path d="M16 32c8-4 24 4 32 0" fill="none" stroke="#cbd5e1" stroke-width="1"/>';
-      if (n === 'ไม้เทนนิส') return '<g transform="rotate(-30 32 32)"><ellipse cx="32" cy="22" rx="13" ry="16" fill="#f1f5f9" stroke="#15803d" stroke-width="3.6"/><path d="M22 14h20M20 22h24M22 30h20M26 8v28M32 6v32M38 8v28" stroke="#94a3b8" stroke-width="1"/><rect x="29" y="38" width="6" height="18" rx="1.5" fill="#18181b" stroke="'+ink+'" stroke-width="1.4"/></g>';
-      if (n === 'ก๊าซคาร์บอน') return '<rect x="10" y="36" width="22" height="10" rx="2" fill="#475569" stroke="'+ink+'" stroke-width="1.6"/><circle cx="40" cy="30" r="8" fill="#64748b" opacity=".8"/><circle cx="48" cy="22" r="9" fill="#94a3b8" opacity=".75"/><circle cx="38" cy="20" r="6" fill="#cbd5e1" opacity=".8"/>';
-      if (n === 'รถยนต์ชน') return '<rect x="14" y="26" width="36" height="16" rx="5" fill="#dc2626" stroke="'+ink+'" stroke-width="1.8"/><polygon points="20,26 25,18 39,18 44,26" fill="#bae6fd" stroke="'+ink+'" stroke-width="1.5"/><circle cx="22" cy="34" r="3.5" fill="#fef08a"/><circle cx="42" cy="34" r="3.5" fill="#fef08a"/><rect x="16" y="42" width="7" height="5" rx="1" fill="#18181b"/><rect x="41" y="42" width="7" height="5" rx="1" fill="#18181b"/>';
-      if (n === 'ประแจ') return '<g transform="rotate(-35 32 32)"><rect x="14" y="28" width="34" height="8" rx="3" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.6"/><circle cx="48" cy="32" r="9" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.6"/><rect x="48" y="28" width="9" height="8" fill="#f9fbff"/></g>';
+      if (n === 'สายน้ำเกลือ') return '<rect x="21" y="12" width="22" height="26" rx="6" fill="#e0f2fe" stroke="'+ink+'" stroke-width="1.7"/><rect x="22" y="24" width="20" height="13" rx="4" fill="#38bdf8" opacity=".6"/><path d="M32 38v10c0 6 14 6 14 0v-6" fill="none" stroke="#0284c7" stroke-width="2"/>';
+      if (n === 'ขาดอาหาร') return '<ellipse cx="30" cy="40" rx="18" ry="10" fill="#f8fafc" stroke="'+ink+'" stroke-width="1.8"/><polygon points="44,12 56,12 50,24 56,36 44,36 50,24" fill="#fde68a" stroke="'+ink+'" stroke-width="1.4"/>';
+      if (n === 'เนกไท') return '<polygon points="27,10 37,10 35,18 29,18" fill="#1e3a8a" stroke="'+ink+'" stroke-width="1.5"/><polygon points="29,18 35,18 40,46 32,55 24,46" fill="#1d4ed8" stroke="'+ink+'" stroke-width="1.7"/>';
+      if (n === 'ไฟฟ้าช็อต') return '<polygon points="35,6 18,34 30,34 26,56 46,26 33,26" fill="#facc15" stroke="'+ink+'" stroke-width="1.8"/>';
+      if (n === 'มีดโกน') return '<g transform="rotate(-18 32 32)"><rect x="12" y="21" width="40" height="22" rx="2" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.8"/><rect x="18" y="30" width="28" height="4" rx="1" fill="#475569"/></g>';
+      if (n === 'ก๊าซธรรมชาติ') return '<rect x="20" y="20" width="24" height="32" rx="8" fill="#0284c7" stroke="'+ink+'" stroke-width="1.8"/><rect x="27" y="13" width="10" height="7" fill="#d97706" stroke="'+ink+'" stroke-width="1.4"/>';
+      if (n === 'มีดสั้น') return '<g transform="rotate(-35 32 32)"><path d="M26 32l28-14-12 20-16-2z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.7"/><rect x="10" y="29" width="11" height="6" rx="2" fill="#451a03" stroke="'+ink+'" stroke-width="1.4"/></g>';
+      if (n === 'พิษแมงป่อง') return '<path d="M22 44c0-14 14-18 14-28 0-6 8-6 8 0 0 12-10 18-10 28" fill="none" stroke="#18181b" stroke-width="4.5"/><path d="M44 26h10l2 18a4 4 0 01-4 5h-6a4 4 0 01-4-5z" fill="#86efac" stroke="'+ink+'" stroke-width="1.4"/>';
+      if (n === 'ผลักตกน้ำ') return '<rect x="6" y="32" width="52" height="22" rx="4" fill="#0369a1"/><path d="M6 34c8-6 16 6 26 0s18 6 26 0" fill="none" stroke="#bae6fd" stroke-width="2.5"/><path d="M28 34V18M24 22l4-6 4 6" stroke="#f5d0a9" stroke-width="3.2"/>';
+      if (n === 'ลวด') return '<rect x="10" y="24" width="6" height="16" rx="2" fill="#78350f" stroke="'+ink+'" stroke-width="1.5"/><rect x="48" y="24" width="6" height="16" rx="2" fill="#78350f" stroke="'+ink+'" stroke-width="1.5"/><path d="M16 32c8 6 24-6 32 0" fill="none" stroke="#475569" stroke-width="2"/>';
+      if (n === 'ไม้เทนนิส') return '<g transform="rotate(-30 32 32)"><ellipse cx="32" cy="22" rx="13" ry="16" fill="#f1f5f9" stroke="#15803d" stroke-width="3.6"/><rect x="29" y="38" width="6" height="18" rx="1.5" fill="#18181b"/></g>';
+      if (n === 'ก๊าซคาร์บอน') return '<rect x="10" y="36" width="22" height="10" rx="2" fill="#475569" stroke="'+ink+'" stroke-width="1.6"/><circle cx="42" cy="28" r="9" fill="#94a3b8" opacity=".8"/><circle cx="50" cy="18" r="7" fill="#cbd5e1" opacity=".8"/>';
+      if (n === 'รถยนต์ชน') return '<rect x="14" y="26" width="36" height="16" rx="5" fill="#dc2626" stroke="'+ink+'" stroke-width="1.8"/><polygon points="20,26 25,18 39,18 44,26" fill="#bae6fd"/>';
+      if (n === 'ประแจ') return '<g transform="rotate(-35 32 32)"><rect x="14" y="28" width="34" height="8" rx="3" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.6"/><circle cx="48" cy="32" r="9" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.6"/></g>';
       if (n === 'เคียว') return '<path d="M22 48L36 22" stroke="#78350f" stroke-width="5"/><path d="M36 22c-6-12-22-10-22 4 8-4 14-2 22-4z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.7"/>';
-      if (n === 'ผ้าขนหนูชุบน้ำ') return '<rect x="14" y="18" width="36" height="22" rx="5" fill="#38bdf8" stroke="'+ink+'" stroke-width="1.7"/><path d="M24 44c2 3 4 5 0 7-4-2-2-4 0-7zM38 42c2 3 4 5 0 7-4-2-2-4 0-7z" fill="#0284c7"/><ellipse cx="32" cy="52" rx="16" ry="3" fill="#7dd3fc" opacity=".7"/>';
-      if (n === 'สเปรย์พริกไทย') return '<rect x="24" y="20" width="16" height="32" rx="3" fill="#dc2626" stroke="'+ink+'" stroke-width="1.7"/><rect x="26" y="14" width="12" height="6" fill="#18181b"/><rect x="24" y="28" width="16" height="10" fill="#fef08a"/><circle cx="46" cy="14" r="2" fill="#f97316"/><circle cx="52" cy="10" r="2.5" fill="#fb923c"/><circle cx="51" cy="18" r="2" fill="#ef4444"/>';
-      if (n === 'ขวาน') return '<path d="M12 54L48 12" stroke="#78350f" stroke-width="5.5"/><path d="M30 12c8 6 15 9 24 8l-10 17c-7-5-13-10-19-17z" fill="#64748b" stroke="'+ink+'" stroke-width="1.8"/><path d="M44 37l10-17" stroke="#f8fafc" stroke-width="2.2"/>';
-      if (n === 'มีดทำครัว') return '<path d="M22 38l30-28c4 8-2 20-18 32z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.8"/><path d="M22 38L10 50l5 5 12-12z" fill="#292524" stroke="'+ink+'" stroke-width="1.2"/>';
-      if (n === 'ดาบปลายปืน') return '<path d="M24 34L54 8l-4 10-22 22z" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.7"/><path d="M19 31l12 12" stroke="#334155" stroke-width="3.2"/><path d="M22 37L10 49l4 4 12-12z" fill="#44403c"/>';
-      if (n === 'ไม้เบสบอล') return '<path d="M10 52l6-6 28-35c5-3 11 3 8 8L18 50z" fill="#ca8a04" stroke="'+ink+'" stroke-width="1.6"/><path d="M10 52l10-10 3 3-10 10z" fill="#18181b"/>';
-      if (n === 'ไม้กอล์ฟ') return '<line x1="16" y1="10" x2="40" y2="48" stroke="#94a3b8" stroke-width="3.2"/><line x1="16" y1="10" x2="22" y2="20" stroke="#18181b" stroke-width="5"/><path d="M39 47l13-3 2 8-14 1z" fill="#475569" stroke="'+ink+'" stroke-width="1.3"/>';
+      if (n === 'ผ้าขนหนูชุบน้ำ') return '<rect x="14" y="18" width="36" height="22" rx="5" fill="#38bdf8" stroke="'+ink+'" stroke-width="1.7"/><path d="M24 44c2 3 4 5 0 7-4-2-2-4 0-7z" fill="#0284c7"/>';
+      if (n === 'สเปรย์พริกไทย') return '<rect x="24" y="20" width="16" height="32" rx="3" fill="#dc2626" stroke="'+ink+'" stroke-width="1.7"/><rect x="26" y="14" width="12" height="6" fill="#18181b"/><rect x="24" y="28" width="16" height="10" fill="#fef08a"/>';
+      if (n === 'ขวาน') return '<path d="M12 54L48 12" stroke="#78350f" stroke-width="5.5"/><path d="M30 12c8 6 15 9 24 8l-10 17c-7-5-13-10-19-17z" fill="#64748b" stroke="'+ink+'" stroke-width="1.8"/>';
+      if (n === 'มีดทำครัว') return '<path d="M22 38l30-28c4 8-2 20-18 32z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.8"/><path d="M22 38L10 50l5 5 12-12z" fill="#292524"/>';
+      if (n === 'ดาบปลายปืน') return '<path d="M24 34L54 8l-4 10-22 22z" fill="#94a3b8" stroke="'+ink+'" stroke-width="1.7"/><path d="M22 37L10 49l4 4 12-12z" fill="#44403c"/>';
+      if (n === 'ไม้เบสบอล') return '<path d="M10 52l6-6 28-35c5-3 11 3 8 8L18 50z" fill="#ca8a04" stroke="'+ink+'" stroke-width="1.6"/>';
+      if (n === 'ไม้กอล์ฟ') return '<line x1="16" y1="10" x2="40" y2="48" stroke="#94a3b8" stroke-width="3.2"/><path d="M39 47l13-3 2 8-14 1z" fill="#475569"/>';
       if (n === 'แท่งเหล็ก') return '<path d="M12 50L50 12" stroke="#475569" stroke-width="7"/><path d="M12 50L50 12" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>';
-      if (n === 'ควันพิษ') return '<rect x="24" y="40" width="16" height="14" rx="2" fill="#3f3f46" stroke="'+ink+'" stroke-width="1.4"/><path d="M22 38q-10-8 0-16q-4-10 8-10q6-6 14 2q10 4 2 14q4 8-6 10z" fill="#65a30d" opacity=".78" stroke="'+ink+'" stroke-width="1.2"/>';
+      if (n === 'ควันพิษ') return '<rect x="24" y="40" width="16" height="14" rx="2" fill="#3f3f46"/><path d="M22 38q-10-8 0-16q-4-10 8-10q6-6 14 2q10 4 2 14q4 8-6 10z" fill="#65a30d" opacity=".8"/>';
 
-      // ----- CATEGORY-BASED ILLUSTRATED FALLBACKS (NO TEXT PLACEHOLDERS!) -----
+      // Category-tailored multi-layer fallback
       var meta = cardMeta(type, n);
       var tags = meta.tags || [];
-      if (tags.indexOf('gun') >= 0) return '<path d="M10 24h36l6 4v6h-8l-4 6h-8l-4 14H18l4-18H10z" fill="#334155" stroke="'+ink+'" stroke-width="1.8"/><rect x="14" y="27" width="18" height="3" fill="#64748b"/>';
-      if (tags.indexOf('sharp') >= 0 || tags.indexOf('cut') >= 0 || tags.indexOf('stab') >= 0) return '<g transform="rotate(-35 32 32)"><path d="M24 28h28l6 4-6 4H24z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.7"/><rect x="10" y="27" width="14" height="10" rx="2" fill="#7c2d12" stroke="'+ink+'" stroke-width="1.5"/></g>';
+      if (tags.indexOf('gun') >= 0) return '<path d="M10 24h36l6 4v6h-8l-4 6h-8l-4 14H18l4-18H10z" fill="#334155" stroke="'+ink+'" stroke-width="1.8"/>';
+      if (tags.indexOf('sharp') >= 0 || tags.indexOf('cut') >= 0 || tags.indexOf('stab') >= 0) return '<g transform="rotate(-35 32 32)"><path d="M24 28h28l6 4-6 4H24z" fill="#cbd5e1" stroke="'+ink+'" stroke-width="1.7"/><rect x="10" y="27" width="14" height="10" rx="2" fill="#7c2d12"/></g>';
       if (tags.indexOf('poison') >= 0 || tags.indexOf('chemical') >= 0 || tags.indexOf('medicine') >= 0 || tags.indexOf('drink') >= 0) return '<path d="M24 12h16v10l10 24a5 5 0 01-5 7H19a5 5 0 01-5-7l10-24z" fill="#a7f3d0" stroke="'+ink+'" stroke-width="1.7"/><path d="M19 38h26l5 11H14z" fill="#10b981" opacity=".7"/>';
-      if (tags.indexOf('blunt') >= 0 || tags.indexOf('heavy') >= 0) return '<g transform="rotate(-30 32 32)"><rect x="29" y="16" width="6" height="38" rx="2" fill="#92400e" stroke="'+ink+'" stroke-width="1.5"/><rect x="18" y="10" width="28" height="12" rx="3" fill="#475569" stroke="'+ink+'" stroke-width="1.7"/></g>';
-      if (tags.indexOf('paper') >= 0 || tags.indexOf('secret') >= 0 || tags.indexOf('work') >= 0) return '<rect x="14" y="12" width="36" height="40" rx="2" fill="#fef3c7" stroke="'+ink+'" stroke-width="1.7"/><line x1="20" y1="22" x2="44" y2="22" stroke="#92400e" stroke-width="2"/><line x1="20" y1="30" x2="44" y2="30" stroke="#b45309" stroke-width="1.6"/><line x1="20" y1="38" x2="36" y2="38" stroke="#b45309" stroke-width="1.6"/>';
+      if (tags.indexOf('blunt') >= 0 || tags.indexOf('heavy') >= 0) return '<g transform="rotate(-30 32 32)"><rect x="29" y="16" width="6" height="38" rx="2" fill="#92400e"/><rect x="18" y="10" width="28" height="12" rx="3" fill="#475569" stroke="'+ink+'" stroke-width="1.7"/></g>';
+      if (tags.indexOf('paper') >= 0 || tags.indexOf('secret') >= 0 || tags.indexOf('work') >= 0) return '<rect x="14" y="12" width="36" height="40" rx="2" fill="#fef3c7" stroke="'+ink+'" stroke-width="1.7"/><line x1="20" y1="22" x2="44" y2="22" stroke="#92400e" stroke-width="2"/><line x1="20" y1="30" x2="44" y2="30" stroke="#b45309" stroke-width="1.6"/>';
       if (tags.indexOf('fire') >= 0 || tags.indexOf('burn') >= 0 || tags.indexOf('boom') >= 0) return '<path d="M32 10c10 12 18 20 12 34-4 8-20 8-24 0-6-14 2-22 12-34z" fill="#ea580c" stroke="'+ink+'" stroke-width="1.6"/><path d="M32 22c5 7 8 12 5 19-2 4-8 4-10 0-3-7 0-12 5-19z" fill="#fde047"/>';
       if (tags.indexOf('jewelry') >= 0 || tags.indexOf('metal') >= 0 || tags.indexOf('money') >= 0) return '<circle cx="32" cy="34" r="15" fill="#fbbf24" stroke="'+ink+'" stroke-width="1.8"/><circle cx="32" cy="34" r="10" fill="#fde68a" stroke="#b45309" stroke-width="1.3"/>';
       if (tags.indexOf('cloth') >= 0 || tags.indexOf('personal') >= 0) return '<path d="M22 14l10 6 10-6 10 8-6 10-4-4v24H22V28l-4 4-6-10z" fill="#3b82f6" stroke="'+ink+'" stroke-width="1.7"/>';
       if (tags.indexOf('rope') >= 0 || tags.indexOf('neck') >= 0 || tags.indexOf('bind') >= 0) return '<ellipse cx="32" cy="28" rx="14" ry="16" fill="none" stroke="#92400e" stroke-width="5"/><line x1="32" y1="44" x2="32" y2="54" stroke="#92400e" stroke-width="5"/>';
-      if (tags.indexOf('tech') >= 0 || tags.indexOf('electric') >= 0) return '<rect x="18" y="10" width="28" height="44" rx="4" fill="#1e293b" stroke="'+ink+'" stroke-width="1.8"/><rect x="22" y="16" width="20" height="30" fill="#38bdf8" opacity=".6"/><circle cx="32" cy="50" r="2" fill="#e2e8f0"/>';
-      // Default clean forensic tag seal (never 2 Thai letters)
-      return '<path d="M18 14h22l12 18-12 18H18a4 4 0 01-4-4V18a4 4 0 014-4z" fill="'+(type==='clue'?'#fecaca':'#bfdbfe')+'" stroke="'+ink+'" stroke-width="1.8"/><circle cx="42" cy="32" r="3" fill="#fff" stroke="'+ink+'" stroke-width="1.4"/><line x1="20" y1="26" x2="34" y2="26" stroke="'+ink+'" stroke-width="2"/><line x1="20" y1="34" x2="32" y2="34" stroke="'+ink+'" stroke-width="1.6"/>';
+      if (tags.indexOf('tech') >= 0 || tags.indexOf('electric') >= 0) return '<rect x="18" y="10" width="28" height="44" rx="4" fill="#1e293b" stroke="'+ink+'" stroke-width="1.8"/><rect x="22" y="16" width="20" height="30" fill="#38bdf8" opacity=".6"/>';
+      return '<path d="M18 14h22l12 18-12 18H18a4 4 0 01-4-4V18a4 4 0 014-4z" fill="'+(type==='clue'?'#fecaca':'#bfdbfe')+'" stroke="'+ink+'" stroke-width="1.8"/><circle cx="42" cy="32" r="3" fill="#fff" stroke="'+ink+'" stroke-width="1.4"/>';
     }
 
     function renderCard(type, name, opts) {
@@ -901,7 +1539,6 @@
       var safeN = name.replace(/'/g, "\\'");
       var ownerAttr = opts.ownerId ? "'" + opts.ownerId + "'" : 'null';
       var click = opts.onClick || ('onCardClick(\'' + type + '\',\'' + safeN + '\',' + ownerAttr + ')');
-
       return '<div class="' + cls + '" onclick="' + click + '">' +
         (mark === 'pin' ? '<span class="pin-dot">★</span>' : '') +
         (opts.isSolution ? '<span class="sol-ribbon">🎯 คดีจริง</span>' : '') +
@@ -913,60 +1550,8 @@
       '</div>';
     }
 
-    // ===== SYNC LAYER =====
-    function updateConnUI(online) {
-      var dot = document.getElementById('conn-dot');
-      var txt = document.getElementById('conn-txt');
-      if (!dot || !txt) return;
-      dot.className = 'w-1.5 h-1.5 rounded-full ' + (online ? 'bg-emerald-400' : 'bg-amber-400');
-      txt.textContent = online ? 'ออนไลน์' : 'โลคอล';
-    }
-
-    function persistRoom(r, pushCloud) {
-      if (!r) return;
-      r.rev = (r.rev || 0) + 1;
-      r.updatedAt = Date.now();
-      state.room = r;
-      try {
-        localStorage.setItem(STORAGE_ROOM + r.code, JSON.stringify(r));
-        if (bc) bc.postMessage({ type: 'room', code: r.code, data: r });
-      } catch (e) {}
-      if (pushCloud !== false && cloudReady && cloudDb && state.mode === 'online') {
-        try {
-          cloudDb.collection('artifacts').doc('cs-files-hk').collection('public').doc('data').collection('r_' + r.code).doc('state').set(r);
-        } catch (e) {}
-      }
-      render();
-      checkEventPopup(r);
-    }
-
-    function loadLocalRoom(code) {
-      try { var raw = localStorage.getItem(STORAGE_ROOM + code); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
-    }
-
-    if (bc) {
-      bc.onmessage = function (ev) {
-        var d = ev.data;
-        if (!d || !state.roomCode || d.code !== state.roomCode) return;
-        if (d.type === 'room' && d.data) {
-          if (state.room && (d.data.rev || 0) <= (state.room.rev || 0)) return;
-          state.room = d.data;
-          state.screen = d.data.phase === 'lobby' ? 'lobby' : 'game';
-          render();
-          checkEventPopup(d.data);
-        } else if (d.type === 'chat' && d.msg) {
-          if (!state.chats.some(function (x) { return x.id === d.msg.id; })) {
-            state.chats.push(d.msg);
-            if (!state.drawerOpen) state.unreadChat++;
-            updateChatUI();
-            updateChatBadge();
-          }
-        }
-      };
-    }
-
+    // ===== BOT AI & TIMERS =====
     function clearTimers() { if (botTimer) { clearTimeout(botTimer); botTimer = null; } }
-
     function startTickLoop() {
       if (tickHandle) clearInterval(tickHandle);
       tickHandle = setInterval(function () {
@@ -979,7 +1564,6 @@
       }, 500);
     }
 
-    // ===== BOT AI =====
     function pickSmartOpt(tile, clue, means) {
       var tags = cardMeta('clue', clue).tags.concat(cardMeta('means', means).tags);
       if (tile.id === 'cod' && tile.optTags) {
@@ -998,29 +1582,29 @@
       clearTimers();
       var r = state.room;
       if (!r || r.phase === 'lobby' || r.phase === 'gameover') return;
-      if (state.mode === 'online' && state.playerId !== r.hostId) return;
+      if (!isAuthoritativeHost()) return;
 
       if (r.phase === 'crime_select') {
         var m = r.players.find(function (p) { return p.role === 'murderer'; });
-        if (m && m.isBot) botTimer = setTimeout(function () { confirmCrime(m.clues[0], m.means[0]); }, 800);
+        if (m && m.isBot) botTimer = setTimeout(function () { confirmCrime(m.clues[0], m.means[0], m.id); }, 800);
         return;
       }
       if (r.phase === 'witness_reveal') {
         var w = r.players.find(function (p) { return p.role === 'witness'; });
-        if (w && w.isBot) botTimer = setTimeout(function () { witnessDone(); }, 750);
+        if (w && w.isBot) botTimer = setTimeout(function () { witnessDone(w.id); }, 750);
         return;
       }
       var fs = r.players.find(function (p) { return p.role === 'forensic'; });
       if (fs && fs.isBot) {
         if (r.phase === 'round1_collect') {
           if (!r.locSelected) {
-            botTimer = setTimeout(function () { chooseLoc(LOCATION_TILES[Math.floor(Math.random() * LOCATION_TILES.length)].id); }, 700);
+            botTimer = setTimeout(function () { chooseLoc(LOCATION_TILES[Math.floor(Math.random() * LOCATION_TILES.length)].id, fs.id); }, 700);
             return;
           }
           if (r.bulletOrder.length < 6) {
             var next = r.activeTiles.find(function (t) { return r.bulletPositions[t.id] === undefined; });
             if (next) {
-              botTimer = setTimeout(function () { placeBulletCore(next.id, pickSmartOpt(next, r.solution.clue, r.solution.means), true); }, 850);
+              botTimer = setTimeout(function () { placeBulletCore(next.id, pickSmartOpt(next, r.solution.clue, r.solution.means), true, fs.id); }, 850);
               return;
             }
           }
@@ -1028,14 +1612,14 @@
         if ((r.phase === 'round2_replace' || r.phase === 'round3_replace') && !r.newlyAddedTileId) {
           var gens = r.activeTiles.filter(function (t) { return t.type === 'gen'; });
           if (gens.length) {
-            botTimer = setTimeout(function () { replaceTileCore(gens[Math.floor(Math.random() * gens.length)].id, true); }, 950);
+            botTimer = setTimeout(function () { replaceTileCore(gens[Math.floor(Math.random() * gens.length)].id, true, fs.id); }, 950);
             return;
           }
         }
         if ((r.phase === 'round2_replace' || r.phase === 'round3_replace') && r.newlyAddedTileId) {
           var nt = r.activeTiles.find(function (t) { return t.id === r.newlyAddedTileId; });
           if (nt) {
-            botTimer = setTimeout(function () { placeBulletCore(nt.id, pickSmartOpt(nt, r.solution.clue, r.solution.means), true); }, 900);
+            botTimer = setTimeout(function () { placeBulletCore(nt.id, pickSmartOpt(nt, r.solution.clue, r.solution.means), true, fs.id); }, 900);
             return;
           }
         }
@@ -1053,7 +1637,7 @@
             if (sp.role === 'investigator' && sp.badge && r.round >= 2 && Math.random() < 0.25 && r.solution && r.solution.ownerId !== sp.id) {
               if (Math.random() < 0.45) { executeSolve(sp.id, r.solution.ownerId, r.solution.clue, r.solution.means); return; }
             }
-            nextPresenter();
+            nextPresenter(sp.id);
           }, 1500);
         }
       }
@@ -1062,7 +1646,7 @@
         if (mur && mur.isBot) {
           botTimer = setTimeout(function () {
             var cands = r.players.filter(function (p) { return p.role !== 'forensic' && p.role !== 'murderer' && p.role !== 'accomplice'; });
-            if (cands.length) submitReversal(cands[Math.floor(Math.random() * cands.length)].id);
+            if (cands.length) submitReversal(cands[Math.floor(Math.random() * cands.length)].id, mur.id);
           }, 1400);
         }
       }
@@ -1075,8 +1659,13 @@
       if (state.chats.length > 80) state.chats = state.chats.slice(-80);
       try {
         localStorage.setItem(STORAGE_CHAT + state.room.code, JSON.stringify(state.chats));
-        if (bc) bc.postMessage({ type: 'chat', code: state.room.code, msg: msg });
+        if (bc && state.mode !== 'online') bc.postMessage({ type: 'chat', code: state.room.code, msg: msg });
       } catch (e) {}
+      if (fbModeActive && fbDb && state.mode === 'online') {
+        try { fbDb.collection('rooms').doc(state.room.code).collection('chats').add(msg); } catch (e) {}
+      } else if (state.mode === 'online' && isAuthoritativeHost()) {
+        broadcastP2PChat(msg);
+      }
       if (!state.drawerOpen) state.unreadChat++;
       updateChatUI();
       updateChatBadge();
@@ -1109,7 +1698,7 @@
 
     window.createRoom = function (mode) {
       var nmEl = document.getElementById('inp-name');
-      var name = (nmEl && nmEl.value.trim()) || (mode === 'solo' ? 'คุณ (นักสืบ)' : 'ผู้เล่น 1');
+      var name = (nmEl && nmEl.value.trim()) || (mode === 'solo' ? 'คุณ (นักสืบ)' : 'หัวโต๊ะ (Host)');
       var code = 'HK-' + Math.floor(1000 + Math.random() * 9000);
       state.mode = mode; state.roomCode = code; state.playerName = name; state.chats = []; state.unreadChat = 0;
       var players = [{ id: state.playerId, name: name, avatar: state.playerAvatar, isBot: false, role: null, badge: true, freeSolve: false, clues: [], means: [] }];
@@ -1131,49 +1720,78 @@
       state.screen = 'lobby';
       playSfx('card');
       persistRoom(r);
+      if (mode === 'online') {
+        if (fbModeActive) subscribeFirebaseRoom(code);
+        else startHostP2P(code);
+      }
     };
 
     window.joinRoom = function () {
-      var codeRaw = (document.getElementById('inp-join').value || '').trim().toUpperCase();
+      var codeRaw = (document.getElementById('inp-join').value || '').trim();
       var name = (document.getElementById('inp-name').value || '').trim() || 'นักสืบ';
-      if (!codeRaw) { showToast('กรุณากรอกรหัสห้อง', 'warn'); return; }
-      var code = codeRaw.indexOf('HK-') === 0 ? codeRaw : 'HK-' + codeRaw.replace(/[^0-9]/g,'');
-      var ex = loadLocalRoom(code);
-      if (!ex) { showToast('ไม่พบห้อง ' + code + ' (ลองสร้างห้องใหม่ได้เลย)', 'err'); return; }
-      if (!ex.players.some(function (p) { return p.id === state.playerId; })) {
-        if (ex.players.length >= 12) { showToast('ห้องเต็มแล้ว (สูงสุด 12 คน)', 'err'); return; }
-        ex.players.push({ id: state.playerId, name: name, avatar: state.playerAvatar, isBot: false, role: null, badge: true, freeSolve: false, clues: [], means: [] });
-        ex.logs.push(name + ' เข้าร่วมโต๊ะสืบสวน');
+      var code = normalizeRoomCode(codeRaw);
+      if (!code) { showToast('กรุณากรอกรหัสห้อง 4 หลัก เช่น HK-7304 หรือ 7304', 'warn'); return; }
+      state.playerName = name;
+
+      // Custom Firebase mode
+      if (fbModeActive && fbDb) {
+        setNetStatus('connecting', 'กำลังค้นหาห้องใน Firebase...');
+        fbDb.collection('rooms').doc(code).get().then(function (doc) {
+          if (!doc.exists) { showToast('ไม่พบห้อง ' + code + ' บน Firebase', 'err'); setNetStatus('firebase', 'ไม่พบห้อง'); return; }
+          var ex = doc.data();
+          if (!ex.players.some(function (p) { return p.id === state.playerId; })) {
+            if (ex.players.length >= 12) { showToast('ห้องเต็มแล้ว (สูงสุด 12 คน)', 'err'); return; }
+            ex.players.push({ id: state.playerId, name: name, avatar: state.playerAvatar, isBot: false, role: null, badge: true, freeSolve: false, clues: [], means: [] });
+            fbDb.collection('rooms').doc(code).set(ex);
+          }
+          state.mode = 'online'; state.roomCode = code; state.room = ex;
+          state.screen = ex.phase === 'lobby' ? 'lobby' : 'game';
+          subscribeFirebaseRoom(code);
+          setNetStatus('firebase', 'เชื่อมต่อห้อง ' + code + ' แล้ว');
+          render();
+        }).catch(function () { showToast('เชื่อมต่อ Firebase ไม่สำเร็จ', 'err'); });
+        return;
       }
-      state.mode = 'online'; state.roomCode = code; state.playerName = name;
-      state.screen = ex.phase === 'lobby' ? 'lobby' : 'game';
-      persistRoom(ex);
+
+      // Same-browser quick fallback check (only if exists locally AND user is testing tabs)
+      var localEx = loadLocalRoom(code);
+      if (localEx && localEx.hostId !== state.playerId && (!hostPeer || !hostPeer.open)) {
+        // Still try P2P first so real cross-device works seamlessly
+        joinViaP2P(code, name, false);
+        return;
+      }
+      joinViaP2P(code, name, false);
     };
 
     window.leaveRoom = function () {
-      clearTimers(); state.room = null; state.roomCode = null; state.screen = 'home'; state.solveMode = false;
-      state.drawerOpen = false; document.getElementById('chat-drawer').classList.remove('open'); render();
+      clearTimers(); destroyPeers();
+      if (fbUnsubRoom) try { fbUnsubRoom(); } catch (e) {}
+      if (fbUnsubChats) try { fbUnsubChats(); } catch (e) {}
+      state.room = null; state.roomCode = null; state.screen = 'home'; state.solveMode = false;
+      state.drawerOpen = false; document.getElementById('chat-drawer').classList.remove('open');
+      setNetStatus(fbModeActive ? 'firebase' : 'local', 'ออกจากห้องแล้ว');
+      render();
     };
     window.addBot = function () {
-      var r = state.room; if (!r || r.players.length >= 12) return;
+      var r = state.room; if (!r || r.players.length >= 12 || !isAuthoritativeHost()) return;
       var names = ['สารวัตรเฉิน','หมวดหลิน','ดร.หวัง','สายลับหมิง','คุณนายจาง','นายตำรวจเกา','นักข่าวลี่','ทนายเหอ','บอดี้การ์ดไต้','เชฟหยาง','ซูอี้'];
       var idx = r.players.length;
       r.players.push({ id: 'bot-' + Math.random().toString(36).slice(2,7), name: names[(idx-1)%names.length], avatar: AVATARS[idx%AVATARS.length], isBot: true, role: null, badge: true, freeSolve: false, clues: [], means: [] });
       playSfx('card'); persistRoom(r);
     };
     window.removePlayer = function (pid) {
-      var r = state.room; if (!r || pid === r.hostId) return;
+      var r = state.room; if (!r || pid === r.hostId || !isAuthoritativeHost()) return;
       r.players = r.players.filter(function (p) { return p.id !== pid; }); persistRoom(r);
     };
     window.updateSetting = function (k, v) {
-      var r = state.room; if (!r) return; r.settings[k] = v;
+      var r = state.room; if (!r || !isAuthoritativeHost()) return; r.settings[k] = v;
       if (k === 'useAccomplice' && !v) r.settings.useWitness = false;
       if (k === 'useWitness' && v) r.settings.useAccomplice = true;
       persistRoom(r);
     };
 
     window.startGame = function () {
-      var r = state.room;
+      var r = state.room; if (!isAuthoritativeHost()) return;
       if (r.players.length < 4) { showToast('ต้องมีผู้เล่นอย่างน้อย 4 คน (กด + เพิ่มบอทได้)', 'warn'); return; }
       var cCount = r.settings.difficulty === 'easy' ? 3 : r.settings.difficulty === 'hard' ? 5 : 4;
       var clueDeck = shuffle(CLUE_LIST.map(function (c) { return c[0]; }));
@@ -1203,21 +1821,26 @@
     };
 
     window.pickCrime = function (type, name) { state.crimeSel[type] = name; playSfx('card'); render(); };
-    window.confirmCrime = function (fc, fm) {
-      var r = state.room, clue = fc || state.crimeSel.clue, means = fm || state.crimeSel.means;
+    window.confirmCrime = function (fc, fm, actorPid) {
+      var r = state.room;
+      var clue = fc || state.crimeSel.clue, means = fm || state.crimeSel.means;
+      if (!isAuthoritativeHost()) { sendClientAction('confirmCrime', { clue: clue, means: means }); return; }
       if (!clue || !means) { showToast('เลือกการ์ดแดง 1 และน้ำเงิน 1 จากมือคุณ', 'warn'); return; }
       var mur = r.players.find(function (p) { return p.role === 'murderer'; });
+      if (actorPid && actorPid !== mur.id) return;
       r.solution = { ownerId: mur.id, clue: clue, means: means };
       if (r.players.some(function (p) { return p.role === 'witness'; })) { r.phase = 'witness_reveal'; r.logs.push('👁️ ขั้นตอน 1e: พยานลืมตาดูคู่คนร้าย 2 คน'); }
       else { r.phase = 'round1_collect'; r.logs.push('🌅 ขั้นตอน 1f: ทุกคนลืมตา! รอนักนิติฯ เลือกสถานที่เกิดเหตุและวางปลอกกระสุน 6 อัน'); }
       state.crimeSel = { clue: null, means: null }; playSfx('card'); persistRoom(r); scheduleBot();
     };
-    window.witnessDone = function () {
+    window.witnessDone = function (actorPid) {
+      if (!isAuthoritativeHost()) { sendClientAction('witnessDone', {}); return; }
       var r = state.room; r.phase = 'round1_collect';
       r.logs.push('🌅 ขั้นตอน 1f: ทุกคนลืมตา! รอนักนิติฯ เลือกสถานที่เกิดเหตุและวางปลอกกระสุน 6 อัน');
       playSfx('bullet'); persistRoom(r); scheduleBot();
     };
-    window.chooseLoc = function (locId) {
+    window.chooseLoc = function (locId, actorPid) {
+      if (!isAuthoritativeHost()) { sendClientAction('chooseLoc', { locId: locId }); return; }
       var r = state.room, lt = LOCATION_TILES.find(function (t) { return t.id === locId; });
       if (!lt) return;
       var four = r.deck.splice(0, 4);
@@ -1227,8 +1850,10 @@
       playSfx('card'); persistRoom(r); scheduleBot();
     };
 
-    function placeBulletCore(tileId, optIdx, isBot) {
-      var r = state.room, me = r.players.find(function (p) { return p.id === state.playerId; });
+    function placeBulletCore(tileId, optIdx, isBot, actorPid) {
+      if (!isAuthoritativeHost() && !isBot) { sendClientAction('placeBullet', { tileId: tileId, optIdx: optIdx }); return; }
+      var r = state.room, pid = actorPid || state.playerId;
+      var me = r.players.find(function (p) { return p.id === pid; });
       if (!isBot && (!me || me.role !== 'forensic')) { showToast('เฉพาะนักนิติวิทยาศาสตร์เท่านั้นที่วางปลอกกระสุนได้', 'warn'); return; }
       if (r.phase === 'round1_collect') {
         if (r.bulletPositions[tileId] !== undefined) { showToast('วางไปแล้วห้ามย้าย!', 'err'); return; }
@@ -1255,7 +1880,8 @@
     }
     window.placeBullet = function (tid, idx) { placeBulletCore(tid, idx, false); };
 
-    function replaceTileCore(oldId, isBot) {
+    function replaceTileCore(oldId, isBot, actorPid) {
+      if (!isAuthoritativeHost() && !isBot) { sendClientAction('replaceTile', { oldId: oldId }); return; }
       var r = state.room, oldTile = r.activeTiles.find(function (t) { return t.id === oldId; });
       if (!oldTile || (oldTile.type !== 'gen' && !(r.lastEvent && r.lastEvent.id === 'ev2'))) { showToast('ห้ามแทนที่สาเหตุการตายและสถานที่เกิดเหตุ', 'err'); return; }
       var guard = 0, drawn = null;
@@ -1265,7 +1891,7 @@
           r.eventSeq = (r.eventSeq || 0) + 1; r.lastEvent = { id: cand.id, title: cand.title, desc: cand.desc, seq: r.eventSeq };
           r.logs.push('⚡ เหตุการณ์: ' + cand.title);
           if (cand.id === 'ev1' && r.lastWinnerId) { var lw = r.players.find(function (p) { return p.id === r.lastWinnerId; }); if (lw) lw.freeSolve = true; }
-          if (cand.id === 'ev2' && !isBot) {
+          if (cand.id === 'ev2' && !isBot && (!actorPid || actorPid === state.playerId)) {
             state.usefulChoices = r.deck.filter(function (x) { return x.type === 'gen'; }).slice(0, 5);
             if (state.usefulChoices.length) {
               document.getElementById('useful-body').innerHTML = state.usefulChoices.map(function (c) {
@@ -1284,6 +1910,7 @@
     }
     window.replaceTile = function (id) { replaceTileCore(id, false); };
     window.pickUsefulTile = function (newId, oldId) {
+      if (!isAuthoritativeHost()) { sendClientAction('pickUsefulTile', { newId: newId, oldId: oldId }); return; }
       var r = state.room, chosen = (state.usefulChoices || []).find(function (x) { return x.id === newId; });
       closeModal('modal-useful'); if (!chosen) return;
       var idx = r.activeTiles.findIndex(function (t) { return t.id === oldId; });
@@ -1292,6 +1919,7 @@
     };
 
     window.nextPresenter = function () {
+      if (!isAuthoritativeHost()) { sendClientAction('nextPresenter', {}); return; }
       var r = state.room; r.currentPresenterIdx++;
       if (r.currentPresenterIdx >= r.presentOrder.length) {
         if (r.round >= 3) { r.phase = 'gameover'; r.winner = 'murderers'; r.winReason = 'หมดรอบที่ 3 แล้วไม่มีใครไขคดีสำเร็จ — ฆาตกรลอยนวล!'; r.logs.push('🏁 ปิดแฟ้ม! ฝ่ายฆาตกรชนะ'); playSfx('wrong'); }
@@ -1332,7 +1960,19 @@
     window.confirmSolve = function () {
       var s = state.solveSel;
       if (!s.targetId || !s.clue || !s.means) { showToast('กรุณาเลือกการ์ดแดง 1 และน้ำเงิน 1 จากคนเดียวกัน', 'warn'); return; }
-      state.solveMode = false; executeSolve(state.playerId, s.targetId, s.clue, s.means);
+      var target = state.room.players.find(function (p) { return p.id === s.targetId; });
+      document.getElementById('solve-confirm-target').textContent = 'ผู้ต้องสงสัย: ' + (target ? target.name : '-');
+      document.getElementById('solve-confirm-cards').innerHTML =
+        renderCard('clue', s.clue, { lg: true, onClick: 'return false' }) +
+        renderCard('means', s.means, { lg: true, onClick: 'return false' });
+      openModal('modal-solve-confirm');
+    };
+    window.submitConfirmedSolve = function () {
+      var s = state.solveSel;
+      closeModal('modal-solve-confirm');
+      state.solveMode = false;
+      if (!isAuthoritativeHost()) { sendClientAction('solve', { targetId: s.targetId, clue: s.clue, means: s.means }); render(); return; }
+      executeSolve(state.playerId, s.targetId, s.clue, s.means);
     };
 
     function executeSolve(solverId, targetId, clue, means) {
@@ -1350,13 +1990,15 @@
       }
       persistRoom(r); scheduleBot();
     }
-    window.submitReversal = function (targetId) {
+    window.submitReversal = function (targetId, actorPid) {
+      if (!isAuthoritativeHost()) { sendClientAction('reversal', { targetId: targetId }); return; }
       var r = state.room, t = r.players.find(function (p) { return p.id === targetId; }); if (!t) return;
       if (t.role === 'witness') { r.phase = 'gameover'; r.winner = 'murderers'; r.winReason = 'พลิกคดี! ฆาตกรลอบสังหารพยาน (' + t.name + ') ได้สำเร็จ ฝ่ายคนร้ายชนะ!'; playSfx('wrong'); }
       else { r.phase = 'gameover'; r.winner = 'investigators'; r.winReason = 'ฆาตกรยิงผิดคน (' + t.name + ' ไม่ใช่พยาน) — ฝ่ายสืบสวนชนะเด็ดขาด!'; playSfx('win'); }
       persistRoom(r);
     };
     window.resetToLobby = function () {
+      if (!isAuthoritativeHost()) return;
       var r = state.room; r.phase = 'lobby'; r.solution = null; r.locSelected = false; r.activeTiles = []; r.bulletPositions = {}; r.bulletOrder = []; r.winner = null; r.winReason = '';
       r.players.forEach(function (p) { p.role = null; p.badge = true; p.freeSolve = false; p.clues = []; p.means = []; });
       state.screen = 'lobby'; state.solveMode = false; state.marks = {}; persistRoom(r);
@@ -1377,7 +2019,10 @@
       if (isPresentPhase(state.room.phase) && state.chatTab === 'public') {
         if (me.id !== state.room.presentOrder[state.room.currentPresenterIdx]) { showToast('ห้ามขัดจังหวะผู้กำลังนำเสนอ (ยกเว้นกดขอไขคดี)', 'warn'); return; }
       }
-      pushChat(me, txt, state.chatTab === 'secret' ? 'secret' : 'public'); inp.value = '';
+      var ch = state.chatTab === 'secret' ? 'secret' : 'public';
+      if (!isAuthoritativeHost()) sendClientAction('chat', { text: txt, channel: ch });
+      else pushChat(me, txt, ch);
+      inp.value = '';
     };
 
     function updateChatBadge() {
@@ -1440,23 +2085,30 @@
     }
 
     function renderHome() {
+      var inviteBanner = state.invitePrefill
+        ? '<div class="p-3 rounded-xl bg-emerald-950/90 border-2 border-emerald-400 text-center space-y-1">' +
+            '<div class="text-xs font-bold text-emerald-200">📩 คุณได้รับคำเชิญเข้าร่วมห้อง <span class="font-mono-num text-amber-300">' + esc(state.invitePrefill) + '</span></div>' +
+            '<div class="text-[11px] text-slate-200">กรอกชื่อของคุณด้านล่างแล้วกดปุ่ม "เข้าร่วม" ได้ทันที!</div>' +
+          '</div>'
+        : '';
       return '<div class="max-w-lg mx-auto px-4 py-10 sm:py-14 space-y-5">' +
         '<div class="text-center space-y-2">' +
           '<div class="inline-block px-3 py-1 rounded-full bg-[#a81d2c] border border-amber-300/60 font-mono-num text-[10px] tracking-widest text-amber-100">CS FILES • HONG KONG EDITION</div>' +
           '<h1 class="font-bold text-3xl sm:text-4xl text-amber-50">แฟ้มคดีอาชญากรรม</h1>' +
-          '<p class="text-xs sm:text-sm text-emerald-100/80">โต๊ะสักหลาดสืบสวนของจริง · การ์ดหลักฐาน 120 ใบ · วิธีสังหาร 75 ใบ</p>' +
+          '<p class="text-xs sm:text-sm text-emerald-100/80">ออนไลน์ข้ามเครื่องฟรีผ่าน WebRTC P2P · การ์ดหลักฐาน 120 ใบ · วิธีสังหาร 75 ใบ</p>' +
         '</div>' +
+        inviteBanner +
         '<div class="panel p-5 space-y-4">' +
           '<div><label class="text-xs text-amber-200 block mb-1 font-medium">ชื่อนักสืบของคุณ</label>' +
           '<input id="inp-name" type="text" maxlength="20" placeholder="เช่น สารวัตรอาหมิง" value="' + esc(state.playerName) + '" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1612] border border-emerald-700 text-sm text-white focus:outline-none focus:border-amber-400" /></div>' +
           '<button onclick="createRoom(\'solo\')" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#a81d2c] to-rose-700 hover:from-rose-600 text-white font-bold text-sm shadow-lg">⚡ เล่นคนเดียวกับบอททันที (Quick Play)</button>' +
           '<div class="grid grid-cols-2 gap-2.5">' +
-            '<button onclick="createRoom(\'online\')" class="py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs sm:text-sm">➕ สร้างห้องใหม่</button>' +
+            '<button onclick="createRoom(\'online\')" class="py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs sm:text-sm">➕ สร้างห้องใหม่ (ออนไลน์)</button>' +
             '<button onclick="createRoom(\'local\')" class="py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm">📱 Pass & Play</button>' +
           '</div>' +
           '<div class="flex gap-2 pt-2 border-t border-white/10">' +
-            '<input id="inp-join" type="text" placeholder="รหัสห้อง เช่น HK-1234" class="flex-1 px-3 py-2 rounded-xl bg-[#0d1612] border border-emerald-700 text-xs font-mono-num uppercase text-white focus:outline-none focus:border-amber-400" />' +
-            '<button onclick="joinRoom()" class="px-4 py-2 rounded-xl bg-[#164f98] hover:bg-blue-600 text-white text-xs font-bold">เข้าร่วม</button>' +
+            '<input id="inp-join" type="text" placeholder="รหัสห้อง เช่น HK-7304" value="' + esc(state.invitePrefill || '') + '" class="flex-1 px-3 py-2 rounded-xl bg-[#0d1612] border border-emerald-700 text-xs font-mono-num uppercase text-white focus:outline-none focus:border-amber-400" />' +
+            '<button onclick="joinRoom()" ' + (state.joiningBusy ? 'disabled' : '') + ' class="px-4 py-2 rounded-xl bg-[#164f98] hover:bg-blue-600 disabled:opacity-50 text-white text-xs font-bold">' + (state.joiningBusy ? 'กำลังเข้า...' : 'เข้าร่วม') + '</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -1464,13 +2116,23 @@
 
     function renderLobby() {
       var r = state.room;
-      var isHost = state.playerId === r.hostId || state.mode !== 'online';
+      var isHost = isAuthoritativeHost();
+      var readyBanner = '';
+      if (state.mode === 'online' && isHost) {
+        if (state.netLayer === 'p2p' || state.netLayer === 'firebase') {
+          readyBanner = '<div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-400/70 text-[11px] font-bold text-emerald-200">✅ พร้อมให้เพื่อนข้ามเครื่องเข้าด้วยรหัส ' + r.code + ' แล้ว</div>';
+        } else {
+          readyBanner = '<div class="px-2.5 py-1.5 rounded-lg bg-amber-950/90 border border-amber-400/70 text-[11px] font-bold text-amber-200">🟡 กำลังลงทะเบียน P2P... รอสักครู่</div>';
+        }
+      }
+
       var seatsHtml = r.players.map(function (p, i) {
         var angle = (-90 + (360 / Math.max(4, r.players.length)) * i) * Math.PI / 180;
         var left = 50 + Math.cos(angle) * 44, top = 50 + Math.sin(angle) * 41;
+        var isOn = p.isBot || p.id === state.playerId || (state.onlineMap[p.id] && Date.now() - state.onlineMap[p.id] < 16000);
         return '<div class="seat-node" style="left:' + left.toFixed(1) + '%;top:' + top.toFixed(1) + '%">' +
           '<div class="panel p-2 text-center border-amber-400/50">' +
-            '<div class="text-2xl leading-none mb-1">' + p.avatar + '</div>' +
+            '<div class="flex items-center justify-center gap-1 mb-0.5"><span data-online-pid="' + p.id + '" class="w-2 h-2 rounded-full ' + (isOn ? 'bg-emerald-400' : 'bg-slate-500') + '"></span><span class="text-xl leading-none">' + p.avatar + '</span></div>' +
             '<div class="text-[11px] font-bold text-white truncate">' + esc(p.name) + '</div>' +
             '<div class="flex justify-center gap-1 mt-1">' +
               '<span class="w-4 h-5 rounded-sm bg-[#a81d2c] border border-amber-200/70"></span>' +
@@ -1486,27 +2148,28 @@
             '<div class="panel p-4 max-w-sm w-full text-center space-y-3 z-10">' +
               '<div><div class="text-[10px] font-mono-num text-emerald-300">● ห้องรอผู้เล่น (' + r.players.length + '/12)</div>' +
               '<div class="font-bold text-2xl font-mono-num text-amber-300">' + r.code + '</div></div>' +
+              readyBanner +
               '<div class="flex gap-2 justify-center">' +
                 '<button onclick="copyRoomLink()" class="px-2.5 py-1 rounded-lg bg-[#22352d] border border-emerald-700 text-[11px]">📋 คัดลอกรหัส</button>' +
-                '<button onclick="copyInviteUrl()" class="px-2.5 py-1 rounded-lg bg-[#164f98] border border-sky-400/50 text-[11px] text-white">🔗 ลิงก์ชวน</button>' +
+                '<button onclick="copyInviteUrl()" class="px-2.5 py-1 rounded-lg bg-[#164f98] border border-sky-400/50 text-[11px] text-white">🔗 คัดลอกลิงก์ชวนเพื่อน</button>' +
               '</div>' +
               '<div class="grid grid-cols-2 gap-1.5 text-[11px] text-left">' +
-                '<select onchange="updateSetting(\'difficulty\',this.value)" class="px-2 py-1 rounded bg-[#0d1612] border border-emerald-700 text-white">' +
+                '<select onchange="updateSetting(\'difficulty\',this.value)" '+(isHost?'':'disabled')+' class="px-2 py-1 rounded bg-[#0d1612] border border-emerald-700 text-white">' +
                   '<option value="easy" '+(r.settings.difficulty==='easy'?'selected':'')+'>การ์ด 3+3 (ง่าย)</option>' +
                   '<option value="standard" '+(r.settings.difficulty==='standard'?'selected':'')+'>การ์ด 4+4 (ปกติ)</option>' +
                   '<option value="hard" '+(r.settings.difficulty==='hard'?'selected':'')+'>การ์ด 5+5 (ยาก)</option></select>' +
-                '<select onchange="updateSetting(\'presentTime\',Number(this.value))" class="px-2 py-1 rounded bg-[#0d1612] border border-emerald-700 text-white">' +
+                '<select onchange="updateSetting(\'presentTime\',Number(this.value))" '+(isHost?'':'disabled')+' class="px-2 py-1 rounded bg-[#0d1612] border border-emerald-700 text-white">' +
                   '<option value="30" '+(r.settings.presentTime===30?'selected':'')+'>พูด 30 วิ</option>' +
                   '<option value="45" '+(r.settings.presentTime===45?'selected':'')+'>พูด 45 วิ</option>' +
                   '<option value="60" '+(r.settings.presentTime===60?'selected':'')+'>พูด 60 วิ</option></select>' +
-                '<label class="flex items-center gap-1.5 col-span-2 px-2 py-1 rounded bg-[#0f1b17]"><input type="checkbox" '+(r.settings.useAccomplice?'checked':'')+' onchange="updateSetting(\'useAccomplice\',this.checked)" class="accent-rose-500"/>ผู้สมรู้ร่วมคิด (6+ คน)</label>' +
-                '<label class="flex items-center gap-1.5 col-span-2 px-2 py-1 rounded bg-[#0f1b17]"><input type="checkbox" '+(r.settings.useWitness?'checked':'')+' onchange="updateSetting(\'useWitness\',this.checked)" class="accent-teal-400"/>พยาน (Witness)</label>' +
-                '<label class="flex items-center gap-1.5 col-span-2 px-2 py-1 rounded bg-[#0f1b17]"><input type="checkbox" '+(r.settings.useEvents?'checked':'')+' onchange="updateSetting(\'useEvents\',this.checked)" class="accent-amber-400"/>แผ่นเหตุการณ์ (Event Tiles)</label>' +
+                '<label class="flex items-center gap-1.5 col-span-2 px-2 py-1 rounded bg-[#0f1b17]"><input type="checkbox" '+(r.settings.useAccomplice?'checked':'')+' '+(isHost?'':'disabled')+' onchange="updateSetting(\'useAccomplice\',this.checked)" class="accent-rose-500"/>ผู้สมรู้ร่วมคิด (6+ คน)</label>' +
+                '<label class="flex items-center gap-1.5 col-span-2 px-2 py-1 rounded bg-[#0f1b17]"><input type="checkbox" '+(r.settings.useWitness?'checked':'')+' '+(isHost?'':'disabled')+' onchange="updateSetting(\'useWitness\',this.checked)" class="accent-teal-400"/>พยาน (Witness)</label>' +
+                '<label class="flex items-center gap-1.5 col-span-2 px-2 py-1 rounded bg-[#0f1b17]"><input type="checkbox" '+(r.settings.useEvents?'checked':'')+' '+(isHost?'':'disabled')+' onchange="updateSetting(\'useEvents\',this.checked)" class="accent-amber-400"/>แผ่นเหตุการณ์ (Event Tiles)</label>' +
               '</div>' +
-              '<div class="flex gap-2">' +
-                (isHost && r.players.length < 12 ? '<button onclick="addBot()" class="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-xs font-bold">+ เพิ่มบอท</button>' : '') +
+              (isHost ? '<div class="flex gap-2">' +
+                (r.players.length < 12 ? '<button onclick="addBot()" class="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-xs font-bold">+ เพิ่มบอท AI</button>' : '') +
                 '<button onclick="startGame()" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-[#a81d2c] to-rose-600 text-white text-xs font-bold">🚀 เริ่มคดี!</button>' +
-              '</div>' +
+              '</div>' : '<div class="text-xs text-amber-200 font-medium py-1">รอหัวโต๊ะกดเริ่มเกม...</div>') +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -1515,10 +2178,15 @@
 
     function renderSeatMat(p, isCurSpeaker, canSeeSol, r, isMe) {
       var isTarget = state.solveMode && state.solveSel.targetId === p.id;
+      var isOn = p.isBot || p.id === state.playerId || (state.onlineMap[p.id] && Date.now() - state.onlineMap[p.id] < 16000);
       return '<div class="seat-mat ' + (isCurSpeaker ? 'is-speaking' : '') + ' ' + (isTarget ? 'is-solve-target' : '') + '">' +
         '<div class="flex items-center justify-between gap-1 mb-1.5">' +
-          '<div class="flex items-center gap-1.5 min-w-0"><span class="text-base leading-none">' + p.avatar + '</span><span class="text-[13px] font-bold text-[#f8fafc] truncate">' + esc(p.name) + (isMe ? ' (คุณ)' : '') + '</span></div>' +
-          '<span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full font-bold ' + (p.badge || p.freeSolve ? 'badge-on' : 'badge-off') + '">' + (p.freeSolve ? '✨ ฟรี' : p.badge ? 'มีตรา' : 'ใช้แล้ว') + '</span>' +
+          '<div class="flex items-center gap-1.5 min-w-0">' +
+            '<span data-online-pid="' + p.id + '" class="w-2 h-2 rounded-full shrink-0 ' + (isOn ? 'bg-emerald-400' : 'bg-slate-500') + '"></span>' +
+            '<span class="text-base leading-none">' + p.avatar + '</span>' +
+            '<span class="text-[13px] font-bold text-[#f8fafc] truncate">' + esc(p.name) + (isMe ? ' (คุณ)' : '') + '</span>' +
+          '</div>' +
+          '<span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full font-bold ' + (p.badge || p.freeSolve ? 'badge-on' : 'badge-off') + '">' + (p.freeSolve ? '✨ ฟรี' : p.badge ? 'มีตรา' : 'ใช้สิทธิ์แล้ว') + '</span>' +
         '</div>' +
         '<div class="grid gap-1.5 mb-1.5" style="grid-template-columns:repeat(' + p.clues.length + ',minmax(0,1fr))">' +
           p.clues.map(function (c) {
@@ -1538,7 +2206,7 @@
       var me = r.players.find(function (p) { return p.id === state.playerId; }) || r.players[0];
       var rm = roleInfo(me.role);
       var isFs = me.role === 'forensic';
-      var canSeeSol = isFs || me.role === 'murderer' || me.role === 'accomplice';
+      var canSeeSol = isFs || me.role === 'murderer' || me.role === 'accomplice' || r.phase === 'gameover';
       var fsPlayer = r.players.find(function (p) { return p.role === 'forensic'; });
       var curSpId = r.presentOrder[r.currentPresenterIdx];
       var curSp = r.players.find(function (p) { return p.id === curSpId; });
@@ -1554,7 +2222,7 @@
           : '<div class="text-xs text-amber-100">🌙 รอฆาตกรเลือกหลักฐานสำคัญ & วิธีสังหาร...</div>';
       } else if (r.phase === 'witness_reveal') {
         if (me.role === 'witness') {
-          var cul = shuffle(r.players.filter(function (p) { return p.role === 'murderer' || p.role === 'accomplice'; }));
+          var cul = shuffle(r.players.filter(function (p) { return p.role === 'murderer' || p.role === 'accomplice' || p.role === 'suspect'; }));
           centerStatus = '<div class="text-xs text-teal-200 font-bold mb-1">👁️ คนร้าย 2 คนที่คุณเห็น:</div>' +
             '<div class="flex justify-center gap-2 mb-2">' + cul.map(function (c) { return '<span class="px-2.5 py-1 rounded-lg bg-teal-950 border border-teal-400 text-white text-xs font-bold">' + c.avatar + ' ' + esc(c.name) + '</span>'; }).join('') + '</div>' +
             '<button onclick="witnessDone()" class="px-4 py-1 rounded-lg bg-teal-400 text-stone-950 font-bold text-xs">รับทราบ / หลับตา</button>';
@@ -1586,7 +2254,7 @@
           '<div class="font-bold text-sm ' + (r.winner === 'investigators' ? 'text-emerald-300' : 'text-rose-300') + '">' + (r.winner === 'investigators' ? '🏆 ฝ่ายสืบสวนชนะ!' : '💀 ฝ่ายฆาตกรชนะ!') + '</div>' +
           '<div class="text-[11px] text-slate-100">' + esc(r.winReason) + '</div>' +
           (r.solution ? '<div class="text-[11px]"><span class="text-rose-200 font-bold">' + esc(r.solution.clue) + '</span> + <span class="text-sky-200 font-bold">' + esc(r.solution.means) + '</span></div>' : '') +
-          '<button onclick="resetToLobby()" class="px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs">🔁 เล่นรอบใหม่</button>' +
+          (isAuthoritativeHost() ? '<button onclick="resetToLobby()" class="px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs">🔁 เริ่มคดีใหม่ (ห้องเดิม)</button>' : '<div class="text-[11px] text-amber-200">รอหัวโต๊ะเริ่มคดีใหม่...</div>') +
         '</div>';
       }
 
@@ -1595,7 +2263,7 @@
         centerStatus = '<div class="space-y-1.5"><div class="text-xs font-bold text-amber-200">🚨 โหมดขอไขคดี: คลิกเลือกการ์ดแดง 1 + น้ำเงิน 1 ของผู้เล่นอื่นคนเดียวกัน</div>' +
           '<div class="text-[11px] text-white">แดง: <b>' + esc(state.solveSel.clue || 'ยังไม่เลือก') + '</b> | น้ำเงิน: <b>' + esc(state.solveSel.means || 'ยังไม่เลือก') + '</b></div>' +
           '<div class="flex justify-center gap-2"><button onclick="toggleSolveMode()" class="px-3 py-1 rounded bg-slate-700 text-white text-xs">ยกเลิก</button>' +
-          '<button onclick="confirmSolve()" ' + (ready ? '' : 'disabled') + ' class="px-4 py-1 rounded font-bold text-xs ' + (ready ? 'bg-[#a81d2c] text-white' : 'bg-slate-600 text-slate-300') + '">ยืนยันคำตอบ!</button></div></div>';
+          '<button onclick="confirmSolve()" ' + (ready ? '' : 'disabled') + ' class="px-4 py-1 rounded font-bold text-xs ' + (ready ? 'bg-[#a81d2c] text-white' : 'bg-slate-600 text-slate-300') + '">ตรวจคู่การ์ดก่อนยืนยัน</button></div></div>';
       }
 
       var localBar = state.mode === 'local' ? '<div class="flex gap-1 overflow-x-auto pb-1 mb-1">' + r.players.map(function (p) {
@@ -1611,6 +2279,8 @@
         '<div class="text-[11px] font-bold text-amber-200 px-1">คำใบ้ขวา (3 แผ่น) ▶</div>' +
         rightTiles.map(function (t) { return renderSceneTile(t, isFs, r); }).join('') +
       '</aside>';
+
+      var oppCls = 'opponents-wrap' + (others.length === 4 ? ' grid-4' : '');
 
       var tableCol = '<section class="center-table-col ' + (state.mobileWing === 'table' ? 'flex' : 'hidden xl:flex') + '">' +
         localBar +
@@ -1630,7 +2300,7 @@
               '</div>' +
             '</div>' +
 
-            '<div class="opponents-wrap">' +
+            '<div class="' + oppCls + '">' +
               others.map(function (p) { return renderSeatMat(p, isPresentPhase(r.phase) && curSpId === p.id, canSeeSol, r, false); }).join('') +
             '</div>' +
 
@@ -1668,7 +2338,7 @@
               '</div>' +
 
               '<div class="flex sm:flex-col items-center gap-2 shrink-0">' +
-                '<div class="px-2.5 py-1 rounded-full text-[10.5px] font-bold ' + (me.badge || me.freeSolve ? 'badge-on' : 'badge-off') + '">' + (me.freeSolve ? '✨ ฟรี' : me.badge ? 'มีตรา' : 'ใช้แล้ว') + '</div>' +
+                '<div class="px-2.5 py-1 rounded-full text-[10.5px] font-bold ' + (me.badge || me.freeSolve ? 'badge-on' : 'badge-off') + '">' + (me.freeSolve ? '✨ ฟรี' : me.badge ? 'มีตรา' : 'ใช้สิทธิ์แล้ว') + '</div>' +
                 (!isFs && (me.badge || me.freeSolve) && r.phase !== 'crime_select' && r.phase !== 'gameover' && r.phase !== 'reversal'
                   ? '<button onclick="toggleSolveMode()" class="px-3.5 py-2.5 rounded-xl font-bold text-xs shadow-lg ' + (state.solveMode ? 'bg-slate-600 text-white' : 'bg-gradient-to-b from-amber-300 to-amber-500 hover:from-amber-200 text-stone-950') + '">' + (state.solveMode ? 'ยกเลิก' : '🚨 ขอไขคดี!') + '</button>'
                   : '') +
@@ -1682,7 +2352,7 @@
       return '<div class="tabletop-shell">' + leftWing + tableCol + rightWing + '</div>' +
         '<nav class="xl:hidden fixed bottom-0 left-0 right-0 z-40 h-12 bg-[#13201b] border-t border-amber-400/35 grid grid-cols-3 text-xs font-bold">' +
           '<button onclick="setMobileWing(\'left\')" class="' + (state.mobileWing === 'left' ? 'text-amber-300' : 'text-slate-300') + '">◀ คำใบ้ซ้าย (3)</button>' +
-          '<button onclick="setMobileWing(\'table\')" class="' + (state.mobileWing === 'table' ? 'text-emerald-300' : 'text-slate-300') + '">🃏 โต๊ะสืบสวน</button>' +
+          '<button onclick="setMobileWing(\'table\')" class="' + (state.mobileWing === 'table' ? 'text-emerald-300' : 'text-slate-300') + '">🃏 โต๊ะการ์ด</button>' +
           '<button onclick="setMobileWing(\'right\')" class="' + (state.mobileWing === 'right' ? 'text-amber-300' : 'text-slate-300') + '">คำใบ้ขวา (3) ▶</button>' +
         '</nav>';
     }
@@ -1710,14 +2380,26 @@
       if (state.room) updateChatUI();
     }
 
-    // ===== INSTANT SYNCHRONOUS BOOT (< 20ms) =====
+    // ===== INSTANT SYNCHRONOUS BOOT (<50ms) =====
     startTickLoop();
-    render();
     try {
       var rq = new URLSearchParams(location.search).get('room');
-      if (rq) { var inp = document.getElementById('inp-join'); if (inp) inp.value = rq.toUpperCase(); }
+      if (rq) {
+        var norm = normalizeRoomCode(rq);
+        if (norm) state.invitePrefill = norm;
+      }
     } catch (e) {}
-    updateConnUI(false);
+
+    var savedFb = getSavedFirebaseConfig();
+    if (savedFb) {
+      setNetStatus('connecting', 'กำลังเชื่อมต่อ Firebase...');
+      initCustomFirebase(savedFb);
+    } else {
+      setNetStatus('local', 'พร้อมเชื่อมต่อ P2P เมื่อสร้างหรือเข้าห้อง');
+      // Defer PeerJS preload silently without blocking initial render
+      setTimeout(function () { loadPeerScript(function () {}); }, 400);
+    }
+    render();
   })();
   </script>
 </body>
